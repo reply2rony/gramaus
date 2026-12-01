@@ -1,0 +1,1739 @@
+<div style="max-width:720px;margin:0 auto 12px auto;text-align:center;">
+<p><b>GRAMAUS SUITE</b> — ওয়েব টুল (লাইভ ডেটা — Google Sheet)</p>
+<p>অ্যাপ হিসেবে ইনস্টল করতে চাইলে: <a href="https://drive.usercontent.google.com/download?id=1jdhiUpHgX0UfCmJA0oqpBNc0fyWx2Og-&amp;export=download&amp;confirm=t">APK v1.3 ডাউনলোড</a></p>
+</div>
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>GRAMAUS SUITE Web Tool</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+    <style>
+      :root{
+        --paper:#FAF6EE; --paper2:#F3EDDD; --card:#FFFDF6; --ink:#1E2A22; --ink-soft:#43534A;
+        --forest:#1B4332; --forest2:#2D6A4F; --terra:#BC5227; --gold:#C9A227; --gold-soft:#F0E3B2;
+        --line:#DDD3B8; --danger:#A93226; --ok:#1E7A46; --chip:#EFE7CF;
+        --shadow:0 1px 2px rgba(27,67,50,.08),0 4px 14px rgba(27,67,50,.06);
+        --radius:10px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --paper:#131A15; --paper2:#182119; --card:#1C261E; --ink:#EFE9D8; --ink-soft:#B9C4B4;
+          --forest:#79B08F; --forest2:#95C6A8; --terra:#E08A5F; --gold:#D9B64A;
+          --gold-soft:#3A3220; --line:#33402F; --danger:#E88A7D; --ok:#7FCB9B; --chip:#263326;
+          --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{margin:0;background:var(--paper);color:var(--ink);
+        font-family:"Hind Siliguri","Noto Sans Bengali","SolaimanLipi",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:16px;line-height:1.5;}
+      a{color:var(--forest2)}
+      h1,h2,h3{line-height:1.25;margin:0}
+      .serif{font-family:Georgia,"Times New Roman",serif}
+
+      /* ---------- Header ---------- */
+      header.top{position:sticky;top:0;z-index:40;background:var(--forest);color:#F5EFDC;
+        padding:10px 14px calc(10px + env(safe-area-inset-top)*0);padding-top:calc(10px + env(safe-area-inset-top));}
+      @media (prefers-color-scheme: dark){ header.top{background:#0E241A} }
+      .top-row{display:flex;align-items:flex-start;gap:10px;max-width:1180px;margin:0 auto}
+      .org{flex:1;min-width:0}
+      .org .org-name{font-size:17px;font-weight:700;letter-spacing:.2px}
+      .org .org-sub{font-size:12.5px;opacity:.85}
+      .admin-line{margin-top:6px;font-size:12.5px;background:rgba(250,246,238,.14);border:1px solid rgba(250,246,238,.25);
+        border-radius:8px;padding:5px 9px;display:inline-block}
+      .lang-toggle{flex:none;display:flex;border:1px solid rgba(250,246,238,.4);border-radius:999px;overflow:hidden}
+      .lang-toggle button{background:transparent;color:#F5EFDC;border:0;padding:6px 14px;font-size:14px;cursor:pointer;min-height:38px;font-weight:600}
+      .lang-toggle button.on{background:var(--gold);color:#231d05}
+
+      /* ---------- Layout ---------- */
+      .layout{max-width:1180px;margin:0 auto;display:block}
+      nav.side{display:none}
+      main{padding:14px 14px 96px}
+      @media (min-width:960px){
+        .layout{display:grid;grid-template-columns:228px 1fr;gap:18px;padding:0 14px}
+        nav.side{display:block;padding-top:18px}
+        main{padding:18px 0 40px}
+      }
+      nav.side .navlist{position:sticky;top:96px;display:flex;flex-direction:column;gap:4px}
+      .navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;
+        color:var(--ink);font-size:15.5px;padding:11px 12px;border-radius:var(--radius);cursor:pointer;min-height:48px;font-family:inherit}
+      .navbtn .ic{width:22px;text-align:center;flex:none}
+      .navbtn:hover{background:var(--paper2)}
+      .navbtn.on{background:var(--forest);color:#F7F2DF;font-weight:700}
+      @media (prefers-color-scheme: dark){ .navbtn.on{background:#274435;color:#EFE9D8} }
+
+      /* Mobile bottom nav */
+      nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);
+        display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+      nav.bottom button{background:none;border:0;color:var(--ink-soft);font-size:11.5px;padding:7px 2px 6px;cursor:pointer;
+        display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;font-family:inherit}
+      nav.bottom button .ic{font-size:20px;line-height:1}
+      nav.bottom button.on{color:var(--forest);font-weight:700}
+      @media (min-width:960px){ nav.bottom{display:none} }
+
+      /* More sheet */
+      .sheet-veil{position:fixed;inset:0;background:rgba(15,25,18,.5);z-index:60;display:none}
+      .sheet-veil.open{display:block}
+      .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:16px 16px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+      .sheet h3{margin-bottom:12px;font-size:17px}
+      .sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+      .sheet-grid button{display:flex;align-items:center;gap:10px;padding:14px 12px;border:1px solid var(--line);background:var(--paper);
+        border-radius:var(--radius);font-size:15.5px;color:var(--ink);cursor:pointer;min-height:54px;font-family:inherit;text-align:left}
+      .sheet-grid button .ic{font-size:20px}
+
+      /* ---------- Common ---------- */
+      .view-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+      .view-head h2{font-size:21px;font-weight:700}
+      .view-head .sp{flex:1}
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--forest);color:#F7F2DF;border:0;
+        border-radius:var(--radius);padding:10px 16px;font-size:15.5px;font-weight:600;cursor:pointer;min-height:46px;font-family:inherit;text-decoration:none}
+      .btn.terra{background:var(--terra)} .btn.gold{background:var(--gold);color:#241d04}
+      .btn.ghost{background:transparent;color:var(--forest);border:1.5px solid var(--forest)}
+      .btn.danger{background:var(--danger);color:#fff}
+      .btn.small{min-height:40px;padding:7px 12px;font-size:14px}
+      .btn:disabled{opacity:.55;cursor:wait}
+      .btnrow{display:flex;gap:8px;flex-wrap:wrap}
+      .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:14px}
+      .card h3{font-size:16.5px;margin-bottom:8px}
+      .muted{color:var(--ink-soft)} .small{font-size:13px} .tiny{font-size:12px}
+      .err{background:#FBEAE7;border:1px solid #E5B4AC;color:#7C241A;border-radius:var(--radius);padding:12px 14px;margin-bottom:14px}
+      @media (prefers-color-scheme: dark){ .err{background:#3A1F1B;border-color:#6E3A32;color:#F2C4BB} }
+      .okmsg{background:#E7F3E4;border:1px solid #A9CBA0;color:#20512F;border-radius:var(--radius);padding:12px 14px;margin-bottom:14px}
+      @media (prefers-color-scheme: dark){ .okmsg{background:#1E3320;border-color:#3E5C3A;color:#BFE3C6} }
+      .empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:26px 16px;text-align:center;color:var(--ink-soft);background:var(--card)}
+      .loading{padding:34px 16px;text-align:center;color:var(--ink-soft)}
+      .spin{display:inline-block;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--forest);border-radius:50%;
+        animation:rot 0.8s linear infinite;vertical-align:-5px;margin-right:8px}
+      @keyframes rot{to{transform:rotate(360deg)}}
+      @media (prefers-reduced-motion: reduce){ .spin{animation:none} }
+      .chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px}
+      .chip.green{background:#DDEBD8;border-color:#A9CBA0;color:#20512F}
+      .chip.red{background:#F6DAD3;border-color:#DFA295;color:#7C241A}
+      .chip.goldc{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+      @media (prefers-color-scheme: dark){ .chip.green{background:#24402A;color:#BFE3C6;border-color:#3E5C3A} .chip.red{background:#40241F;color:#F2C4BB;border-color:#6E3A32} }
+
+      /* Dashboard stat grid */
+      .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+      @media (min-width:640px){ .stats{grid-template-columns:repeat(3,1fr)} }
+      @media (min-width:960px){ .stats{grid-template-columns:repeat(4,1fr)} }
+      .stat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--radius);
+        padding:12px 13px;box-shadow:var(--shadow)}
+      .stat .v{font-size:21px;font-weight:800;color:var(--forest);line-height:1.2;word-break:break-word}
+      @media (prefers-color-scheme: dark){ .stat .v{color:var(--forest2)} }
+      .stat .l{font-size:13px;color:var(--ink-soft);margin-top:2px}
+      .stat.money .v{color:var(--terra)}
+      .secttl{font-size:16px;font-weight:700;margin:18px 0 10px;display:flex;align-items:center;gap:8px}
+      .secttl::after{content:"";flex:1;height:1px;background:var(--line)}
+      .indrow{margin-bottom:12px}
+      .indrow .lab{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:4px}
+      .bar{height:10px;background:var(--paper2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+      .bar i{display:block;height:100%;background:var(--forest2);border-radius:99px}
+      .bar i.warn{background:var(--gold)} .bar i.bad{background:var(--terra)}
+
+      /* Tables → stacked cards on phone */
+      .twrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+      table.data{border-collapse:collapse;width:100%;font-size:14px}
+      table.data th{background:var(--paper2);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-weight:700;white-space:nowrap}
+      table.data td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+      table.data tr:last-child td{border-bottom:0}
+      td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+      @media (max-width:639px){
+        .twrap{border:0;box-shadow:none;background:transparent;overflow:visible}
+        table.data,table.data tbody,table.data tr,table.data td{display:block;width:100%}
+        table.data thead{display:none}
+        table.data tr{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;padding:8px 6px;box-shadow:var(--shadow)}
+        table.data td{border:0;padding:4px 10px;display:flex;justify-content:space-between;gap:14px;text-align:right}
+        table.data td::before{content:attr(data-l);font-weight:600;color:var(--ink-soft);text-align:left;flex:none}
+        td.num{text-align:right}
+      }
+      .kv{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:14.5px}
+      .kv dt{color:var(--ink-soft)} .kv dd{margin:0;font-weight:600;word-break:break-word}
+
+      /* Member / record cards */
+      .mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 14px;margin-bottom:11px}
+      .mcard .nm{font-size:16.5px;font-weight:700}
+      .mcard .meta{font-size:13.5px;color:var(--ink-soft);margin:2px 0 9px}
+      .iconbtns{display:flex;gap:8px;flex-wrap:wrap}
+      .ibtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+        border-radius:9px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:42px;text-decoration:none;font-family:inherit}
+      .ibtn.call{border-color:var(--forest2);color:var(--forest)}
+      .ibtn:active{transform:translateY(1px)}
+
+      /* Forms */
+      .fgrid{display:grid;grid-template-columns:1fr;gap:12px}
+      @media (min-width:640px){ .fgrid{grid-template-columns:1fr 1fr} .fgrid .full{grid-column:1/-1} }
+      label.f{display:block;font-size:14px}
+      label.f .fl{display:block;font-weight:600;margin-bottom:5px}
+      label.f .req{color:var(--terra)}
+      input[type=text],input[type=tel],input[type=number],input[type=date],input[type=search],select,textarea{
+        width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);
+        font-size:16px;font-family:inherit;min-height:48px}
+      textarea{min-height:110px;resize:vertical}
+      input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+      .hint{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+      .searchbar{display:flex;gap:8px;margin-bottom:12px}
+      .searchbar input{flex:1}
+      fieldset{border:1px solid var(--line);border-radius:var(--radius);padding:13px;margin:0 0 14px;background:var(--card)}
+      legend{font-weight:700;padding:0 6px;font-size:15px}
+
+      /* Tabs inside a view */
+      .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+      .tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;
+        font-size:14.5px;cursor:pointer;min-height:44px;font-family:inherit;font-weight:600}
+      .tabs button.on{background:var(--forest);color:#F7F2DF;border-color:var(--forest)}
+
+      /* Modal */
+      .veil{position:fixed;inset:0;background:rgba(15,25,18,.55);z-index:80;display:none;align-items:flex-end;justify-content:center}
+      .veil.open{display:flex}
+      .modal{background:var(--paper);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+      @media (min-width:640px){ .veil{align-items:center;padding:20px} .modal{border-radius:16px} }
+      .modal h3{font-size:18px;margin-bottom:10px}
+      .modal .x{float:right}
+
+      /* Toast */
+      #toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(76px + env(safe-area-inset-bottom));z-index:120;
+        background:var(--forest);color:#F7F2DF;padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;
+        transition:opacity .25s,transform .25s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+      #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+      #toast.bad{background:var(--danger);color:#fff}
+      @media (min-width:960px){ #toast{bottom:26px} }
+
+      .smsrow{display:flex;gap:10px;align-items:flex-start}
+      .smsrow label{display:flex;gap:9px;align-items:flex-start;flex:1;cursor:pointer;padding:6px 0;min-height:44px}
+      .smsrow input[type=checkbox]{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--forest)}
+      .prog{height:12px;background:var(--paper2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+      .prog i{display:block;height:100%;background:var(--forest2)}
+      .mathline{background:var(--gold-soft);border:1px solid var(--gold);border-radius:var(--radius);padding:11px 13px;font-weight:700;font-size:15.5px}
+      .divider{height:1px;background:var(--line);margin:14px 0}
+      @media print{
+        header.top,nav.side,nav.bottom,.noprint,#toast{display:none !important}
+        main{padding:0} body{background:#fff}
+        .card,.twrap,.mcard{box-shadow:none}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-row">
+        <div class="org">
+          <div class="org-name serif" id="orgName">GRAMAUS SUITE</div>
+          <div class="org-sub" id="orgSub">Grameen Manobic Unnayan Sangstha</div>
+          <div class="admin-line" id="adminLine">Admin (Admin01) • Branch Manager • সাময়িক: লগইন ছাড়া অ্যাডমিন হিসেবে খোলা আছে</div>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="langBn" class="on">বাংলা</button>
+          <button type="button" id="langEn">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="side" aria-label="Main">
+        <div class="navlist" id="sideNav"></div>
+      </nav>
+      <main id="view" tabindex="-1"></main>
+    </div>
+
+    <nav class="bottom" id="bottomNav" aria-label="Main"></nav>
+
+    <div class="sheet-veil" id="moreVeil">
+      <div class="sheet">
+        <h3 id="moreTitle">আরও</h3>
+        <div class="sheet-grid" id="moreGrid"></div>
+      </div>
+    </div>
+
+    <div class="veil" id="modalVeil"><div class="modal" id="modalBox"></div></div>
+    <div id="toast" role="status"></div>
+
+    <script>
+    'use strict';
+    /* ================= API (JSONP) ================= */
+    var API_BASE = 'https://script.google.com/macros/s/AKfycbxU2_mFqMtsY01oAgHGJe24fxzUVM46MWTbaFDvEsJIeqnrVVvdjIvhBFG1ee8RFSxNqw/exec';
+    var API_TOKEN = 'BYPASS-TEMP-ADMIN01';
+    var __cbSeq = 0;
+    function api(fn, arg, opts) {
+      return new Promise(function (resolve, reject) {
+        attempt(0);
+        function attempt(n) {
+          var cb = '__gcb' + (++__cbSeq) + '_' + Date.now();
+          var url = API_BASE + '?fn=' + encodeURIComponent(fn) +
+            '&arg=' + encodeURIComponent(JSON.stringify(arg == null ? {} : arg)) +
+            '&token=' + API_TOKEN + '&callback=' + cb;
+          var s = document.createElement('script');
+          var done = false;
+          var timer = setTimeout(function () { fail(new Error('timeout')); }, 30000);
+          window[cb] = function (data) {
+            if (done) return; done = true; cleanup();
+            if (data && data.ok === false) reject(new Error(data.error || 'Server error'));
+            else resolve(data || {});
+          };
+          s.onerror = function () { fail(new Error('network')); };
+          function fail(e) {
+            if (done) return; done = true; cleanup();
+            if (n < 1 && !(opts && opts.noRetry)) attempt(n + 1); else reject(e);
+          }
+          function cleanup() {
+            clearTimeout(timer);
+            try { delete window[cb]; } catch (_) { window[cb] = undefined; }
+            if (s.parentNode) s.parentNode.removeChild(s);
+          }
+          s.src = url;
+          document.head.appendChild(s);
+        }
+      });
+    }
+    function apiErrorText(e) {
+      if (!e) return t('errGeneric');
+      if (e.message === 'timeout') return t('errTimeout');
+      if (e.message === 'network') return t('errNetwork');
+      return e.message;
+    }
+
+    /* ================= i18n ================= */
+    var LANG = 'bn';
+    var STR = {
+      bn: {
+        more:'আরও', dashboard:'ড্যাশবোর্ড', members:'সদস্য', loans:'ঋণ', savings:'সঞ্চয়', collection:'কালেকশন',
+        approvals:'অনুমোদন', sms:'বাল্ক SMS', reports:'রিপোর্ট', calculator:'কিস্তি ক্যালকুলেটর', settings:'সেটিংস', import:'সদস্য আমদানি',
+        loading:'লোড হচ্ছে…', retry:'আবার চেষ্টা করুন', refresh:'রিফ্রেশ', search:'খুঁজুন', add:'যোগ করুন', save:'সংরক্ষণ করুন',
+        cancel:'বাতিল', close:'বন্ধ করুন', edit:'এডিট', del:'মুছুন', view:'দেখুন', print:'প্রিন্ট / PDF', exportCsv:'CSV এক্সপোর্ট',
+        call:'কল', smsOne:'SMS', statement:'স্টেটমেন্ট', details:'বিস্তারিত', schedule:'শিডিউল',
+        errGeneric:'কিছু একটা সমস্যা হয়েছে।', errTimeout:'সার্ভার উত্তর দিতে দেরি করছে (টাইমআউট)। আবার চেষ্টা করুন।',
+        errNetwork:'নেটওয়ার্ক সমস্যা — ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।',
+        savedOk:'সংরক্ষণ হয়েছে।', deletedOk:'মুছে ফেলা হয়েছে।', confirmDel:'সত্যিই মুছে ফেলতে চান? এই কাজ ফেরানো যাবে না।',
+        yes:'হ্যাঁ', no:'না',
+        branch:'শাখা', totalMember:'মোট সদস্য', samity:'সমিতি', cumClosed:'ক্রমপুঞ্জিত বন্ধ সদস্য', totalBorrower:'মোট ঋণগ্রহীতা',
+        regularBorrower:'নিয়মিত ঋণগ্রহীতা', admissionMonth:'এই মাসে ভর্তি', dropMonth:'এই মাসে বাদ', cumDisb:'ক্রমপুঞ্জিত বিতরণ',
+        curDisb:'চলতি বিতরণ', totalOutstanding:'মোট বকেয়া (আউটস্ট্যান্ডিং)', totalRecoverable:'মোট আদায়যোগ্য', totalRecovery:'মোট আদায়',
+        todaySec:'আজকের চিত্র', activeLoans:'সক্রিয় ঋণ', overdueLoans:'মেয়াদোত্তীর্ণ ঋণ', overdueAmount:'মেয়াদোত্তীর্ণ টাকা',
+        weekDue:'এই সপ্তাহে পাওনা', weekCollected:'এই সপ্তাহে আদায়', monthDue:'এই মাসে পাওনা', monthCollected:'এই মাসে আদায়',
+        totalSavings:'মোট সঞ্চয়', indicators:'সূচকসমূহ',
+        searchMemberPh:'আইডি, নাম, মোবাইল, NID, পাসবুক, উপজেলা বা নমিনি দিয়ে খুঁজুন',
+        noMembers:'কোনো সদস্য পাওয়া যায়নি।', noLoans:'কোনো ঋণ পাওয়া যায়নি।', noData:'কোনো তথ্য পাওয়া যায়নি।',
+        addMember:'নতুন সদস্য যোগ করুন', editMember:'সদস্য এডিট করুন', memberFormNote:'ছবি ছাড়াই সদস্য যোগ করা যাবে (ওয়েব টুলে ছবি আপলোড নেই)।',
+        f_nameBn:'নাম (বাংলা)', f_nameEn:'নাম (English)', f_gender:'লিঙ্গ', male:'পুরুষ', female:'মহিলা',
+        f_father:'পিতার নাম', f_mother:'মাতার নাম', f_nidType:'NID ধরন', f_nid:'NID নম্বর', f_phone:'মোবাইল নম্বর',
+        f_passbook:'পাসবুক নম্বর', f_status:'স্ট্যাটাস', f_join:'যোগদানের তারিখ', f_admission:'ভর্তির তারিখ', f_closed:'বন্ধের তারিখ',
+        f_nominee:'নমিনির নাম', f_nomineeNid:'নমিনির NID', f_nomineeRel:'নমিনির সম্পর্ক',
+        f_division:'বিভাগ', f_district:'জেলা', f_upazila:'উপজেলা', f_village:'গ্রাম', f_postOffice:'ডাকঘর', f_postCode:'পোস্ট কোড',
+        f_branch:'শাখা', f_center:'কেন্দ্র', f_samity:'সমিতি', f_officer:'ফিল্ড অফিসার',
+        nidErr:'NID নম্বর ১০, ১৩ বা ১৭ ডিজিটের হতে হবে।', nameErr:'নাম (বাংলা বা English) লিখতেই হবে।', phoneErr:'সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ ডিজিট)।',
+        pendingMembers:'অপেক্ষমাণ সদস্য', pendingStaff:'অপেক্ষমাণ কর্মী', approve:'অনুমোদন', reject:'বাতিল করুন',
+        misApprove:'MIS অনুমোদন', bmApprove:'BM অনুমোদন', rejectReason:'বাতিলের কারণ লিখুন', officers:'কর্মকর্তা তালিকা',
+        newLoan:'নতুন ঋণ দিন', loanFormNote:'সুদ হিসাব: FLAT (সমতল) — মোট = মূলধন + সুদ।',
+        f_member:'সদস্য', f_product:'প্রোডাক্ট', f_principal:'মূলধন (৳)', f_percent:'সার্ভিস চার্জ % (ফ্ল্যাট)', f_kisti:'নিয়মিত কিস্তি (রাউন্ড, ৳)',
+        f_freq:'কিস্তির ধরন', weekly:'সাপ্তাহিক', monthly:'মাসিক', f_start:'শুরুর তারিখ', preview:'হিসাবের প্রিভিউ', schedPreview:'কিস্তি শিডিউল প্রিভিউ',
+        loanDetail:'ঋণের বিস্তারিত', installmentsList:'জমা হওয়া কিস্তি', noInstallments:'এখনো কোনো কিস্তি জমা হয়নি।',
+        payNote:'বিঃদ্রঃ লাইভ API-তে কিস্তি জমা দেওয়ার ফাংশন এখনো নেই — তাই এই টুল থেকে কিস্তি জমা রেকর্ড করা যাচ্ছে না। শিডিউল ও জমার তালিকা দেখা যাবে।',
+        savRecord:'সঞ্চয় লেনদেন', f_type:'ধরন', deposit:'জমা', withdraw:'উত্তোলন', f_kind:'সঞ্চয়ের ধরন', kindRegular:'নিয়মিত', kindExtra:'অতিরিক্ত', kindMonthly:'মাসিক',
+        f_amount:'টাকা (৳)', f_date:'তারিখ', f_note:'মন্তব্য', passbook:'পাসবুক / স্টেটমেন্ট', savList:'সঞ্চয় লেনদেনের তালিকা',
+        collSheet:'কালেকশন শিট', overdue:'মেয়াদোত্তীর্ণ তালিকা', upcoming:'আসন্ন পাওনা (৭ দিন)', selectSamity:'সমিতি বেছে নিন',
+        total:'মোট', from:'থেকে', to:'পর্যন্ত', reportType:'রিপোর্টের ধরন', runReport:'রিপোর্ট দেখুন',
+        repSummary:'সারসংক্ষেপ রিপোর্ট', repBorrowerLedger:'ঋণগ্রহীতার লেজার', repRepaySched:'পরিশোধ শিডিউল', repGroupLedger:'গ্রুপ লেজার',
+        repApproval:'অনুমোদনের তালিকা', repSavingsLedger:'সঞ্চয় লেজার', repMemberProfile:'সদস্য প্রোফাইল', repDisburse:'ঋণ বিতরণ', repBalance:'ঋণ ব্যালেন্স',
+        smsTpl:'মেসেজ টেমপ্লেট', smsTplHint:'[name] = সদস্যের নাম, [amount] = টাকা, [date] = তারিখ — প্রতিটি সদস্যের জন্য অটো বসবে।',
+        smsSource:'তালিকা বেছে নিন', srcMembers:'সব সদস্য', srcOverdue:'মেয়াদোত্তীর্ণ ঋণগ্রহীতা', sentMark:'পাঠানো হয়েছে',
+        sendSms:'SMS পাঠান', progress:'অগ্রগতি', sent:'পাঠানো', remaining:'বাকি',
+        calcNote:'একই নিয়ম: মোট = মূলধন + ফ্ল্যাট সুদ। সাপ্তাহিক ৪৬ কিস্তি (৪৫+১), মাসিক ১২ কিস্তি (১১+১)। শেষ কিস্তি = মোট − রাউন্ড × (মোট কিস্তি−১)।',
+        calcHistory:'হিসাবের ইতিহাস (এই সেশন)', calcEmpty:'এখনো কোনো হিসাব সংরক্ষণ হয়নি।', saveHist:'ইতিহাসে রাখুন', clearHist:'ইতিহাস মুছুন',
+        orgSettings:'প্রতিষ্ঠানের সেটিংস', orgName:'প্রতিষ্ঠানের নাম', scRate:'সার্ভিস চার্জ হার (%)', graceDays:'গ্রেস দিন', currency:'মুদ্রা',
+        schemaCheck:'ডাটাবেস যাচাই', schemaOk:'সব ট্যাব ঠিক আছে', runCheck:'যাচাই চালান',
+        importTitle:'সদস্য আমদানি (বাল্ক)', importNote:'আমদানি করা সদস্যরা "Pending Approval" হিসেবে যাবে। প্রতি লাইনে: নাম, মোবাইল নম্বর।',
+        pastePh:'এখানে পেস্ট করুন — প্রতি লাইনে একজন:\nরহিমা খাতুন, 01712345678\nকরিম উদ্দিন, 01812345678',
+        orFile:'অথবা ফাইল বেছে নিন (CSV / Excel / PDF / Word)', previewImport:'প্রিভিউ দেখুন', confirmImport:'আমদানি নিশ্চিত করুন',
+        valid:'সঠিক', duplicate:'ডুপ্লিকেট', invalid:'ভুল', importing:'আমদানি চলছে…', importDone:'আমদানি সম্পন্ন হয়েছে।',
+        chooseFirst:'আগে সমিতি বেছে নিন।', noRows:'কোনো সঠিক সারি পাওয়া যায়নি।',
+        memberId:'সদস্য আইডি', status:'স্ট্যাটাস', phone:'মোবাইল', address:'ঠিকানা',
+        lastModified:'সর্বশেষ পরিবর্তন', auditLog:'অডিট লগ', viewAll:'সব দেখুন',
+        selectMember:'সদস্য বেছে নিন', selectProduct:'প্রোডাক্ট বেছে নিন', kistiLine:'মোট ৳{total} • সুদ ৳{interest} • কিস্তি: ৳{kisti} × {n1} + শেষ কিস্তি ৳{last}',
+        date:'তারিখ', amount:'টাকা', dueDate:'পাওনার তারিখ', member:'সদস্য',
+        payKisti:'কিস্তি জমা দিন', receivedBy:'গ্রহণকারী', payBtn:'জমা করুন', closeLoanBtn:'ঋণ বন্ধ করুন',
+        confirmCloseLoan:'এই ঋণটি বন্ধ করতে চান? পুরোপুরি পরিশোধ হলেই বন্ধ হবে।', loanClosed:'ঋণ বন্ধ করা হয়েছে।',
+        payChecking:'উত্তর আসেনি — জমা হয়েছে কিনা যাচাই করা হচ্ছে…', payLanded:'জমা নিশ্চিত হয়েছে ✓',
+        lastKistiHint:'শেষ কিস্তির টাকা সাধারণ কিস্তির চেয়ে কম হতে পারে — টাকার ঘরে হাতে লিখে বদলে দিন।',
+        nextDue:'পরের পাওনা', remainingBal:'বাকি ব্যালেন্স', chooseKisti:'কোন কিস্তি?', newSamity:'নতুন সমিতি',
+        samityName:'সমিতির নাম', meetingDay:'সভার দিন', samityCode:'সমিতি কোড',
+        days:'শনিবার|রবিবার|সোমবার|মঙ্গলবার|বুধবার|বৃহস্পতিবার|শুক্রবার'
+      },
+      en: {
+        more:'More', dashboard:'Dashboard', members:'Members', loans:'Loans', savings:'Savings', collection:'Collection',
+        approvals:'Approvals', sms:'Bulk SMS', reports:'Reports', calculator:'Kisti Calculator', settings:'Settings', import:'Bulk Import',
+        loading:'Loading…', retry:'Retry', refresh:'Refresh', search:'Search', add:'Add', save:'Save',
+        cancel:'Cancel', close:'Close', edit:'Edit', del:'Delete', view:'View', print:'Print / PDF', exportCsv:'Export CSV',
+        call:'Call', smsOne:'SMS', statement:'Statement', details:'Details', schedule:'Schedule',
+        errGeneric:'Something went wrong.', errTimeout:'The server took too long to respond (timeout). Please retry.',
+        errNetwork:'Network problem — check your internet connection and retry.',
+        savedOk:'Saved.', deletedOk:'Deleted.', confirmDel:'Really delete this? This cannot be undone.',
+        yes:'Yes', no:'No',
+        branch:'Branch', totalMember:'Total Member', samity:'Samity', cumClosed:'Cum. Closed Member', totalBorrower:'Total Borrower',
+        regularBorrower:'Regular Borrower', admissionMonth:'Admission This Month', dropMonth:'Drop This Month', cumDisb:'Cumulative Disbursement',
+        curDisb:'Current Disbursed', totalOutstanding:'Total Outstanding', totalRecoverable:'Total Recoverable', totalRecovery:'Total Recovery',
+        todaySec:'Today at a Glance', activeLoans:'Active Loans', overdueLoans:'Overdue Loans', overdueAmount:'Overdue Amount',
+        weekDue:'Due This Week', weekCollected:'Collected This Week', monthDue:'Due This Month', monthCollected:'Collected This Month',
+        totalSavings:'Total Savings', indicators:'Indicators',
+        searchMemberPh:'Search by ID, name, mobile, NID, passbook, upazila or nominee',
+        noMembers:'No members found.', noLoans:'No loans found.', noData:'No data found.',
+        addMember:'Add New Member', editMember:'Edit Member', memberFormNote:'Members can be added without a photo (no photo upload in the web tool).',
+        f_nameBn:'Name (Bangla)', f_nameEn:'Name (English)', f_gender:'Gender', male:'Male', female:'Female',
+        f_father:"Father's Name", f_mother:"Mother's Name", f_nidType:'NID Type', f_nid:'NID Number', f_phone:'Mobile Number',
+        f_passbook:'Passbook No.', f_status:'Status', f_join:'Join Date', f_admission:'Admission Date', f_closed:'Closed Date',
+        f_nominee:"Nominee's Name", f_nomineeNid:"Nominee's NID", f_nomineeRel:'Nominee Relation',
+        f_division:'Division', f_district:'District', f_upazila:'Upazila', f_village:'Village', f_postOffice:'Post Office', f_postCode:'Post Code',
+        f_branch:'Branch', f_center:'Center', f_samity:'Samity', f_officer:'Field Officer',
+        nidErr:'NID number must be 10, 13 or 17 digits.', nameErr:'Name (Bangla or English) is required.', phoneErr:'Enter a valid mobile number (starts with 01, 11 digits).',
+        pendingMembers:'Pending Members', pendingStaff:'Pending Staff', approve:'Approve', reject:'Reject',
+        misApprove:'MIS Approve', bmApprove:'BM Approve', rejectReason:'Write the reason for rejection', officers:'Officers',
+        newLoan:'New Loan', loanFormNote:'Interest: FLAT — total = principal + interest.',
+        f_member:'Member', f_product:'Product', f_principal:'Principal (৳)', f_percent:'Service Charge % (flat)', f_kisti:'Regular Kisti (round, ৳)',
+        f_freq:'Frequency', weekly:'Weekly', monthly:'Monthly', f_start:'Start Date', preview:'Calculation Preview', schedPreview:'Schedule Preview',
+        loanDetail:'Loan Details', installmentsList:'Recorded Installments', noInstallments:'No installments recorded yet.',
+        payNote:'Note: the live API has no kisti-payment function yet, so payments cannot be recorded from this tool. Schedule and payment history can be viewed.',
+        savRecord:'Savings Transaction', f_type:'Type', deposit:'Deposit', withdraw:'Withdraw', f_kind:'Savings Kind', kindRegular:'Regular', kindExtra:'Extra', kindMonthly:'Monthly',
+        f_amount:'Amount (৳)', f_date:'Date', f_note:'Note', passbook:'Passbook / Statement', savList:'Savings Transactions',
+        collSheet:'Collection Sheet', overdue:'Overdue List', upcoming:'Upcoming Dues (7 days)', selectSamity:'Select a samity',
+        total:'Total', from:'From', to:'To', reportType:'Report Type', runReport:'Show Report',
+        repSummary:'Summary Report', repBorrowerLedger:'Borrower Ledger', repRepaySched:'Repayment Schedule', repGroupLedger:'Group Ledgers',
+        repApproval:'Approval List', repSavingsLedger:'Savings Ledger', repMemberProfile:'Member Profile', repDisburse:'Loan Disburse', repBalance:'Loan Balance',
+        smsTpl:'Message Template', smsTplHint:'[name] = member name, [amount] = amount, [date] = date — filled automatically per member.',
+        smsSource:'Choose list', srcMembers:'All Members', srcOverdue:'Overdue Borrowers', sentMark:'Sent',
+        sendSms:'Send SMS', progress:'Progress', sent:'sent', remaining:'remaining',
+        calcNote:'Same rule: total = principal + flat interest. Weekly 46 kisti (45+1), monthly 12 (11+1). Last kisti = total − round × (total kisti − 1).',
+        calcHistory:'Calculation History (this session)', calcEmpty:'No saved calculations yet.', saveHist:'Save to History', clearHist:'Clear History',
+        orgSettings:'Organization Settings', orgName:'Organization Name', scRate:'Service Charge Rate (%)', graceDays:'Grace Days', currency:'Currency',
+        schemaCheck:'Database Check', schemaOk:'All tabs OK', runCheck:'Run Check',
+        importTitle:'Bulk Member Import', importNote:'Imported members start as "Pending Approval". One per line: name, mobile number.',
+        pastePh:'Paste here — one member per line:\nRahima Khatun, 01712345678\nKarim Uddin, 01812345678',
+        orFile:'Or choose a file (CSV / Excel / PDF / Word)', previewImport:'Preview', confirmImport:'Confirm Import',
+        valid:'Valid', duplicate:'Duplicate', invalid:'Invalid', importing:'Importing…', importDone:'Import complete.',
+        chooseFirst:'Select a samity first.', noRows:'No valid rows found.',
+        memberId:'Member ID', status:'Status', phone:'Mobile', address:'Address',
+        lastModified:'Last Modified', auditLog:'Audit Log', viewAll:'View All',
+        selectMember:'Select a member', selectProduct:'Select a product', kistiLine:'Total ৳{total} • Interest ৳{interest} • Kisti: ৳{kisti} × {n1} + last kisti ৳{last}',
+        date:'Date', amount:'Amount', dueDate:'Due Date', member:'Member',
+        payKisti:'Record Kisti Payment', receivedBy:'Received By', payBtn:'Record Payment', closeLoanBtn:'Close Loan',
+        confirmCloseLoan:'Close this loan? It must be fully paid first.', loanClosed:'Loan closed.',
+        payChecking:'No response — checking whether the payment landed…', payLanded:'Payment confirmed ✓',
+        lastKistiHint:'The last kisti is usually smaller than the regular one — edit the amount by hand if needed.',
+        nextDue:'Next Due', remainingBal:'Remaining Balance', chooseKisti:'Which kisti?', newSamity:'New Samity',
+        samityName:'Samity Name', meetingDay:'Meeting Day', samityCode:'Samity Code',
+        days:'Saturday|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday'
+      }
+    };
+    function t(k) { return (STR[LANG] && STR[LANG][k]) || STR.bn[k] || k; }
+
+    /* Column labels for generic tables */
+    var COL = {
+      member_id:['সদস্য আইডি','Member ID'], loan_id:['ঋণ আইডি','Loan ID'], name:['নাম','Name'], name_bn:['নাম (বাংলা)','Name (BN)'],
+      name_en:['নাম (EN)','Name (EN)'], phone:['মোবাইল','Phone'], mobile:['মোবাইল','Mobile'], samity:['সমিতি','Samity'],
+      samity_code:['সমিতি কোড','Samity Code'], samity_name:['সমিতির নাম','Samity Name'], center_code:['কেন্দ্র কোড','Center Code'],
+      branch_code:['শাখা কোড','Branch Code'], status:['স্ট্যাটাস','Status'], amount:['টাকা','Amount'], nid:['NID','NID'],
+      passbook_no:['পাসবুক নং','Passbook No'], upazila:['উপজেলা','Upazila'], district:['জেলা','District'], village:['গ্রাম','Village'],
+      gender:['লিঙ্গ','Gender'], father_name:['পিতার নাম','Father'], mother_name:['মাতার নাম','Mother'],
+      nominee_name:['নমিনি','Nominee'], admission_date:['ভর্তির তারিখ','Admission'], join_date:['যোগদান','Join Date'],
+      closed_date:['বন্ধের তারিখ','Closed'], due_date:['পাওনার তারিখ','Due Date'], next_due_date:['পরের পাওনা','Next Due'],
+      pay_date:['জমার তারিখ','Pay Date'], txn_date:['তারিখ','Date'], type:['ধরন','Type'], kind:['সঞ্চয়ের ধরন','Kind'],
+      balance_after:['ব্যালেন্স','Balance'], total_payable:['মোট পরিশোধযোগ্য','Total Payable'], remaining:['বাকি','Remaining'],
+      collected_total:['আদায়','Collected'], installments_paid:['জমা কিস্তি','Paid Kisti'], installments_total:['মোট কিস্তি','Total Kisti'],
+      installment_amount:['কিস্তির টাকা','Kisti Amount'], frequency:['ধরন','Frequency'], start_date:['শুরুর তারিখ','Start'],
+      first_due_date:['প্রথম পাওনা','First Due'], product_name:['প্রোডাক্ট','Product'], product_code:['প্রোডাক্ট কোড','Product Code'],
+      service_charge_rate:['সার্ভিস চার্জ %','SC %'], officer_id:['অফিসার আইডি','Officer ID'], officer_name:['অফিসার','Officer'],
+      role:['ভূমিকা','Role'], access_level:['অ্যাক্সেস','Access'], area:['এলাকা','Area'], email:['ইমেইল','Email'],
+      savings_id:['সঞ্চয় আইডি','Savings ID'], installment_id:['কিস্তি আইডি','Installment ID'], received_by:['গ্রহণকারী','Received By'],
+      note:['মন্তব্য','Note'], last_modified_by_name:['পরিবর্তনকারী','Modified By'], last_modified_at:['পরিবর্তনের সময়','Modified At'],
+      meeting_day:['সভার দিন','Meeting Day'], center_name:['কেন্দ্রের নাম','Center Name'], branch_name:['শাখার নাম','Branch Name'],
+      principal_paid:['মূলধন জমা','Principal Paid'], sc_paid:['সার্ভিস চার্জ জমা','SC Paid'], sc_total:['মোট সার্ভিস চার্জ','SC Total'],
+      division:['বিভাগ','Division'], post_office:['ডাকঘর','Post Office'], post_code:['পোস্ট কোড','Post Code'],
+      nominee_nid:['নমিনির NID','Nominee NID'], nominee_relation:['নমিনির সম্পর্ক','Nominee Relation'], nid_type:['NID ধরন','NID Type'],
+      savings_balance_regular:['সঞ্চয় (নিয়মিত)','Savings (Regular)'], savings_balance_extra:['সঞ্চয় (অতিরিক্ত)','Savings (Extra)'],
+      savings_balance_monthly:['সঞ্চয় (মাসিক)','Savings (Monthly)'], approved_by_name:['অনুমোদনকারী','Approved By'],
+      mis_approved_by_name:['MIS অনুমোদন','MIS By'], bm_approved_by_name:['BM অনুমোদন','BM By'], reject_reason:['বাতিলের কারণ','Reject Reason']
+    };
+    function colLabel(k) { var c = COL[k]; if (c) return LANG === 'bn' ? c[0] : c[1]; return k.replace(/_/g, ' '); }
+
+    /* ================= Utils ================= */
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+    function fmtNum(v) { return num(v).toLocaleString(LANG === 'bn' ? 'bn-BD' : 'en-US'); }
+    function fmtMoney(v) { return '৳' + fmtNum(v); }
+    function fmtPhone(v) {
+      if (v == null || v === '') return '';
+      var d = String(v).replace(/\D/g, '');
+      if (d.length === 10 && d.charAt(0) === '1') d = '0' + d;
+      if (d.length === 13 && d.indexOf('880') === 0) d = '0' + d.slice(3);
+      return d || String(v);
+    }
+    function fmtVal(v) {
+      if (v == null || v === '') return '—';
+      if (typeof v === 'number') return fmtNum(v);
+      var s = String(v);
+      var m = s.match(/^(\d{4})-(\d{2})-(\d{2})T/);
+      if (m) return m[1] + '-' + m[2] + '-' + m[3];
+      return s;
+    }
+    function todayStr() { var d = new Date(); function p(x) { return (x < 10 ? '0' : '') + x; } return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+    function addDays(ds, n) { var d = new Date(ds + 'T00:00:00'); d.setDate(d.getDate() + n); function p(x) { return (x < 10 ? '0' : '') + x; } return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+    function addMonths(ds, n) { var d = new Date(ds + 'T00:00:00'); d.setMonth(d.getMonth() + n); function p(x) { return (x < 10 ? '0' : '') + x; } return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+    var view = document.getElementById('view');
+    function loadingHtml() { return '<div class="loading"><span class="spin"></span>' + esc(t('loading')) + '</div>'; }
+    function errHtml(e) { return '<div class="err">' + esc(apiErrorText(e)) + '</div><button type="button" class="btn ghost" onclick="rerender()">' + esc(t('retry')) + '</button>'; }
+    function emptyHtml(msg) { return '<div class="empty">' + esc(msg || t('noData')) + '</div>'; }
+    var toastTimer = null;
+    function toast(msg, bad) {
+      var el = document.getElementById('toast');
+      el.innerHTML = msg; el.className = bad ? 'show bad' : 'show';
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.className = ''; }, 3400);
+    }
+    function openModal(html) { var v = document.getElementById('modalVeil'); document.getElementById('modalBox').innerHTML = html; v.classList.add('open'); }
+    function closeModal() { document.getElementById('modalVeil').classList.remove('open'); }
+    document.getElementById('modalVeil').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+    function confirmModal(msg) {
+      return new Promise(function (resolve) {
+        openModal('<h3>' + esc(msg) + '</h3><div class="btnrow" style="margin-top:14px">' +
+          '<button type="button" class="btn danger" id="cfYes">' + esc(t('yes')) + '</button>' +
+          '<button type="button" class="btn ghost" id="cfNo">' + esc(t('no')) + '</button></div>');
+        document.getElementById('cfYes').onclick = function () { closeModal(); resolve(true); };
+        document.getElementById('cfNo').onclick = function () { closeModal(); resolve(false); };
+      });
+    }
+    function downloadCsv(filename, csvText) {
+      var blob = new Blob(['\ufeff' + csvText], { type: 'text/csv;charset=utf-8' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    }
+    /* Generic responsive table from an array of objects */
+    function genericTable(rows, opts) {
+      opts = opts || {};
+      if (!rows || !rows.length) return emptyHtml(opts.emptyMsg);
+      var cols = [];
+      rows.forEach(function (r) { Object.keys(r).forEach(function (k) { if (cols.indexOf(k) < 0 && k !== 'ok') cols.push(k); }); });
+      if (opts.hide) cols = cols.filter(function (c) { return opts.hide.indexOf(c) < 0; });
+      if (opts.only) cols = opts.only.filter(function (c) { return cols.indexOf(c) >= 0; });
+      var h = '<div class="twrap"><table class="data"><thead><tr>';
+      cols.forEach(function (c) { var isNum = rows.some(function (r) { return typeof r[c] === 'number'; }); h += '<th class="' + (isNum ? 'num' : '') + '">' + esc(colLabel(c)) + '</th>'; });
+      if (opts.actions) h += '<th></th>';
+      h += '</tr></thead><tbody>';
+      rows.forEach(function (r, i) {
+        h += '<tr>';
+        cols.forEach(function (c) {
+          var v = r[c]; var isNum = typeof v === 'number';
+          h += '<td data-l="' + esc(colLabel(c)) + '" class="' + (isNum ? 'num' : '') + '">' + esc(fmtVal(v)) + '</td>';
+        });
+        if (opts.actions) h += '<td>' + opts.actions(r, i) + '</td>';
+        h += '</tr>';
+      });
+      return h + '</tbody></table></div>';
+    }
+    function kvHtml(obj, keys) {
+      var ks = keys || Object.keys(obj);
+      var h = '<dl class="kv">';
+      ks.forEach(function (k) { if (obj[k] !== undefined && obj[k] !== '') h += '<dt>' + esc(colLabel(k)) + '</dt><dd>' + esc(fmtVal(obj[k])) + '</dd>'; });
+      return h + '</dl>';
+    }
+    function renderGenericData(data, skipKeys) {
+      /* Renders any API payload: arrays as tables, objects as KV */
+      var h = ''; var rendered = false;
+      Object.keys(data).forEach(function (k) {
+        if (k === 'ok' || (skipKeys && skipKeys.indexOf(k) >= 0)) return;
+        var v = data[k];
+        if (Array.isArray(v)) {
+          if (v.length && typeof v[0] === 'object') { h += genericTable(v); rendered = true; }
+          else if (v.length) { h += '<p>' + v.map(esc).join(', ') + '</p>'; rendered = true; }
+        } else if (v && typeof v === 'object') {
+          h += kvHtml(v); rendered = true;
+        } else if (v !== '' && v != null) {
+          h += '<p><strong>' + esc(colLabel(k)) + ':</strong> ' + esc(fmtVal(v)) + '</p>'; rendered = true;
+        }
+      });
+      return rendered ? h : emptyHtml();
+    }
+    function parseCsv(text) {
+      var rows = [], row = [], cur = '', inQ = false;
+      for (var i = 0; i < text.length; i++) {
+        var c = text[i];
+        if (inQ) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else inQ = false; } else cur += c; }
+        else if (c === '"') inQ = true;
+        else if (c === ',') { row.push(cur); cur = ''; }
+        else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.length > 1 || row[0] !== '') rows.push(row); row = []; }
+        else cur += c;
+      }
+      row.push(cur); if (row.length > 1 || row[0] !== '') rows.push(row);
+      return rows;
+    }
+    </script>
+    <script>
+    'use strict';
+    /* ================= App state & navigation ================= */
+    var NAV = [
+      { id: 'dashboard', icon: '▦' }, { id: 'members', icon: '👥' }, { id: 'loans', icon: '💳' },
+      { id: 'savings', icon: '🏦' }, { id: 'collection', icon: '🧾' }, { id: 'approvals', icon: '✅' },
+      { id: 'import', icon: '📥' }, { id: 'sms', icon: '✉️' }, { id: 'reports', icon: '📊' },
+      { id: 'calculator', icon: '🧮' }, { id: 'settings', icon: '⚙️' }
+    ];
+    var BOTTOM = ['dashboard', 'members', 'loans', 'collection'];
+    var state = {
+      route: 'dashboard', settings: null,
+      members: null, samities: null, officers: null, products: null, branches: null, centers: null,
+      memberQuery: '', collTab: 'sheet', collSamity: '',
+      smsSource: 'members', smsRows: [], smsSent: {}, smsTpl: null,
+      calcHistory: [], importRows: null, reportData: null
+    };
+    function navIcon(id) { for (var i = 0; i < NAV.length; i++) if (NAV[i].id === id) return NAV[i].icon; return '•'; }
+    function buildNav() {
+      var side = document.getElementById('sideNav');
+      side.innerHTML = NAV.map(function (n) {
+        return '<button type="button" class="navbtn' + (state.route === n.id ? ' on' : '') + '" data-nav="' + n.id + '"><span class="ic">' + n.icon + '</span>' + esc(t(n.id)) + '</button>';
+      }).join('');
+      var bottom = document.getElementById('bottomNav');
+      bottom.innerHTML = BOTTOM.map(function (id) {
+        return '<button type="button" class="' + (state.route === id ? 'on' : '') + '" data-nav="' + id + '"><span class="ic">' + navIcon(id) + '</span>' + esc(t(id)) + '</button>';
+      }).join('') + '<button type="button" id="moreBtn"><span class="ic">☰</span>' + esc(t('more')) + '</button>';
+      var grid = document.getElementById('moreGrid');
+      grid.innerHTML = NAV.filter(function (n) { return BOTTOM.indexOf(n.id) < 0; }).map(function (n) {
+        return '<button type="button" data-nav="' + n.id + '"><span class="ic">' + n.icon + '</span>' + esc(t(n.id)) + '</button>';
+      }).join('');
+      document.getElementById('moreTitle').innerHTML = t('more');
+      document.querySelectorAll('[data-nav]').forEach(function (b) {
+        b.addEventListener('click', function () { go(b.getAttribute('data-nav')); });
+      });
+      document.getElementById('moreBtn').addEventListener('click', function () { document.getElementById('moreVeil').classList.add('open'); });
+    }
+    document.getElementById('moreVeil').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('open'); });
+    function go(route) {
+      state.route = route;
+      document.getElementById('moreVeil').classList.remove('open');
+      buildNav(); render();
+      window.scrollTo(0, 0);
+    }
+    function rerender() { render(); }
+    function setLang(l) {
+      LANG = l;
+      document.getElementById('langBn').className = l === 'bn' ? 'on' : '';
+      document.getElementById('langEn').className = l === 'en' ? 'on' : '';
+      document.documentElement.lang = l;
+      buildNav(); render();
+    }
+    document.getElementById('langBn').addEventListener('click', function () { setLang('bn'); });
+    document.getElementById('langEn').addEventListener('click', function () { setLang('en'); });
+
+    function head(titleKey, extra) {
+      return '<div class="view-head"><h2>' + esc(t(titleKey)) + '</h2><span class="sp"></span>' + (extra || '') +
+        '<button type="button" class="btn ghost small noprint" onclick="rerender()">↻ ' + esc(t('refresh')) + '</button></div>';
+    }
+    function render() {
+      var r = state.route;
+      if (r === 'dashboard') return vDashboard();
+      if (r === 'members') return vMembers();
+      if (r === 'import') return vImport();
+      if (r === 'loans') return vLoans();
+      if (r === 'savings') return vSavings();
+      if (r === 'collection') return vCollection();
+      if (r === 'approvals') return vApprovals();
+      if (r === 'sms') return vSms();
+      if (r === 'reports') return vReports();
+      if (r === 'calculator') return vCalculator();
+      if (r === 'settings') return vSettings();
+    }
+
+    /* ================= Shared loaders ================= */
+    function loadMembers(force) {
+      if (state.members && !force) return Promise.resolve(state.members);
+      return api('listMembers', {}).then(function (r) { state.members = r.members || []; return state.members; });
+    }
+    function loadSamities(force) {
+      if (state.samities && !force) return Promise.resolve(state.samities);
+      return api('listSamities', {}).then(function (r) { state.samities = r.samities || []; return state.samities; });
+    }
+    function loadOfficers(force) {
+      if (state.officers && !force) return Promise.resolve(state.officers);
+      return api('listOfficers', {}).then(function (r) { state.officers = r.officers || []; return state.officers; });
+    }
+    function loadProducts() {
+      if (state.products) return Promise.resolve(state.products);
+      return api('exportSheetCsv', 'Products').then(function (r) {
+        var rows = parseCsv(r.csv || '');
+        var headRow = rows.shift() || [];
+        state.products = rows.filter(function (x) { return x.join('').trim() !== ''; }).map(function (x) {
+          var o = {}; headRow.forEach(function (k, i) { o[k] = x[i] || ''; }); return o;
+        });
+        return state.products;
+      }).catch(function () { state.products = []; return state.products; });
+    }
+    function csvToObjs(csv) {
+      var rows = parseCsv(csv || ''); var h = rows.shift() || [];
+      return rows.filter(function (x) { return x.join('').trim() !== ''; }).map(function (x) {
+        var o = {}; h.forEach(function (k, i) { o[k] = x[i] || ''; }); return o;
+      });
+    }
+    function loadBranchesCenters() {
+      if (state.branches && state.centers) return Promise.resolve();
+      var branchesP = api('listBranches', {}).then(function (r) { return r.branches || []; })
+        .catch(function () {
+          return api('exportSheetCsv', 'Branches').then(function (r) { return csvToObjs(r.csv); }).catch(function () { return []; });
+        });
+      return branchesP.then(function (branches) {
+        state.branches = branches;
+        var centersP = Promise.all(branches.map(function (b) {
+          return api('listCenters', { branch_code: b.branch_code }).then(function (r) { return r.centers || []; }).catch(function () { return null; });
+        })).then(function (lists) {
+          if (lists.some(function (x) { return x === null; })) throw new Error('centers fallback');
+          var all = []; lists.forEach(function (l) { all = all.concat(l); }); return all;
+        }).catch(function () {
+          return api('exportSheetCsv', 'Centers').then(function (r) { return csvToObjs(r.csv); }).catch(function () { return []; });
+        });
+        return centersP.then(function (centers) { state.centers = centers; });
+      });
+    }
+    function centersForBranch(branchCode) {
+      return (state.centers || []).filter(function (c) { return !branchCode || String(c.branch_code) === String(branchCode); });
+    }
+    function memberName(m) { return m.name_bn || m.name_en || m.name || ''; }
+    function memberById(id) {
+      if (!state.members) return null;
+      for (var i = 0; i < state.members.length; i++) if (String(state.members[i].member_id) === String(id)) return state.members[i];
+      return null;
+    }
+    function memberOptions(sel) {
+      return '<option value="">' + esc(t('selectMember')) + '</option>' + (state.members || []).map(function (m) {
+        return '<option value="' + esc(m.member_id) + '"' + (String(sel) === String(m.member_id) ? ' selected' : '') + '>' +
+          esc(m.member_id) + ' — ' + esc(memberName(m)) + '</option>';
+      }).join('');
+    }
+    function samityOptions(sel) {
+      return '<option value="">' + esc(t('selectSamity')) + '</option>' + (state.samities || []).map(function (s) {
+        var code = s.samity_code || s.samity || '';
+        return '<option value="' + esc(code) + '"' + (String(sel) === String(code) ? ' selected' : '') + '>' +
+          esc(code) + (s.samity_name ? ' — ' + esc(s.samity_name) : '') + '</option>';
+      }).join('');
+    }
+
+    /* ================= Dashboard ================= */
+    function statCard(label, value, money) {
+      return '<div class="stat' + (money ? ' money' : '') + '"><div class="v">' + (money ? fmtMoney(value) : fmtNum(value)) + '</div><div class="l">' + esc(label) + '</div></div>';
+    }
+    function indBar(label, pct, amount) {
+      var p = Math.max(0, Math.min(100, num(pct)));
+      var cls = p >= 90 ? '' : (p >= 70 ? 'warn' : 'bad');
+      if (label.indexOf('PAR') === 0) cls = p <= 5 ? '' : (p <= 15 ? 'warn' : 'bad');
+      return '<div class="indrow"><div class="lab"><span><strong>' + esc(label) + '</strong>' +
+        (amount != null ? ' <span class="muted small">(' + fmtMoney(amount) + ')</span>' : '') +
+        '</span><span><strong>' + esc(fmtNum(Math.round(num(pct) * 10) / 10)) + '%</strong></span></div>' +
+        '<div class="bar"><i class="' + cls + '" style="width:' + p + '%"></i></div></div>';
+    }
+    function vDashboard() {
+      view.innerHTML = head('dashboard') + loadingHtml();
+      api('getDashboard', {}).then(function (r) {
+        if (state.route !== 'dashboard') return;
+        var d = r.dashboard || {}; var ind = d.indicators || {};
+        var h = head('dashboard');
+        h += '<div class="stats">' +
+          statCard(t('branch'), d.branchCount) + statCard(t('totalMember'), d.totalMembers) +
+          statCard(t('samity'), d.samityCount) + statCard(t('cumClosed'), d.cumClosedMembers) +
+          statCard(t('totalBorrower'), d.totalBorrowers) + statCard(t('regularBorrower'), d.regularBorrowers) +
+          statCard(t('admissionMonth'), d.admissionThisMonth) + statCard(t('dropMonth'), d.dropThisMonth) +
+          statCard(t('cumDisb'), d.cumDisbursement, true) + statCard(t('curDisb'), d.currentDisbursed, true) +
+          statCard(t('totalOutstanding'), d.totalOutstanding, true) + statCard(t('totalRecoverable'), d.totalRecoverable, true) +
+          statCard(t('totalRecovery'), d.totalRecovery, true) + '</div>';
+        h += '<div class="secttl">' + esc(t('todaySec')) + (d.today ? ' <span class="chip goldc">' + esc(d.today) + '</span>' : '') + '</div>';
+        h += '<div class="stats">' +
+          statCard(t('activeLoans'), d.activeLoans) + statCard(t('overdueLoans'), d.overdueCount) +
+          statCard(t('overdueAmount'), d.overdueAmount, true) + statCard(t('weekDue'), d.weekDue, true) +
+          statCard(t('weekCollected'), d.weekCollected, true) + statCard(t('monthDue'), d.monthDue, true) +
+          statCard(t('monthCollected'), d.collectedThisMonth, true) + statCard(t('totalSavings'), d.totalSavings, true) + '</div>';
+        h += '<div class="card"><h3>' + esc(t('indicators')) + '</h3>' +
+          indBar('CRR', ind.crr) + indBar('PAR7', ind.par7, ind.par7Amount) + indBar('PAR30', ind.par30, ind.par30Amount) +
+          indBar('PAR90', ind.par90, ind.par90Amount) + indBar('OTR', ind.otr) + '</div>';
+        view.innerHTML = h;
+      }).catch(function (e) { if (state.route === 'dashboard') view.innerHTML = head('dashboard') + errHtml(e); });
+    }
+
+    /* ================= Members ================= */
+    function memberCard(m) {
+      var ph = fmtPhone(m.phone || m.mobile);
+      var name = memberName(m);
+      var meta = [m.member_id ? 'ID: ' + m.member_id : '', m.samity_code || m.samity ? (t('samity') + ': ' + (m.samity_code || m.samity)) : '',
+        m.upazila || '', m.status || ''].filter(Boolean).join(' • ');
+      var h = '<div class="mcard"><div class="nm">' + esc(name || m.member_id || '') + '</div><div class="meta">' + esc(meta) +
+        (ph ? '<br>📱 ' + esc(ph) : '') + (m.nid ? ' • NID: ' + esc(m.nid) : '') + (m.passbook_no ? ' • ' + esc(t('f_passbook')) + ': ' + esc(m.passbook_no) : '') + '</div>';
+      h += '<div class="iconbtns">';
+      if (ph) h += '<a class="ibtn call" href="tel:' + esc(ph) + '">📞 ' + esc(t('call')) + '</a>' +
+        '<a class="ibtn" href="sms:' + esc(ph) + '">✉️ ' + esc(t('smsOne')) + '</a>';
+      h += '<button type="button" class="ibtn" data-stmt="' + esc(m.member_id) + '">📄 ' + esc(t('statement')) + '</button>' +
+        '<button type="button" class="ibtn" data-editm="' + esc(m.member_id) + '">✏️ ' + esc(t('edit')) + '</button>' +
+        '<button type="button" class="ibtn" data-delm="' + esc(m.member_id) + '">🗑 ' + esc(t('del')) + '</button></div></div>';
+      return h;
+    }
+    function vMembers() {
+      view.innerHTML = head('members', '<button type="button" class="btn terra" id="addMemberBtn">＋ ' + esc(t('addMember')) + '</button>' +
+        '<button type="button" class="btn ghost small" id="expMembers">⬇ ' + esc(t('exportCsv')) + '</button>') + loadingHtml();
+      document.getElementById('addMemberBtn').addEventListener('click', function () { memberForm(null); });
+      document.getElementById('expMembers').addEventListener('click', function () { exportSheet('Members'); });
+      loadMembers().then(function (members) {
+        if (state.route !== 'members') return;
+        drawMemberList(members);
+      }).catch(function (e) { if (state.route === 'members') view.innerHTML = head('members') + errHtml(e); });
+    }
+    function drawMemberList(members) {
+      var q = state.memberQuery.trim().toLowerCase();
+      var list = members.filter(function (m) {
+        if (!q) return true;
+        var hay = [m.member_id, m.name_bn, m.name_en, m.phone, m.mobile, m.nid, m.passbook_no, m.upazila, m.nominee_name, m.samity, m.samity_code].join(' ').toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+      var h = head('members', '<button type="button" class="btn terra" id="addMemberBtn">＋ ' + esc(t('addMember')) + '</button>' +
+        '<button type="button" class="btn ghost small" id="expMembers">⬇ ' + esc(t('exportCsv')) + '</button>');
+      h += '<div class="searchbar"><input type="search" id="mq" placeholder="' + esc(t('searchMemberPh')) + '" value="' + esc(state.memberQuery) + '"></div>';
+      h += '<p class="small muted">' + esc(t('total')) + ': ' + esc(fmtNum(list.length)) + '</p>';
+      h += list.length ? list.map(memberCard).join('') : emptyHtml(t('noMembers'));
+      view.innerHTML = h;
+      document.getElementById('addMemberBtn').addEventListener('click', function () { memberForm(null); });
+      document.getElementById('expMembers').addEventListener('click', function () { exportSheet('Members'); });
+      var inp = document.getElementById('mq');
+      inp.addEventListener('input', function () {
+        state.memberQuery = inp.value;
+        var pos = inp.selectionStart;
+        drawMemberList(state.members || []);
+        var n = document.getElementById('mq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (_) {}
+      });
+      view.querySelectorAll('[data-stmt]').forEach(function (b) { b.addEventListener('click', function () { showStatement(b.getAttribute('data-stmt')); }); });
+      view.querySelectorAll('[data-editm]').forEach(function (b) { b.addEventListener('click', function () { memberForm(memberById(b.getAttribute('data-editm'))); }); });
+      view.querySelectorAll('[data-delm]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-delm');
+          confirmModal(t('confirmDel')).then(function (ok) {
+            if (!ok) return;
+            api('deleteMember', { member_id: id }).then(function () {
+              state.members = null; toast(t('deletedOk')); vMembers();
+            }).catch(function (e) { toast(apiErrorText(e), true); });
+          });
+        });
+      });
+    }
+    function showStatement(memberId) {
+      openModal('<h3>' + esc(t('statement')) + ' — ' + esc(memberId) + '</h3>' + loadingHtml());
+      api('getMemberStatement', { member_id: memberId }).then(function (r) {
+        document.getElementById('modalBox').innerHTML = '<button type="button" class="btn ghost small x" onclick="closeModal()">✕</button>' +
+          '<h3>' + esc(t('statement')) + ' — ' + esc(memberId) + '</h3>' + renderGenericData(r) +
+          '<div class="btnrow noprint" style="margin-top:12px"><button type="button" class="btn ghost" onclick="closeModal()">' + esc(t('close')) + '</button></div>';
+      }).catch(function (e) {
+        document.getElementById('modalBox').innerHTML = '<div class="err">' + esc(apiErrorText(e)) + '</div><button type="button" class="btn ghost" onclick="closeModal()">' + esc(t('close')) + '</button>';
+      });
+    }
+    function exportSheet(sheet) {
+      toast(t('loading'));
+      api('exportSheetCsv', sheet).then(function (r) {
+        if (r.csv) downloadCsv(r.filename || ('gramaus-' + sheet.toLowerCase() + '.csv'), r.csv);
+        else toast(t('noData'), true);
+      }).catch(function (e) { toast(apiErrorText(e), true); });
+    }
+    function fInput(id, label, val, opts) {
+      opts = opts || {};
+      return '<label class="f' + (opts.full ? ' full' : '') + '"><span class="fl">' + esc(label) + (opts.req ? ' <span class="req">*</span>' : '') + '</span>' +
+        '<input type="' + (opts.type || 'text') + '" id="' + id + '" value="' + esc(val == null ? '' : val) + '"' +
+        (opts.inputmode ? ' inputmode="' + opts.inputmode + '"' : '') + '>' + (opts.hint ? '<span class="hint">' + esc(opts.hint) + '</span>' : '') + '</label>';
+    }
+    function fSelect(id, label, options, val) {
+      return '<label class="f"><span class="fl">' + esc(label) + '</span><select id="' + id + '">' + options.map(function (o) {
+        return '<option value="' + esc(o[0]) + '"' + (String(val) === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
+      }).join('') + '</select></label>';
+    }
+    function memberForm(m) {
+      Promise.all([loadSamities().catch(function () { return []; }), loadBranchesCenters().catch(function () {})]).then(function () {
+        var isNew = !m; m = m || {};
+        var branchOpts = [['', '—']].concat((state.branches || []).map(function (b) { return [b.branch_code, b.branch_code + ' — ' + (b.branch_name || '')]; }));
+        function centerOptsFor(bc, sel) {
+          return [['', '—']].concat(centersForBranch(bc).map(function (c) { return [c.center_code, c.center_code + ' — ' + (c.center_name || '')]; }))
+            .map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(sel) === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('');
+        }
+        var samOpts = [['', '—']].concat((state.samities || []).map(function (s) { return [s.samity_code || s.samity, (s.samity_code || '') + ' — ' + (s.samity_name || s.samity || '')]; }));
+        var h = head('members') + '<div class="card"><h3>' + esc(isNew ? t('addMember') : t('editMember')) + '</h3>' +
+          '<p class="small muted">' + esc(t('memberFormNote')) + '</p><div class="fgrid">' +
+          fInput('mf_name_bn', t('f_nameBn'), m.name_bn) + fInput('mf_name_en', t('f_nameEn'), m.name_en) +
+          fSelect('mf_gender', t('f_gender'), [['মহিলা', t('female')], ['পুরুষ', t('male')]], m.gender || 'মহিলা') +
+          fInput('mf_phone', t('f_phone'), fmtPhone(m.phone || m.mobile), { type: 'tel', req: true }) +
+          fInput('mf_father', t('f_father'), m.father_name) + fInput('mf_mother', t('f_mother'), m.mother_name) +
+          fSelect('mf_nid_type', t('f_nidType'), [['NID', 'NID'], ['Smart NID', 'Smart NID'], ['Birth Certificate', 'Birth Certificate']], m.nid_type || 'NID') +
+          fInput('mf_nid', t('f_nid'), m.nid, { inputmode: 'numeric', hint: LANG === 'bn' ? '১০, ১৩ বা ১৭ ডিজিট' : '10, 13 or 17 digits' }) +
+          fInput('mf_passbook', t('f_passbook'), m.passbook_no) +
+          fSelect('mf_status', t('f_status'), [['Active', 'Active'], ['Pending Approval', 'Pending Approval'], ['Closed', 'Closed']], m.status || 'Active') +
+          fInput('mf_join', t('f_join'), (m.join_date || '').slice(0, 10), { type: 'date' }) +
+          fInput('mf_admission', t('f_admission'), (m.admission_date || '').slice(0, 10), { type: 'date' }) +
+          fInput('mf_closed', t('f_closed'), (m.closed_date || '').slice(0, 10), { type: 'date' }) +
+          '</div></div>';
+        h += '<fieldset><legend>' + esc(t('f_nominee')) + '</legend><div class="fgrid">' +
+          fInput('mf_nominee', t('f_nominee'), m.nominee_name) + fInput('mf_nominee_nid', t('f_nomineeNid'), m.nominee_nid, { inputmode: 'numeric' }) +
+          fInput('mf_nominee_rel', t('f_nomineeRel'), m.nominee_relation) + '</div></fieldset>';
+        h += '<fieldset><legend>' + esc(t('address')) + '</legend><div class="fgrid">' +
+          fInput('mf_division', t('f_division'), m.division) + fInput('mf_district', t('f_district'), m.district) +
+          fInput('mf_upazila', t('f_upazila'), m.upazila) + fInput('mf_village', t('f_village'), m.village) +
+          fInput('mf_post_office', t('f_postOffice'), m.post_office) + fInput('mf_post_code', t('f_postCode'), m.post_code, { inputmode: 'numeric' }) +
+          '</div></fieldset>';
+        h += '<div class="card"><div class="fgrid">' +
+          fSelect('mf_branch', t('f_branch'), branchOpts, m.branch_code || '') +
+          '<label class="f"><span class="fl">' + esc(t('f_center')) + '</span><select id="mf_center">' + centerOptsFor(m.branch_code || '', m.center_code || '') + '</select></label>' +
+          fSelect('mf_samity', t('f_samity'), samOpts, m.samity_code || m.samity || '') +
+          fInput('mf_officer', t('f_officer'), m.officer_name || '') +
+          '</div><div class="divider"></div><div class="btnrow">' +
+          '<button type="button" class="btn" id="mfSave">' + esc(t('save')) + '</button>' +
+          '<button type="button" class="btn ghost" id="mfCancel">' + esc(t('cancel')) + '</button></div>' +
+          (m.last_modified_by_name ? '<p class="small muted" style="margin-top:10px">' + esc(t('lastModified')) + ': ' + esc(m.last_modified_by_name) + ' (' + esc(m.last_modified_by_id || '') + ') — ' + esc(fmtVal(m.last_modified_at)) + '</p>' : '') +
+          '</div>';
+        view.innerHTML = h;
+        window.scrollTo(0, 0);
+        document.getElementById('mf_branch').addEventListener('change', function () {
+          var cs = document.getElementById('mf_center');
+          cs.innerHTML = centerOptsFor(this.value, '');
+        });
+        document.getElementById('mfCancel').addEventListener('click', function () { vMembers(); });
+        document.getElementById('mfSave').addEventListener('click', function () {
+          var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+          var nameBn = g('mf_name_bn'), nameEn = g('mf_name_en');
+          if (!nameBn && !nameEn) { toast(t('nameErr'), true); return; }
+          var nid = g('mf_nid').replace(/\D/g, '');
+          if (nid && [10, 13, 17].indexOf(nid.length) < 0) { toast(t('nidErr'), true); return; }
+          var phone = g('mf_phone').replace(/\D/g, '');
+          if (phone && !/^01[3-9]\d{8}$/.test(phone)) { toast(t('phoneErr'), true); return; }
+          var samSel = document.getElementById('mf_samity');
+          var samName = samSel && samSel.selectedIndex > 0 ? samSel.options[samSel.selectedIndex].text.replace(/^[^-—]*[—-]\s*/, '') : '';
+          var payload = {
+            member_id: m.member_id || '', name_bn: nameBn, name_en: nameEn, gender: g('mf_gender'),
+            father_name: g('mf_father'), mother_name: g('mf_mother'), nid_type: g('mf_nid_type'), nid: nid,
+            phone: phone, passbook_no: g('mf_passbook'), status: g('mf_status'),
+            join_date: g('mf_join'), admission_date: g('mf_admission'), closed_date: g('mf_closed'),
+            nominee_name: g('mf_nominee'), nominee_nid: g('mf_nominee_nid').replace(/\D/g, ''), nominee_relation: g('mf_nominee_rel'),
+            division: g('mf_division'), district: g('mf_district'), upazila: g('mf_upazila'), village: g('mf_village'),
+            post_office: g('mf_post_office'), post_code: g('mf_post_code'),
+            branch_code: g('mf_branch'), center_code: g('mf_center'),
+            samity_code: g('mf_samity'), samity: samName, officer_name: g('mf_officer')
+          };
+          var btn = this; btn.disabled = true;
+          api('saveMember', payload).then(function () {
+            state.members = null; toast(t('savedOk')); vMembers();
+          }).catch(function (e) { btn.disabled = false; toast(apiErrorText(e), true); });
+        });
+      });
+    }
+    </script>
+    <script>
+    'use strict';
+    /* ================= Kisti math (locked) ================= */
+    function kistiMath(principal, percent, kisti, freq) {
+      var interest = Math.round(num(principal) * num(percent) / 100);
+      var total = num(principal) + interest;
+      var n = freq === 'monthly' ? 12 : 46;
+      var last = total - num(kisti) * (n - 1);
+      return { interest: interest, total: total, n: n, last: last };
+    }
+    function kistiLine(m, kisti) {
+      return t('kistiLine').replace('{total}', fmtNum(m.total)).replace('{interest}', fmtNum(m.interest))
+        .replace('{kisti}', fmtNum(kisti)).replace('{n1}', fmtNum(m.n - 1)).replace('{last}', fmtNum(m.last));
+    }
+    function scheduleRows(principal, percent, kisti, freq, start) {
+      var m = kistiMath(principal, percent, kisti, freq);
+      var rows = [];
+      for (var i = 0; i < m.n; i++) {
+        var d = freq === 'monthly' ? addMonths(start, i + 1) : addDays(start, (i + 1) * 7);
+        rows.push({ no: i + 1, due_date: d, amount: i === m.n - 1 ? m.last : num(kisti) });
+      }
+      return rows;
+    }
+
+    /* ================= New samity form ================= */
+    function samityForm(onDone) {
+      Promise.all([loadBranchesCenters().catch(function () {}), loadSamities().catch(function () { return []; }),
+        api('getNextSamityCode', {}).catch(function () { return {}; })]).then(function (res) {
+        var nextCode = res[2].samity_code || '';
+        var branchOpts = (state.branches || []).map(function (b) {
+          return '<option value="' + esc(b.branch_code) + '">' + esc(b.branch_code) + ' — ' + esc(b.branch_name || '') + '</option>';
+        }).join('');
+        function centerOpts(bc) {
+          return centersForBranch(bc).map(function (c) {
+            return '<option value="' + esc(c.center_code) + '">' + esc(c.center_code) + ' — ' + esc(c.center_name || '') + '</option>';
+          }).join('');
+        }
+        var days = t('days').split('|').map(function (d) { return '<option value="' + esc(d) + '">' + esc(d) + '</option>'; }).join('');
+        openModal('<button type="button" class="btn ghost small x" onclick="closeModal()">✕</button><h3>' + esc(t('newSamity')) + '</h3>' +
+          '<div class="fgrid">' +
+          '<label class="f"><span class="fl">' + esc(t('samityCode')) + '</span><input type="text" id="sf_code" value="' + esc(nextCode) + '" readonly></label>' +
+          '<label class="f"><span class="fl">' + esc(t('samityName')) + ' <span class="req">*</span></span><input type="text" id="sf_name"></label>' +
+          '<label class="f"><span class="fl">' + esc(t('f_branch')) + '</span><select id="sf_branch">' + branchOpts + '</select></label>' +
+          '<label class="f"><span class="fl">' + esc(t('f_center')) + '</span><select id="sf_center"></select></label>' +
+          '<label class="f"><span class="fl">' + esc(t('meetingDay')) + '</span><select id="sf_day">' + days + '</select></label>' +
+          '<label class="f"><span class="fl">' + esc(t('f_officer')) + '</span><input type="text" id="sf_officer"></label>' +
+          '</div><div id="sfErr"></div><div class="btnrow" style="margin-top:14px">' +
+          '<button type="button" class="btn" id="sfSave">' + esc(t('save')) + '</button>' +
+          '<button type="button" class="btn ghost" onclick="closeModal()">' + esc(t('cancel')) + '</button></div>');
+        var brSel = document.getElementById('sf_branch');
+        var ctSel = document.getElementById('sf_center');
+        function fillCenters() { ctSel.innerHTML = centerOpts(brSel.value); }
+        brSel.addEventListener('change', fillCenters);
+        fillCenters();
+        document.getElementById('sfSave').addEventListener('click', function () {
+          var name = document.getElementById('sf_name').value.trim();
+          if (!name) { document.getElementById('sfErr').innerHTML = '<div class="err" style="margin-top:10px">' + esc(t('samityName')) + ' *</div>'; return; }
+          var btn = this; btn.disabled = true;
+          api('saveSamity', {
+            samity_code: document.getElementById('sf_code').value.trim(), samity_name: name,
+            branch_code: brSel.value, center_code: ctSel.value, meeting_day: document.getElementById('sf_day').value,
+            officer_name: document.getElementById('sf_officer').value.trim(), status: 'Active'
+          }).then(function () {
+            state.samities = null;
+            toast(t('savedOk')); closeModal();
+            if (onDone) onDone();
+          }).catch(function (e) { btn.disabled = false; document.getElementById('sfErr').innerHTML = '<div class="err" style="margin-top:10px">' + esc(apiErrorText(e)) + '</div>'; });
+        });
+      });
+    }
+
+    /* ================= Bulk import ================= */
+    function parseImportLines(text) {
+      var out = [];
+      String(text || '').split(/\r?\n/).forEach(function (line) {
+        line = line.trim(); if (!line) return;
+        var phoneMatch = line.replace(/[^\d+]/g, ' ').match(/(?:\+?880|0)?(1[3-9]\d{8})/);
+        var phone = phoneMatch ? '0' + phoneMatch[1] : '';
+        var name = line.replace(/[,;\t]/g, ' ').replace(phoneMatch ? phoneMatch[0] : '', ' ').replace(/\d+/g, ' ').replace(/\s+/g, ' ').trim();
+        out.push({ name: name, phone: phone, raw: line });
+      });
+      return out;
+    }
+    function classifyImport(rows) {
+      var existing = {};
+      (state.members || []).forEach(function (m) { var p = fmtPhone(m.phone || m.mobile); if (p) existing[p] = true; });
+      var seen = {};
+      return rows.map(function (r) {
+        var st = 'valid', why = '';
+        if (!r.name) { st = 'invalid'; why = LANG === 'bn' ? 'নাম নেই' : 'No name'; }
+        else if (!/^01[3-9]\d{8}$/.test(r.phone)) { st = 'invalid'; why = LANG === 'bn' ? 'মোবাইল নম্বর ঠিক নেই' : 'Bad phone'; }
+        else if (existing[r.phone] || seen[r.phone]) { st = 'duplicate'; why = LANG === 'bn' ? 'এই নম্বর আগেই আছে' : 'Already exists'; }
+        seen[r.phone] = true;
+        return { name: r.name, phone: r.phone, status: st, why: why };
+      });
+    }
+    function vImport() {
+      view.innerHTML = head('import') + loadingHtml();
+      Promise.all([loadSamities().catch(function () { return []; }), loadMembers().catch(function () { return []; })]).then(function () {
+        if (state.route !== 'import') return;
+        var h = head('import') + '<div class="card"><h3>' + esc(t('importTitle')) + '</h3>' +
+          '<p class="small muted">' + esc(t('importNote')) + '</p>' +
+          '<label class="f"><span class="fl">' + esc(t('f_samity')) + '</span><select id="impSamity">' + samityOptions('') + '</select></label>' +
+          '<div style="margin-top:8px"><button type="button" class="btn ghost small" id="impNewSamity">＋ ' + esc(t('newSamity')) + '</button></div>' +
+          '<div style="height:10px"></div>' +
+          '<label class="f"><span class="fl">' + esc(t('members')) + '</span><textarea id="impText" placeholder="' + esc(t('pastePh')) + '"></textarea></label>' +
+          '<p class="small muted" style="margin-top:10px">' + esc(t('orFile')) + '</p>' +
+          '<input type="file" id="impFile" accept=".csv,.xlsx,.xls,.pdf,.docx,.txt">' +
+          '<div id="impFileMsg" class="small muted" style="margin-top:6px"></div>' +
+          '<div class="divider"></div><div class="btnrow"><button type="button" class="btn gold" id="impPreview">' + esc(t('previewImport')) + '</button></div></div>' +
+          '<div id="impResult"></div>';
+        view.innerHTML = h;
+        document.getElementById('impNewSamity').addEventListener('click', function () { samityForm(function () { vImport(); }); });
+        document.getElementById('impFile').addEventListener('change', function () {
+          var f = this.files[0]; if (!f) return;
+          readImportFile(f).then(function (text) {
+            document.getElementById('impText').value = text;
+            document.getElementById('impFileMsg').textContent = '✓ ' + f.name;
+          }).catch(function (e) { document.getElementById('impFileMsg').textContent = '⚠ ' + apiErrorText(e); });
+        });
+        document.getElementById('impPreview').addEventListener('click', function () {
+          var sam = document.getElementById('impSamity').value;
+          if (!sam) { toast(t('chooseFirst'), true); return; }
+          var rows = classifyImport(parseImportLines(document.getElementById('impText').value));
+          state.importRows = rows;
+          drawImportPreview(sam);
+        });
+      }).catch(function (e) { if (state.route === 'import') view.innerHTML = head('import') + errHtml(e); });
+    }
+    function drawImportPreview(sam) {
+      var rows = state.importRows || [];
+      var counts = { valid: 0, duplicate: 0, invalid: 0 };
+      rows.forEach(function (r) { counts[r.status]++; });
+      var h = '<div class="card"><h3>' + esc(t('preview')) + '</h3><p>' +
+        '<span class="chip green">' + esc(t('valid')) + ': ' + esc(fmtNum(counts.valid)) + '</span> ' +
+        '<span class="chip goldc">' + esc(t('duplicate')) + ': ' + esc(fmtNum(counts.duplicate)) + '</span> ' +
+        '<span class="chip red">' + esc(t('invalid')) + ': ' + esc(fmtNum(counts.invalid)) + '</span></p>';
+      h += rows.length ? genericTable(rows.map(function (r) {
+        return { name: r.name, phone: r.phone, status: r.status === 'valid' ? t('valid') : (r.status === 'duplicate' ? t('duplicate') : t('invalid')), note: r.why };
+      })) : emptyHtml(t('noRows'));
+      if (counts.valid) h += '<div class="divider"></div><div id="impProg"></div><button type="button" class="btn terra" id="impGo">' + esc(t('confirmImport')) + ' (' + esc(fmtNum(counts.valid)) + ')</button>';
+      h += '</div>';
+      document.getElementById('impResult').innerHTML = h;
+      var go = document.getElementById('impGo');
+      if (go) go.addEventListener('click', function () { runImport(sam, go); });
+    }
+    function runImport(sam, btn) {
+      var valid = (state.importRows || []).filter(function (r) { return r.status === 'valid'; })
+        .map(function (r) { return { name: r.name, name_bn: r.name, phone: r.phone }; });
+      if (!valid.length) { toast(t('noRows'), true); return; }
+      btn.disabled = true;
+      var chunks = [];
+      for (var i = 0; i < valid.length; i += 5) chunks.push(valid.slice(i, i + 5));
+      var done = 0;
+      var prog = document.getElementById('impProg');
+      function next(idx) {
+        if (idx >= chunks.length) {
+          state.members = null;
+          prog.innerHTML = '<div class="okmsg">' + esc(t('importDone')) + ' (' + esc(fmtNum(done)) + ')</div>';
+          btn.style.display = 'none';
+          return;
+        }
+        prog.innerHTML = '<p class="small">' + esc(t('importing')) + ' ' + esc(fmtNum(done)) + '/' + esc(fmtNum(valid.length)) + '</p>' +
+          '<div class="prog"><i style="width:' + Math.round(done / valid.length * 100) + '%"></i></div>';
+        api('bulkImportMembers', { samity: sam, samity_code: sam, members: chunks[idx] }).then(function () {
+          done += chunks[idx].length; next(idx + 1);
+        }).catch(function (e) {
+          prog.innerHTML = '<div class="err">' + esc(apiErrorText(e)) + ' (' + esc(fmtNum(done)) + '/' + esc(fmtNum(valid.length)) + ')</div>';
+          btn.disabled = false;
+        });
+      }
+      next(0);
+    }
+    function loadScriptOnce(src, globalName) {
+      return new Promise(function (resolve, reject) {
+        if (window[globalName]) return resolve();
+        var s = document.createElement('script');
+        s.src = src; s.onload = function () { resolve(); };
+        s.onerror = function () { reject(new Error(LANG === 'bn' ? 'ফাইল রিডার লোড হয়নি — নেট চেক করে আবার চেষ্টা করুন, অথবা পেস্ট করে দিন।' : 'File reader failed to load — check network or paste instead.')); };
+        document.head.appendChild(s);
+      });
+    }
+    function readImportFile(file) {
+      var name = file.name.toLowerCase();
+      if (/\.(csv|txt)$/.test(name)) return file.text();
+      if (/\.xlsx?$/.test(name)) {
+        return loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', 'XLSX').then(function () {
+          return file.arrayBuffer().then(function (buf) {
+            var wb = window.XLSX.read(buf, { type: 'array' });
+            var ws = wb.Sheets[wb.SheetNames[0]];
+            var rows = window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: false });
+            return rows.map(function (r) { return r.join(', '); }).join('\n');
+          });
+        });
+      }
+      if (/\.docx$/.test(name)) {
+        return loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js', 'mammoth').then(function () {
+          return file.arrayBuffer().then(function (buf) {
+            return window.mammoth.extractRawText({ arrayBuffer: buf }).then(function (r) { return r.value; });
+          });
+        });
+      }
+      if (/\.pdf$/.test(name)) {
+        return loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'pdfjsLib').then(function () {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          return file.arrayBuffer().then(function (buf) {
+            return window.pdfjsLib.getDocument({ data: buf }).promise.then(function (pdf) {
+              var pages = [];
+              for (var i = 1; i <= pdf.numPages; i++) pages.push(i);
+              return pages.reduce(function (chain, pno) {
+                return chain.then(function (acc) {
+                  return pdf.getPage(pno).then(function (page) {
+                    return page.getTextContent().then(function (tc) {
+                      var lines = {}, order = [];
+                      tc.items.forEach(function (it) {
+                        var y = Math.round(it.transform[5]);
+                        if (!lines[y]) { lines[y] = []; order.push(y); }
+                        lines[y].push(it.str);
+                      });
+                      order.sort(function (a, b) { return b - a; });
+                      return acc + order.map(function (y) { return lines[y].join(' '); }).join('\n') + '\n';
+                    });
+                  });
+                });
+              }, Promise.resolve(''));
+            });
+          });
+        });
+      }
+      return Promise.reject(new Error(LANG === 'bn' ? 'এই ফাইল টাইপ পড়া যায়নি।' : 'Unsupported file type.'));
+    }
+
+    /* ================= Loans ================= */
+    function vLoans() {
+      view.innerHTML = head('loans', '<button type="button" class="btn terra" id="newLoanBtn">＋ ' + esc(t('newLoan')) + '</button>' +
+        '<button type="button" class="btn ghost small" id="expLoans">⬇ ' + esc(t('exportCsv')) + '</button>') + loadingHtml();
+      document.getElementById('newLoanBtn').addEventListener('click', loanForm);
+      document.getElementById('expLoans').addEventListener('click', function () { exportSheet('Loans'); });
+      api('listLoans', {}).then(function (r) {
+        if (state.route !== 'loans') return;
+        var loans = r.loans || [];
+        var h = head('loans', '<button type="button" class="btn terra" id="newLoanBtn">＋ ' + esc(t('newLoan')) + '</button>' +
+          '<button type="button" class="btn ghost small" id="expLoans">⬇ ' + esc(t('exportCsv')) + '</button>');
+        h += loans.length ? genericTable(loans, {
+          hide: ['last_modified_by_name', 'last_modified_by_id', 'last_modified_at', 'officer_id', 'note'],
+          actions: function (row) { return '<button type="button" class="btn ghost small" data-loan="' + esc(row.loan_id) + '">' + esc(t('details')) + '</button>'; }
+        }) : emptyHtml(t('noLoans'));
+        view.innerHTML = h;
+        document.getElementById('newLoanBtn').addEventListener('click', loanForm);
+        document.getElementById('expLoans').addEventListener('click', function () { exportSheet('Loans'); });
+        view.querySelectorAll('[data-loan]').forEach(function (b) { b.addEventListener('click', function () { loanDetail(b.getAttribute('data-loan')); }); });
+      }).catch(function (e) { if (state.route === 'loans') view.innerHTML = head('loans') + errHtml(e); });
+    }
+    function loanForm() {
+      Promise.all([loadMembers().catch(function () { return []; }), loadProducts()]).then(function () {
+        var prodOpts = [['', t('selectProduct')]].concat((state.products || []).map(function (p) {
+          return [p.product_code, (p.product_code || '') + ' — ' + (p.product_name || '') + ' (' + (p.charge_rate || '') + '%, ' + (p.frequency || '') + ')'];
+        }));
+        var defRate = state.settings ? state.settings.service_charge_rate : 24;
+        var h = head('loans') + '<div class="card"><h3>' + esc(t('newLoan')) + '</h3><p class="small muted">' + esc(t('loanFormNote')) + '</p><div class="fgrid">' +
+          '<label class="f"><span class="fl">' + esc(t('f_member')) + ' <span class="req">*</span></span><select id="lf_member">' + memberOptions('') + '</select></label>' +
+          '<label class="f"><span class="fl">' + esc(t('f_product')) + '</span><select id="lf_product">' + prodOpts.map(function (o) {
+            return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>'; }).join('') + '</select></label>' +
+          fInput('lf_principal', t('f_principal'), '', { type: 'number', inputmode: 'numeric', req: true }) +
+          fInput('lf_percent', t('f_percent'), defRate, { type: 'number', inputmode: 'decimal' }) +
+          fInput('lf_kisti', t('f_kisti'), '', { type: 'number', inputmode: 'numeric' }) +
+          fSelect('lf_freq', t('f_freq'), [['weekly', t('weekly')], ['monthly', t('monthly')]], 'weekly') +
+          fInput('lf_start', t('f_start'), todayStr(), { type: 'date' }) +
+          '</div><div class="divider"></div><h3>' + esc(t('preview')) + '</h3><div id="lfPreview"><p class="muted small">—</p></div>' +
+          '<div id="lfSched"></div><div class="divider"></div><div class="btnrow">' +
+          '<button type="button" class="btn" id="lfSave">' + esc(t('save')) + '</button>' +
+          '<button type="button" class="btn ghost" id="lfCancel">' + esc(t('cancel')) + '</button></div></div>';
+        view.innerHTML = h;
+        window.scrollTo(0, 0);
+        function upd() {
+          var p = num(document.getElementById('lf_principal').value), pc = num(document.getElementById('lf_percent').value),
+            k = num(document.getElementById('lf_kisti').value), fq = document.getElementById('lf_freq').value,
+            st = document.getElementById('lf_start').value || todayStr();
+          if (!p) { document.getElementById('lfPreview').innerHTML = '<p class="muted small">—</p>'; document.getElementById('lfSched').innerHTML = ''; return; }
+          if (!k) { /* suggest a round figure */
+            var m0 = kistiMath(p, pc, 0, fq); k = Math.ceil(m0.total / m0.n / 10) * 10;
+            document.getElementById('lf_kisti').placeholder = String(k);
+          }
+          var m = kistiMath(p, pc, k, fq);
+          document.getElementById('lfPreview').innerHTML = '<div class="mathline">' + esc(kistiLine(m, k)) + '</div>';
+          var rows = scheduleRows(p, pc, k, fq, st);
+          document.getElementById('lfSched').innerHTML = '<h3 style="margin-top:12px">' + esc(t('schedPreview')) + '</h3>' + genericTable(rows.map(function (r) {
+            return { no: r.no, due_date: r.due_date, amount: r.amount };
+          }));
+        }
+        ['lf_principal', 'lf_percent', 'lf_kisti', 'lf_freq', 'lf_start'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', upd);
+          document.getElementById(id).addEventListener('change', upd);
+        });
+        document.getElementById('lf_product').addEventListener('change', function () {
+          var p = (state.products || []).filter(function (x) { return String(x.product_code) === String(this.value); }, this)[0];
+          if (p) {
+            if (p.charge_rate) document.getElementById('lf_percent').value = p.charge_rate;
+            if (p.frequency) document.getElementById('lf_freq').value = String(p.frequency).toLowerCase() === 'monthly' ? 'monthly' : 'weekly';
+            upd();
+          }
+        });
+        document.getElementById('lfCancel').addEventListener('click', vLoans);
+        document.getElementById('lfSave').addEventListener('click', function () {
+          var mid = document.getElementById('lf_member').value;
+          if (!mid) { toast(t('selectMember'), true); return; }
+          var p = num(document.getElementById('lf_principal').value);
+          if (!p) { toast(t('f_principal'), true); return; }
+          var pc = num(document.getElementById('lf_percent').value), fq = document.getElementById('lf_freq').value;
+          var k = num(document.getElementById('lf_kisti').value);
+          if (!k) { var m0 = kistiMath(p, pc, 0, fq); k = Math.ceil(m0.total / m0.n / 10) * 10; }
+          var m = kistiMath(p, pc, k, fq);
+          var prodSel = document.getElementById('lf_product');
+          var prodName = prodSel.selectedIndex > 0 ? prodSel.options[prodSel.selectedIndex].text : '';
+          var btn = this; btn.disabled = true;
+          api('createLoan', {
+            member_id: mid, product_code: prodSel.value, product_name: prodName,
+            amount: p, principal: p, service_charge_rate: pc, percent: pc,
+            installment_amount: k, kisti: k, installments_total: m.n, total_payable: m.total,
+            frequency: fq, start_date: document.getElementById('lf_start').value || todayStr()
+          }).then(function () { toast(t('savedOk')); vLoans(); })
+            .catch(function (e) { btn.disabled = false; toast(apiErrorText(e), true); });
+        });
+      });
+    }
+    function loanDetail(loanId) {
+      openModal('<h3>' + esc(t('loanDetail')) + ' — ' + esc(loanId) + '</h3>' + loadingHtml());
+      fetchLoanDetail(loanId).then(function (res) { drawLoanDetail(loanId, res, null); });
+    }
+    function fetchLoanDetail(loanId) {
+      return Promise.all([
+        api('getLoanDetail', { loan_id: loanId }).catch(function (e) { return { __err: e }; }),
+        api('getLoanSchedule', { loan_id: loanId }).catch(function () { return {}; }),
+        api('listInstallments', {}).catch(function () { return { installments: [] }; })
+      ]);
+    }
+    function schedIsPaid(s) {
+      if (s.paid === true || s.is_paid === true) return true;
+      var st = String(s.status || '').toLowerCase();
+      return st.indexOf('paid') >= 0 || st.indexOf('complete') >= 0;
+    }
+    function drawLoanDetail(loanId, res, banner) {
+      var box = document.getElementById('modalBox');
+      var detail = res[0], schedRes = res[1];
+      var loan = (!detail.__err && (detail.loan || detail)) || {};
+      var sched = schedRes.schedule || schedRes.installments || [];
+      var inst = (res[2].installments || []).filter(function (x) { return String(x.loan_id) === String(loanId); });
+      var h = '<button type="button" class="btn ghost small x" onclick="closeModal()">✕</button><h3>' + esc(t('loanDetail')) + ' — ' + esc(loanId) + '</h3>';
+      if (banner) h += banner;
+      if (detail.__err) h += '<div class="err">' + esc(apiErrorText(detail.__err)) + '</div>';
+      else h += renderGenericData(detail, ['loans', 'schedule', 'installments']);
+      if (sched.length) h += '<div class="secttl">' + esc(t('schedule')) + '</div>' + genericTable(sched);
+      else if (!detail.__err) h += renderGenericData(schedRes, ['loan']);
+      /* ---- Kisti payment form ---- */
+      var firstUnpaid = -1;
+      for (var i = 0; i < sched.length; i++) { if (!schedIsPaid(sched[i])) { firstUnpaid = i; break; } }
+      var preAmt = firstUnpaid >= 0 ? num(sched[firstUnpaid].amount) : num(loan.installment_amount);
+      h += '<div class="secttl">' + esc(t('payKisti')) + '</div><div class="card" style="margin-bottom:0">' +
+        (loan.remaining != null && loan.remaining !== '' ? '<p style="margin:0 0 10px"><strong>' + esc(t('remainingBal')) + ':</strong> ' + esc(fmtMoney(loan.remaining)) +
+          (loan.next_due_date ? ' • <strong>' + esc(t('nextDue')) + ':</strong> ' + esc(fmtVal(loan.next_due_date)) : '') + '</p>' : '') +
+        '<div class="fgrid">' +
+        (sched.length ? '<label class="f"><span class="fl">' + esc(t('chooseKisti')) + '</span><select id="paySel">' +
+          sched.map(function (s, ix) {
+            return '<option value="' + ix + '"' + (ix === firstUnpaid ? ' selected' : '') + '>#' + esc(s.no || s.kisti_no || (ix + 1)) + ' • ' + esc(fmtVal(s.due_date)) + ' • ' + esc(fmtMoney(s.amount)) + (schedIsPaid(s) ? ' ✓' : '') + '</option>';
+          }).join('') + '</select></label>' : '') +
+        '<label class="f"><span class="fl">' + esc(t('f_date')) + '</span><input type="date" id="payDate" value="' + todayStr() + '"></label>' +
+        '<label class="f"><span class="fl">' + esc(t('f_amount')) + ' <span class="req">*</span></span><input type="number" inputmode="numeric" id="payAmount" value="' + (preAmt || '') + '"></label>' +
+        '<label class="f"><span class="fl">' + esc(t('receivedBy')) + '</span><input type="text" id="payBy" value="Admin"></label>' +
+        '<label class="f"><span class="fl">' + esc(t('f_note')) + '</span><input type="text" id="payNoteIn"></label>' +
+        '</div><p class="hint">' + esc(t('lastKistiHint')) + '</p>' +
+        '<div id="payResult"></div><div class="btnrow" style="margin-top:10px">' +
+        '<button type="button" class="btn" id="paySubmit">💰 ' + esc(t('payBtn')) + '</button></div></div>';
+      h += '<div class="secttl">' + esc(t('installmentsList')) + '</div>' + (inst.length ? genericTable(inst) : emptyHtml(t('noInstallments')));
+      h += '<div id="closeZone" class="btnrow" style="margin-top:14px">' +
+        '<button type="button" class="btn terra" id="closeLoanBtn">🔒 ' + esc(t('closeLoanBtn')) + '</button>' +
+        '<button type="button" class="btn ghost" onclick="closeModal()">' + esc(t('close')) + '</button></div>';
+      box.innerHTML = h;
+      /* schedule select → prefill amount (editable) */
+      var sel = document.getElementById('paySel');
+      if (sel) sel.addEventListener('change', function () {
+        var s = sched[num(sel.value)];
+        if (s) document.getElementById('payAmount').value = num(s.amount) || '';
+      });
+      /* close loan (inline two-step confirm, keeps this modal intact) */
+      document.getElementById('closeLoanBtn').addEventListener('click', function () {
+        var z = document.getElementById('closeZone');
+        z.innerHTML = '<span style="align-self:center">' + esc(t('confirmCloseLoan')) + '</span>' +
+          '<button type="button" class="btn danger" id="clYes">' + esc(t('yes')) + '</button>' +
+          '<button type="button" class="btn ghost" id="clNo">' + esc(t('no')) + '</button>';
+        document.getElementById('clNo').addEventListener('click', function () { drawLoanDetail(loanId, res, null); });
+        document.getElementById('clYes').addEventListener('click', function () {
+          var y = this; y.disabled = true;
+          api('closeLoan', { loan_id: loanId }).then(function () {
+            toast(t('loanClosed')); closeModal();
+            if (state.route === 'loans') vLoans();
+          }).catch(function (e) { toast(apiErrorText(e), true); drawLoanDetail(loanId, res, null); });
+        });
+      });
+      /* payment submit — NO auto-retry (double-submit risk); verify on timeout */
+      var beforeIds = {};
+      inst.forEach(function (x) { if (x.installment_id) beforeIds[String(x.installment_id)] = true; });
+      document.getElementById('paySubmit').addEventListener('click', function () {
+        var amt = num(document.getElementById('payAmount').value);
+        var result = document.getElementById('payResult');
+        if (!amt) { toast(t('f_amount'), true); return; }
+        var pay = {
+          pay_date: document.getElementById('payDate').value || todayStr(),
+          amount: amt,
+          received_by: document.getElementById('payBy').value.trim(),
+          note: document.getElementById('payNoteIn').value.trim()
+        };
+        var btn = this; btn.disabled = true;
+        result.innerHTML = loadingHtml();
+        api('recordInstallment', { loan_id: loanId, pay: pay }, { noRetry: true }).then(function (r) {
+          afterPayment(loanId, r && r.loan ? r.loan : null);
+        }).catch(function (e) {
+          if (e.message === 'timeout' || e.message === 'network') {
+            result.innerHTML = '<p class="small muted">' + esc(t('payChecking')) + '</p>';
+            verifyPayment(loanId, pay, beforeIds, result, btn);
+          } else {
+            result.innerHTML = '<div class="err">' + esc(apiErrorText(e)) + '</div>';
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+    function verifyPayment(loanId, pay, beforeIds, result, btn) {
+      fetchLoanDetail(loanId).then(function (res) {
+        var inst = (res[2].installments || []).filter(function (x) { return String(x.loan_id) === String(loanId); });
+        var landed = inst.some(function (x) {
+          return !(x.installment_id && beforeIds[String(x.installment_id)]) &&
+            num(x.amount) === num(pay.amount) &&
+            (!x.pay_date || String(x.pay_date).slice(0, 10) === pay.pay_date);
+        });
+        if (landed) {
+          var loan = (!res[0].__err && (res[0].loan || res[0])) || null;
+          afterPayment(loanId, loan);
+        } else {
+          result.innerHTML = '<div class="err">' + esc(t('errTimeout')) + '</div>';
+          btn.disabled = false;
+        }
+      }).catch(function () {
+        result.innerHTML = '<div class="err">' + esc(t('errNetwork')) + '</div>';
+        btn.disabled = false;
+      });
+    }
+    function afterPayment(loanId, updatedLoan) {
+      toast(t('payLanded'));
+      fetchLoanDetail(loanId).then(function (res) {
+        var loan = updatedLoan || ((!res[0].__err && (res[0].loan || res[0])) || {});
+        var banner = '<div class="okmsg">✓ ' + esc(t('payLanded')) +
+          (loan.remaining != null && loan.remaining !== '' ? '<br><strong>' + esc(t('remainingBal')) + ':</strong> ' + esc(fmtMoney(loan.remaining)) : '') +
+          (loan.next_due_date ? '<br><strong>' + esc(t('nextDue')) + ':</strong> ' + esc(fmtVal(loan.next_due_date)) : '') +
+          (loan.status ? '<br><strong>' + esc(t('status')) + ':</strong> ' + esc(loan.status) : '') + '</div>';
+        drawLoanDetail(loanId, res, banner);
+        if (state.route === 'loans') vLoans();
+      });
+    }
+
+    /* ================= Savings ================= */
+    function vSavings() {
+      view.innerHTML = head('savings') + loadingHtml();
+      Promise.all([loadMembers().catch(function () { return []; }), api('listSavings', {}).catch(function () { return { savings: [] }; })]).then(function (res) {
+        if (state.route !== 'savings') return;
+        var sav = res[1].savings || [];
+        var h = head('savings', '<button type="button" class="btn ghost small" id="expSav">⬇ ' + esc(t('exportCsv')) + '</button>');
+        h += '<div class="card"><h3>' + esc(t('savRecord')) + '</h3><div class="fgrid">' +
+          '<label class="f"><span class="fl">' + esc(t('f_member')) + ' <span class="req">*</span></span><select id="sv_member">' + memberOptions('') + '</select></label>' +
+          fSelect('sv_type', t('f_type'), [['Deposit', t('deposit')], ['Withdraw', t('withdraw')]], 'Deposit') +
+          fSelect('sv_kind', t('f_kind'), [['regular', t('kindRegular')], ['extra', t('kindExtra')], ['monthly', t('kindMonthly')]], 'regular') +
+          fInput('sv_amount', t('f_amount'), '', { type: 'number', inputmode: 'numeric', req: true }) +
+          fInput('sv_date', t('f_date'), todayStr(), { type: 'date' }) +
+          fInput('sv_note', t('f_note'), '') +
+          '</div><div class="divider"></div><button type="button" class="btn" id="svSave">' + esc(t('save')) + '</button></div>';
+        h += '<div class="card"><h3>' + esc(t('passbook')) + '</h3><div class="searchbar">' +
+          '<select id="pb_member" style="flex:1">' + memberOptions('') + '</select>' +
+          '<button type="button" class="btn gold" id="pbGo">' + esc(t('view')) + '</button></div><div id="pbOut"></div></div>';
+        h += '<div class="secttl">' + esc(t('savList')) + '</div>' + (sav.length ? genericTable(sav.slice().reverse().slice(0, 100), { hide: ['last_modified_by_name', 'last_modified_by_id', 'last_modified_at', 'officer_id'] }) : emptyHtml(t('noData')));
+        view.innerHTML = h;
+        document.getElementById('expSav').addEventListener('click', function () { exportSheet('Savings'); });
+        document.getElementById('svSave').addEventListener('click', function () {
+          var mid = document.getElementById('sv_member').value;
+          var amt = num(document.getElementById('sv_amount').value);
+          if (!mid) { toast(t('selectMember'), true); return; }
+          if (!amt) { toast(t('f_amount'), true); return; }
+          var btn = this; btn.disabled = true;
+          api('recordSavings', {
+            member_id: mid, type: document.getElementById('sv_type').value, kind: document.getElementById('sv_kind').value,
+            amount: amt, txn_date: document.getElementById('sv_date').value || todayStr(), note: document.getElementById('sv_note').value.trim()
+          }).then(function () { toast(t('savedOk')); vSavings(); })
+            .catch(function (e) { btn.disabled = false; toast(apiErrorText(e), true); });
+        });
+        document.getElementById('pbGo').addEventListener('click', function () {
+          var mid = document.getElementById('pb_member').value;
+          if (!mid) { toast(t('selectMember'), true); return; }
+          var out = document.getElementById('pbOut'); out.innerHTML = loadingHtml();
+          api('getMemberStatement', { member_id: mid }).then(function (r) { out.innerHTML = renderGenericData(r); })
+            .catch(function (e) { out.innerHTML = '<div class="err">' + esc(apiErrorText(e)) + '</div>'; });
+        });
+      }).catch(function (e) { if (state.route === 'savings') view.innerHTML = head('savings') + errHtml(e); });
+    }
+    </script>
+    <script>
+    'use strict';
+    /* ================= Collection ================= */
+    function contactBtns(r) {
+      var ph = fmtPhone(r.phone || r.mobile);
+      if (!ph) return '';
+      return '<span class="iconbtns"><a class="ibtn call" href="tel:' + esc(ph) + '">📞</a><a class="ibtn" href="sms:' + esc(ph) + '">✉️</a></span>';
+    }
+    function vCollection() {
+      var tabs = [['sheet', 'collSheet'], ['overdue', 'overdue'], ['upcoming', 'upcoming']];
+      var h = head('collection') + '<div class="tabs">' + tabs.map(function (tb) {
+        return '<button type="button" data-ctab="' + tb[0] + '" class="' + (state.collTab === tb[0] ? 'on' : '') + '">' + esc(t(tb[1])) + '</button>';
+      }).join('') + '</div><div id="collBody">' + loadingHtml() + '</div>';
+      view.innerHTML = h;
+      view.querySelectorAll('[data-ctab]').forEach(function (b) {
+        b.addEventListener('click', function () { state.collTab = b.getAttribute('data-ctab'); vCollection(); });
+      });
+      var body = document.getElementById('collBody');
+      if (state.collTab === 'sheet') {
+        loadSamities().then(function () {
+          if (state.route !== 'collection' || state.collTab !== 'sheet') return;
+          body.innerHTML = '<div class="card"><label class="f"><span class="fl">' + esc(t('f_samity')) + '</span>' +
+            '<select id="csSamity">' + samityOptions(state.collSamity) + '</select></label>' +
+            '<div style="margin-top:8px"><button type="button" class="btn ghost small" id="csNewSamity">＋ ' + esc(t('newSamity')) + '</button></div>' +
+            '<div class="divider"></div><button type="button" class="btn" id="csGo">' + esc(t('view')) + '</button></div><div id="csOut"></div>';
+          document.getElementById('csNewSamity').addEventListener('click', function () { samityForm(function () { vCollection(); }); });
+          document.getElementById('csGo').addEventListener('click', function () {
+            var sam = document.getElementById('csSamity').value;
+            if (!sam) { toast(t('chooseFirst'), true); return; }
+            state.collSamity = sam;
+            var out = document.getElementById('csOut'); out.innerHTML = loadingHtml();
+            api('getLoanSavingsCollectionSheet', { samity: sam, samity_code: sam }).then(function (r) {
+              out.innerHTML = '<div class="card">' + renderGenericData(r, ['samity']) + '</div>';
+            }).catch(function (e) { out.innerHTML = '<div class="err">' + esc(apiErrorText(e)) + '</div>'; });
+          });
+          if (state.collSamity) document.getElementById('csGo').click();
+        }).catch(function (e) { body.innerHTML = errHtml(e); });
+      } else if (state.collTab === 'overdue') {
+        api('getOverdue', {}).then(function (r) {
+          if (state.route !== 'collection') return;
+          var rows = r.overdue || [];
+          body.innerHTML = '<p><span class="chip red">' + esc(t('overdueAmount')) + ': ' + esc(fmtMoney(r.amount)) + '</span> ' +
+            '<span class="chip">' + esc(t('date')) + ': ' + esc(r.today || '') + '</span></p>' +
+            (rows.length ? genericTable(rows, { actions: contactBtns }) : emptyHtml(t('noData')));
+        }).catch(function (e) { body.innerHTML = errHtml(e); });
+      } else {
+        api('getUpcoming', {}).then(function (r) {
+          if (state.route !== 'collection') return;
+          var rows = r.upcoming || [];
+          body.innerHTML = '<p><span class="chip goldc">' + esc(t('total')) + ': ' + esc(fmtMoney(r.amount)) + '</span> ' +
+            '<span class="chip">' + esc(r.from || '') + ' → ' + esc(r.to || '') + '</span></p>' +
+            (rows.length ? genericTable(rows, { actions: contactBtns }) : emptyHtml(t('noData')));
+        }).catch(function (e) { body.innerHTML = errHtml(e); });
+      }
+    }
+
+    /* ================= Approvals ================= */
+    function vApprovals() {
+      view.innerHTML = head('approvals') + loadingHtml();
+      Promise.all([
+        api('listPendingMembers', {}).catch(function (e) { return { __err: e, members: [] }; }),
+        api('listPendingStaff', {}).catch(function (e) { return { __err: e, officers: [] }; })
+      ]).then(function (res) {
+        if (state.route !== 'approvals') return;
+        var pm = res[0].members || [], ps = res[1].officers || [];
+        var h = head('approvals');
+        h += '<div class="secttl">' + esc(t('pendingMembers')) + ' <span class="chip goldc">' + esc(fmtNum(pm.length)) + '</span></div>';
+        if (res[0].__err) h += '<div class="err">' + esc(apiErrorText(res[0].__err)) + '</div>';
+        h += pm.length ? pm.map(function (m) {
+          return '<div class="mcard"><div class="nm">' + esc(memberName(m) || m.member_id) + '</div>' +
+            '<div class="meta">ID: ' + esc(m.member_id || '') + (m.phone ? ' • 📱 ' + esc(fmtPhone(m.phone)) : '') + (m.samity_code || m.samity ? ' • ' + esc(m.samity_code || m.samity) : '') + '</div>' +
+            '<div class="iconbtns"><button type="button" class="ibtn" data-apm="' + esc(m.member_id) + '">✅ ' + esc(t('approve')) + '</button>' +
+            '<button type="button" class="ibtn" data-rjm="' + esc(m.member_id) + '">✖ ' + esc(t('reject')) + '</button></div></div>';
+        }).join('') : emptyHtml(t('noData'));
+        h += '<div class="secttl">' + esc(t('pendingStaff')) + ' <span class="chip goldc">' + esc(fmtNum(ps.length)) + '</span></div>';
+        if (res[1].__err) h += '<div class="err">' + esc(apiErrorText(res[1].__err)) + '</div>';
+        h += ps.length ? ps.map(function (o) {
+          var step = o.status || '';
+          var btns = '';
+          if (!o.mis_approved_by_id) btns += '<button type="button" class="ibtn" data-mis="' + esc(o.officer_id) + '">1️⃣ ' + esc(t('misApprove')) + '</button>';
+          if (o.mis_approved_by_id && !o.bm_approved_by_id) btns += '<button type="button" class="ibtn" data-bm="' + esc(o.officer_id) + '">2️⃣ ' + esc(t('bmApprove')) + '</button>';
+          btns += '<button type="button" class="ibtn" data-rjs="' + esc(o.officer_id) + '">✖ ' + esc(t('reject')) + '</button>';
+          return '<div class="mcard"><div class="nm">' + esc(o.name || '') + '</div>' +
+            '<div class="meta">ID: ' + esc(o.officer_id) + ' • ' + esc(o.role || '') + (o.phone ? ' • 📱 ' + esc(fmtPhone(o.phone)) : '') +
+            '<br><span class="chip goldc">' + esc(step) + '</span>' +
+            (o.mis_approved_by_name ? ' <span class="chip green">MIS ✓ ' + esc(o.mis_approved_by_name) + '</span>' : '') +
+            (o.bm_approved_by_name ? ' <span class="chip green">BM ✓ ' + esc(o.bm_approved_by_name) + '</span>' : '') + '</div>' +
+            '<div class="iconbtns">' + btns + '</div></div>';
+        }).join('') : emptyHtml(t('noData'));
+        view.innerHTML = h;
+        function act(fn, arg) {
+          api(fn, arg).then(function () { toast(t('savedOk')); vApprovals(); })
+            .catch(function (e) { toast(apiErrorText(e), true); });
+        }
+        view.querySelectorAll('[data-apm]').forEach(function (b) { b.addEventListener('click', function () { act('approveMember', { member_id: b.getAttribute('data-apm') }); }); });
+        view.querySelectorAll('[data-mis]').forEach(function (b) { b.addEventListener('click', function () { act('approveStaffMIS', { officer_id: b.getAttribute('data-mis') }); }); });
+        view.querySelectorAll('[data-bm]').forEach(function (b) { b.addEventListener('click', function () { act('approveStaffBM', { officer_id: b.getAttribute('data-bm') }); }); });
+        view.querySelectorAll('[data-rjm]').forEach(function (b) {
+          b.addEventListener('click', function () { rejectWithReason('rejectMember', { member_id: b.getAttribute('data-rjm') }); });
+        });
+        view.querySelectorAll('[data-rjs]').forEach(function (b) {
+          b.addEventListener('click', function () { rejectWithReason('rejectStaff', { officer_id: b.getAttribute('data-rjs') }); });
+        });
+      }).catch(function (e) { if (state.route === 'approvals') view.innerHTML = head('approvals') + errHtml(e); });
+    }
+    function rejectWithReason(fn, arg) {
+      openModal('<h3>' + esc(t('reject')) + '</h3><label class="f"><span class="fl">' + esc(t('rejectReason')) + '</span>' +
+        '<input type="text" id="rjReason"></label><div class="btnrow" style="margin-top:14px">' +
+        '<button type="button" class="btn danger" id="rjGo">' + esc(t('reject')) + '</button>' +
+        '<button type="button" class="btn ghost" onclick="closeModal()">' + esc(t('cancel')) + '</button></div>');
+      document.getElementById('rjGo').addEventListener('click', function () {
+        arg.reason = document.getElementById('rjReason').value.trim();
+        arg.reject_reason = arg.reason;
+        closeModal();
+        api(fn, arg).then(function () { toast(t('savedOk')); vApprovals(); })
+          .catch(function (e) { toast(apiErrorText(e), true); });
+      });
+    }
+
+    /* ================= Bulk SMS ================= */
+    function vSms() {
+      if (!state.smsTpl) state.smsTpl = LANG === 'bn'
+        ? 'প্রিয় [name], আপনার কিস্তি ৳[amount] তারিখ [date]-এর মধ্যে পরিশোধের অনুরোধ করা হলো। — GRAMAUS'
+        : 'Dear [name], please pay your kisti of BDT [amount] by [date]. — GRAMAUS';
+      var h = head('sms') + '<div class="card"><label class="f"><span class="fl">' + esc(t('smsSource')) + '</span>' +
+        '<select id="smsSrc"><option value="members"' + (state.smsSource === 'members' ? ' selected' : '') + '>' + esc(t('srcMembers')) + '</option>' +
+        '<option value="overdue"' + (state.smsSource === 'overdue' ? ' selected' : '') + '>' + esc(t('srcOverdue')) + '</option></select></label>' +
+        '<div style="height:10px"></div><label class="f"><span class="fl">' + esc(t('smsTpl')) + '</span>' +
+        '<textarea id="smsTpl" style="min-height:80px">' + esc(state.smsTpl) + '</textarea><span class="hint">' + esc(t('smsTplHint')) + '</span></label>' +
+        '<div class="divider"></div><button type="button" class="btn gold" id="smsLoad">' + esc(t('view')) + '</button></div><div id="smsBody"></div>';
+      view.innerHTML = h;
+      document.getElementById('smsLoad').addEventListener('click', function () {
+        state.smsSource = document.getElementById('smsSrc').value;
+        state.smsTpl = document.getElementById('smsTpl').value;
+        state.smsSent = {};
+        loadSmsRows();
+      });
+      if (state.smsRows.length) drawSmsRows();
+    }
+    function loadSmsRows() {
+      var body = document.getElementById('smsBody');
+      body.innerHTML = loadingHtml();
+      var p = state.smsSource === 'overdue'
+        ? api('getOverdueBorrowers', {}).then(function (r) {
+            var rows = r.borrowers || r.overdue || r.members || [];
+            return rows.map(function (x) {
+              return { name: x.name || x.name_bn || x.name_en || '', phone: fmtPhone(x.phone || x.mobile), amount: x.amount || x.remaining || x.overdue_amount || '', date: x.next_due_date || x.due_date || '' };
+            });
+          })
+        : loadMembers().then(function (ms) {
+            return ms.map(function (m) {
+              return { name: memberName(m), phone: fmtPhone(m.phone || m.mobile), amount: '', date: '' };
+            });
+          });
+      p.then(function (rows) {
+        state.smsRows = rows.filter(function (r) { return r.phone; });
+        drawSmsRows();
+      }).catch(function (e) { body.innerHTML = errHtml(e); });
+    }
+    function drawSmsRows() {
+      var body = document.getElementById('smsBody');
+      if (!body) return;
+      var rows = state.smsRows;
+      var sentCount = rows.filter(function (_, i) { return state.smsSent[i]; }).length;
+      var h = '<div class="card"><h3>' + esc(t('progress')) + ': ' + esc(fmtNum(sentCount)) + '/' + esc(fmtNum(rows.length)) + ' ' + esc(t('sent')) +
+        ' • ' + esc(fmtNum(rows.length - sentCount)) + ' ' + esc(t('remaining')) + '</h3>' +
+        '<div class="prog"><i style="width:' + (rows.length ? Math.round(sentCount / rows.length * 100) : 0) + '%"></i></div></div>';
+      if (!rows.length) { body.innerHTML = h + emptyHtml(t('noData')); return; }
+      h += rows.map(function (r, i) {
+        var msg = state.smsTpl.replace(/\[name\]/g, r.name || '').replace(/\[amount\]/g, r.amount !== '' ? fmtNum(r.amount) : '—').replace(/\[date\]/g, r.date || '—');
+        return '<div class="mcard"><div class="smsrow"><label><input type="checkbox" data-sent="' + i + '"' + (state.smsSent[i] ? ' checked' : '') + '>' +
+          '<span><strong>' + esc(r.name || '') + '</strong> <span class="muted small">' + esc(r.phone) + '</span><br>' +
+          '<span class="small">' + esc(msg) + '</span></span></label>' +
+          '<a class="ibtn call" href="sms:' + esc(r.phone) + '?body=' + encodeURIComponent(msg) + '">✉️ ' + esc(t('sendSms')) + '</a></div></div>';
+      }).join('');
+      body.innerHTML = h;
+      body.querySelectorAll('[data-sent]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          state.smsSent[cb.getAttribute('data-sent')] = cb.checked;
+          drawSmsRows();
+        });
+      });
+    }
+
+    /* ================= Reports ================= */
+    var REPORT_TYPES = ['summary', 'borrower_ledger', 'repayment_schedule', 'group_ledger', 'approval_list', 'savings_ledger', 'member_profile', 'loan_disburse', 'loan_balance'];
+    var REPORT_LABEL = { summary: 'repSummary', borrower_ledger: 'repBorrowerLedger', repayment_schedule: 'repRepaySched', group_ledger: 'repGroupLedger', approval_list: 'repApproval', savings_ledger: 'repSavingsLedger', member_profile: 'repMemberProfile', loan_disburse: 'repDisburse', loan_balance: 'repBalance' };
+    function vReports() {
+      var h = head('reports');
+      h += '<div class="card noprint"><div class="fgrid">' +
+        '<label class="f"><span class="fl">' + esc(t('reportType')) + '</span><select id="repType">' +
+        REPORT_TYPES.map(function (x) { return '<option value="' + x + '">' + esc(t(REPORT_LABEL[x])) + '</option>'; }).join('') + '</select></label>' +
+        fInput('repFrom', t('from'), todayStr().slice(0, 8) + '01', { type: 'date' }) +
+        fInput('repTo', t('to'), todayStr(), { type: 'date' }) +
+        '</div><div class="divider"></div><button type="button" class="btn" id="repGo">' + esc(t('runReport')) + '</button></div>' +
+        '<div id="repOut">' + (state.reportData ? '<div class="card">' + state.reportData + '</div>' : '') + '</div>';
+      view.innerHTML = h;
+      document.getElementById('repGo').addEventListener('click', function () {
+        var out = document.getElementById('repOut'); out.innerHTML = loadingHtml();
+        var type = document.getElementById('repType').value;
+        api('getReport', {
+          type: type, report_type: type,
+          from: document.getElementById('repFrom').value, to: document.getElementById('repTo').value, scope: {}
+        }).then(function (r) {
+          state.reportData = renderGenericData(r.report ? { report: r.report } : r, ['report']);
+          if (r.report) state.reportData = renderGenericData(r.report);
+          out.innerHTML = '<div class="card">' + state.reportData + '</div>';
+        }).catch(function (e) { out.innerHTML = '<div class="err">' + esc(apiErrorText(e)) + '</div>'; });
+      });
+    }
+
+    /* ================= Calculator ================= */
+    function vCalculator() {
+      var defRate = state.settings ? state.settings.service_charge_rate : 24;
+      var h = head('calculator') + '<div class="card"><p class="small muted">' + esc(t('calcNote')) + '</p><div class="fgrid">' +
+        fInput('cc_principal', t('f_principal'), '', { type: 'number', inputmode: 'numeric' }) +
+        fInput('cc_percent', t('f_percent'), defRate, { type: 'number', inputmode: 'decimal' }) +
+        fInput('cc_kisti', t('f_kisti'), '', { type: 'number', inputmode: 'numeric' }) +
+        fSelect('cc_freq', t('f_freq'), [['weekly', t('weekly')], ['monthly', t('monthly')]], 'weekly') +
+        fInput('cc_start', t('f_start'), todayStr(), { type: 'date' }) +
+        '</div><div class="divider"></div><div id="ccOut"><p class="muted small">—</p></div><div id="ccSched"></div>' +
+        '<div class="divider"></div><div class="btnrow"><button type="button" class="btn gold" id="ccSave">' + esc(t('saveHist')) + '</button>' +
+        '<button type="button" class="btn ghost" id="ccClear">' + esc(t('clearHist')) + '</button></div></div>' +
+        '<div class="secttl">' + esc(t('calcHistory')) + '</div><div id="ccHist"></div>';
+      view.innerHTML = h;
+      var lastCalc = null;
+      function upd() {
+        var p = num(document.getElementById('cc_principal').value), pc = num(document.getElementById('cc_percent').value),
+          k = num(document.getElementById('cc_kisti').value), fq = document.getElementById('cc_freq').value,
+          st = document.getElementById('cc_start').value || todayStr();
+        if (!p) { document.getElementById('ccOut').innerHTML = '<p class="muted small">—</p>'; document.getElementById('ccSched').innerHTML = ''; lastCalc = null; return; }
+        if (!k) { var m0 = kistiMath(p, pc, 0, fq); k = Math.ceil(m0.total / m0.n / 10) * 10; document.getElementById('cc_kisti').placeholder = String(k); }
+        var m = kistiMath(p, pc, k, fq);
+        lastCalc = { principal: p, percent: pc, kisti: k, freq: fq, start: st, math: m };
+        document.getElementById('ccOut').innerHTML = '<div class="mathline">' + esc(kistiLine(m, k)) + '</div>';
+        document.getElementById('ccSched').innerHTML = '<h3 style="margin-top:12px">' + esc(t('schedPreview')) + '</h3>' +
+          genericTable(scheduleRows(p, pc, k, fq, st).map(function (r) { return { no: r.no, due_date: r.due_date, amount: r.amount }; }));
+      }
+      ['cc_principal', 'cc_percent', 'cc_kisti', 'cc_freq', 'cc_start'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', upd);
+        document.getElementById(id).addEventListener('change', upd);
+      });
+      function drawHist() {
+        document.getElementById('ccHist').innerHTML = state.calcHistory.length ? state.calcHistory.map(function (c) {
+          return '<div class="mcard"><strong>' + esc(fmtMoney(c.principal)) + '</strong> • ' + esc(fmtNum(c.percent)) + '% • ' +
+            (c.freq === 'monthly' ? esc(t('monthly')) : esc(t('weekly'))) + '<br><span class="small">' + esc(kistiLine(c.math, c.kisti)) + '</span></div>';
+        }).join('') : emptyHtml(t('calcEmpty'));
+      }
+      drawHist();
+      document.getElementById('ccSave').addEventListener('click', function () {
+        if (!lastCalc) { toast(t('f_principal'), true); return; }
+        state.calcHistory.unshift(lastCalc); drawHist(); toast(t('savedOk'));
+      });
+      document.getElementById('ccClear').addEventListener('click', function () { state.calcHistory = []; drawHist(); });
+    }
+
+    /* ================= Settings ================= */
+    function vSettings() {
+      view.innerHTML = head('settings') + loadingHtml();
+      Promise.all([
+        api('getSettings', {}).catch(function (e) { return { __err: e }; }),
+        loadOfficers().catch(function () { return []; }),
+        api('listAuditLog', {}).catch(function () { return null; })
+      ]).then(function (res) {
+        if (state.route !== 'settings') return;
+        var h = head('settings');
+        if (res[0].__err) h += '<div class="err">' + esc(apiErrorText(res[0].__err)) + '</div>';
+        else {
+          var s = res[0].settings || {}; state.settings = s;
+          h += '<div class="card"><h3>' + esc(t('orgSettings')) + '</h3><dl class="kv">' +
+            '<dt>' + esc(t('orgName')) + '</dt><dd>' + esc(s.org_name || '') + '</dd>' +
+            '<dt>' + esc(t('scRate')) + '</dt><dd>' + esc(fmtNum(s.service_charge_rate)) + '%</dd>' +
+            '<dt>' + esc(t('graceDays')) + '</dt><dd>' + esc(fmtNum(s.grace_days)) + '</dd>' +
+            '<dt>' + esc(t('currency')) + '</dt><dd>' + esc(s.currency || 'BDT') + '</dd></dl></div>';
+        }
+        h += '<div class="card"><h3>' + esc(t('schemaCheck')) + '</h3><div id="schemaOut"><p class="muted small">—</p></div>' +
+          '<button type="button" class="btn ghost" id="schemaBtn">' + esc(t('runCheck')) + '</button></div>';
+        h += '<div class="secttl">' + esc(t('officers')) + '</div>';
+        var offs = state.officers || [];
+        h += offs.length ? genericTable(offs, {
+          hide: ['must_change_password', 'last_modified_by_id', 'mis_approved_by_id', 'bm_approved_by_id', 'rejected_by_id', 'mis_approved_at', 'bm_approved_at', 'rejected_at', 'last_modified_at'],
+          actions: function (o) { var ph = fmtPhone(o.phone); return ph ? '<a class="ibtn call" href="tel:' + esc(ph) + '">📞</a>' : ''; }
+        }) : emptyHtml(t('noData'));
+        if (res[2]) {
+          var logs = res[2].logs || res[2].audit || res[2].entries || [];
+          h += '<div class="secttl">' + esc(t('auditLog')) + '</div>' + (logs.length ? genericTable(logs.slice(0, 50)) : emptyHtml(t('noData')));
+        }
+        view.innerHTML = h;
+        document.getElementById('schemaBtn').addEventListener('click', function () {
+          var out = document.getElementById('schemaOut'); out.innerHTML = loadingHtml();
+          api('getSchemaCheck', {}).then(function (r) {
+            var tabs = r.tabs || [];
+            var bad = tabs.filter(function (x) { return !x.compatible; });
+            out.innerHTML = (bad.length ? '<div class="err">' + esc(fmtNum(bad.length)) + ' ⚠</div>' : '<div class="okmsg">✓ ' + esc(t('schemaOk')) + '</div>') +
+              (tabs.length ? genericTable(tabs) : '') +
+              (r.spreadsheet_url ? '<p class="small"><a href="' + esc(r.spreadsheet_url) + '" target="_blank" rel="noopener">Google Sheet ↗</a></p>' : '');
+          }).catch(function (e) { out.innerHTML = '<div class="err">' + esc(apiErrorText(e)) + '</div>'; });
+        });
+      }).catch(function (e) { if (state.route === 'settings') view.innerHTML = head('settings') + errHtml(e); });
+    }
+
+    /* ================= Init ================= */
+    buildNav();
+    render();
+    api('getSettings', {}).then(function (r) {
+      if (r.settings) {
+        state.settings = r.settings;
+        document.getElementById('orgName').textContent = 'GRAMAUS SUITE';
+        document.getElementById('orgSub').textContent = r.settings.org_name || '';
+      }
+    }).catch(function () {});
+    </script>
+  </body>
+</html>
