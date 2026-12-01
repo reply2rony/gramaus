@@ -2,7 +2,7 @@
 
 Light, mobile-first, Bengali-first web tool for **Grameen Manobic Unnayan Sangstha (GRAMAUS)** — members, loans, kisti collection, savings, passbook, collection sheets, reports, approvals and bulk SMS.
 
-**Live page:** https://reply2rony.github.io/gramaus-suite-web-tool/ (GitHub Pages, `main` branch)
+**Live page:** https://reply2rony.github.io/gramaus/ (GitHub Pages, `main` branch)
 
 ## How it works
 
