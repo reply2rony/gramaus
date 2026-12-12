@@ -308,7 +308,7 @@
         call:'কল', smsOne:'SMS', statement:'স্টেটমেন্ট', details:'বিস্তারিত', schedule:'শিডিউল',
         errGeneric:'কিছু একটা সমস্যা হয়েছে।', errTimeout:'সার্ভার উত্তর দিতে দেরি করছে (টাইমআউট)। আবার চেষ্টা করুন।',
         errNetwork:'নেটওয়ার্ক সমস্যা — ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।',
-        savedOk:'সংরক্ষণ হয়েছে।', deletedOk:'মুছে ফেলা হয়েছে।', confirmDel:'সত্যিই মুছে ফেলতে চান? এই কাজ ফেরানো যাবে না।',
+        savedOk:'সংরক্ষণ হয়েছে।', memberCreated:'তথ্য সংরক্ষিত হয়েছে — নতুন সদস্য তৈরি হয়েছে। Unique ID: {id}। অবস্থা: Pending Approval — FO/MEO অনুমোদন করলে সক্রিয় হবে।', memberUpdated:'সদস্য তথ্য হালনাগাদ হয়েছে — ID: {id}।', deletedOk:'মুছে ফেলা হয়েছে।', confirmDel:'সত্যিই মুছে ফেলতে চান? এই কাজ ফেরানো যাবে না।',
         yes:'হ্যাঁ', no:'না',
         branch:'শাখা', totalMember:'মোট সদস্য', samity:'সমিতি', cumClosed:'ক্রমপুঞ্জিত বন্ধ সদস্য', totalBorrower:'মোট ঋণগ্রহীতা',
         regularBorrower:'নিয়মিত ঋণগ্রহীতা', admissionMonth:'এই মাসে ভর্তি', dropMonth:'এই মাসে বাদ', cumDisb:'ক্রমপুঞ্জিত বিতরণ',
@@ -371,7 +371,7 @@
         call:'Call', smsOne:'SMS', statement:'Statement', details:'Details', schedule:'Schedule',
         errGeneric:'Something went wrong.', errTimeout:'The server took too long to respond (timeout). Please retry.',
         errNetwork:'Network problem — check your internet connection and retry.',
-        savedOk:'Saved.', deletedOk:'Deleted.', confirmDel:'Really delete this? This cannot be undone.',
+        savedOk:'Saved.', memberCreated:'Data saved — new member created. Unique ID: {id}. Status: Pending Approval — will become active after FO/MEO approval.', memberUpdated:'Member updated — ID: {id}.', deletedOk:'Deleted.', confirmDel:'Really delete this? This cannot be undone.',
         yes:'Yes', no:'No',
         branch:'Branch', totalMember:'Total Member', samity:'Samity', cumClosed:'Cum. Closed Member', totalBorrower:'Total Borrower',
         regularBorrower:'Regular Borrower', admissionMonth:'Admission This Month', dropMonth:'Drop This Month', cumDisb:'Cumulative Disbursement',
@@ -486,10 +486,10 @@
     function errHtml(e) { return '<div class="err">' + esc(apiErrorText(e)) + '</div><button type="button" class="btn ghost" onclick="rerender()">' + esc(t('retry')) + '</button>'; }
     function emptyHtml(msg) { return '<div class="empty">' + esc(msg || t('noData')) + '</div>'; }
     var toastTimer = null;
-    function toast(msg, bad) {
+    function toast(msg, bad, ms) {
       var el = document.getElementById('toast');
       el.innerHTML = msg; el.className = bad ? 'show bad' : 'show';
-      clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.className = ''; }, 3400);
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.className = ''; }, ms || 3400);
     }
     function openModal(html) { var v = document.getElementById('modalVeil'); document.getElementById('modalBox').innerHTML = html; v.classList.add('open'); }
     function closeModal() { document.getElementById('modalVeil').classList.remove('open'); }
@@ -914,8 +914,13 @@
             samity_code: g('mf_samity'), samity: samName, officer_name: g('mf_officer')
           };
           var btn = this; btn.disabled = true;
-          api('saveMember', payload).then(function () {
-            state.members = null; toast(t('savedOk')); vMembers();
+          api('saveMember', payload).then(function (r) {
+            state.members = null;
+            var mid = (r && r.member_id) ? r.member_id : (m.member_id || '');
+            if (r && r.action === 'added' && mid) toast(t('memberCreated').replace('{id}', esc(mid)), false, 6000);
+            else if (mid) toast(t('memberUpdated').replace('{id}', esc(mid)), false, 5000);
+            else toast(t('savedOk'));
+            vMembers();
           }).catch(function (e) { btn.disabled = false; toast(apiErrorText(e), true); });
         });
       });
