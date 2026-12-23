@@ -28,8 +28,6 @@
   button,select,input{font:inherit}
   button{cursor:pointer}
   .wrap{max-width:1060px;margin:0 auto;padding:0 14px 34px}
-
-  /* ---------- Header ---------- */
   header.brand{
     background:linear-gradient(135deg,var(--green-deep),var(--green) 62%,#128a4e);
     color:#fff; padding:18px 14px 16px; margin-bottom:16px;
@@ -45,146 +43,84 @@
   .signature .made{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
   .signature .name{font-size:19px;font-weight:800}
   .signature .phone{font-size:15px;font-weight:700;letter-spacing:.06em}
-
-  /* ---------- Cards & steps ---------- */
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
   .step{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:17px;font-weight:800}
   .step .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:16px}
   .step small{font-weight:600;color:var(--muted);font-size:13px}
-
   .uploads{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .upload{
     position:relative;border:2px dashed var(--green);border-radius:14px;background:var(--green-soft);
     min-height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
     text-align:center;padding:14px 10px;cursor:pointer;overflow:hidden;
+    font:inherit;color:inherit;width:100%;
   }
   .upload:active{transform:scale(.99)}
   .upload img.thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:none}
   .upload.has img.thumb{display:block}
-  .upload .tag{
-    position:relative;z-index:2;background:var(--green-deep);color:#fff;font-weight:800;
-    padding:5px 14px;border-radius:999px;font-size:15px;
-  }
+  .upload .tag{position:relative;z-index:2;background:var(--green-deep);color:#fff;font-weight:800;padding:5px 14px;border-radius:999px;font-size:15px}
   .upload .hint{position:relative;z-index:2;color:var(--muted);font-size:13.5px;line-height:1.45}
   .upload.has .hint{display:none}
-  .upload .change{
-    position:relative;z-index:2;display:none;background:rgba(0,0,0,.62);color:#fff;
-    padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;
-  }
+  .upload .change{position:relative;z-index:2;display:none;background:rgba(0,0,0,.62);color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
   .upload.has .change{display:block}
-  .upload{font:inherit;color:inherit;width:100%}
   input[type=file].hidden-file{display:none}
   .swaprow{display:flex;justify-content:center;margin-top:10px}
-  .ghost{
-    background:transparent;border:1.5px solid var(--green);color:var(--green);
-    border-radius:999px;padding:8px 18px;font-weight:800;min-height:40px;
-  }
+  .ghost{background:transparent;border:1.5px solid var(--green);color:var(--green);border-radius:999px;padding:8px 18px;font-weight:800;min-height:40px}
   @media (prefers-color-scheme: dark){ .ghost{color:#7fd6a4} }
-
-  /* ---------- Preview ---------- */
   .preview-box{display:flex;flex-direction:column;align-items:center;gap:10px}
-  canvas#preview{
-    width:min(100%,640px);height:auto;border-radius:6px;background:#fff;
-    box-shadow:0 14px 34px rgba(0,0,0,.28);touch-action:none;cursor:grab;
-  }
+  canvas#preview{width:min(100%,640px);height:auto;border-radius:6px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.28);touch-action:none;cursor:grab}
   canvas#preview:active{cursor:grabbing}
   .preview-note{color:var(--muted);font-size:13.5px;text-align:center;line-height:1.5;margin:0}
-  .ready{
-    display:none;background:var(--green-soft);border:1.5px solid var(--green);color:var(--ink);
-    border-radius:12px;padding:10px 16px;font-weight:800;text-align:center;font-size:15.5px;
-  }
+  .ready{display:none;background:var(--green-soft);border:1.5px solid var(--green);color:var(--ink);border-radius:12px;padding:10px 16px;font-weight:800;text-align:center;font-size:15.5px}
   .ready.show{display:block}
-  .ai-status{
-    display:none;align-items:center;gap:9px;background:var(--green-soft);
-    border:1.5px solid var(--green);border-radius:999px;padding:8px 16px;
-    font-weight:800;font-size:14.5px;text-align:center;line-height:1.35;
-  }
+  .ai-status{display:none;align-items:center;gap:9px;background:var(--green-soft);border:1.5px solid var(--green);border-radius:999px;padding:8px 16px;font-weight:800;font-size:14.5px;text-align:center;line-height:1.35}
   .ai-status.show{display:inline-flex}
-  .ai-status .spin{
-    flex:0 0 auto;width:17px;height:17px;border-radius:50%;
-    border:3px solid var(--line);border-top-color:var(--green);
-    animation:aispin .8s linear infinite;
-  }
+  .ai-status .spin{flex:0 0 auto;width:17px;height:17px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--green);animation:aispin .8s linear infinite}
   .ai-status.done .spin{display:none}
   @keyframes aispin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){ .ai-status .spin{animation:none} }
-
-  /* ---------- Controls ---------- */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
   @media (max-width:640px){ .grid{grid-template-columns:1fr} }
   .ctl label.lab{display:block;font-weight:800;font-size:14.5px;margin-bottom:7px}
   .ctl .desc{color:var(--muted);font-size:12.5px;margin-top:5px;line-height:1.45}
-  select,input[type=text]{
-    width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;
-    background:var(--card);color:var(--ink);padding:8px 12px;font-size:15.5px;
-  }
+  select,input[type=text]{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px 12px;font-size:15.5px}
   input[type=range]{width:100%;min-height:40px;accent-color:var(--green)}
   .swatches{display:flex;gap:10px;flex-wrap:wrap}
-  .sw{
-    width:64px;border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;
-  }
+  .sw{width:64px;border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px}
   .sw .chip{width:52px;height:52px;border-radius:12px;border:3px solid var(--line);display:block}
   .sw[aria-pressed=true] .chip{border-color:var(--amber);box-shadow:0 0 0 2px var(--card),0 0 0 5px var(--amber)}
   .sw .swlab{font-size:11.5px;font-weight:700;color:var(--muted);text-align:center;line-height:1.25}
   .toggles{display:flex;flex-direction:column;gap:8px}
-  .toggle{
-    display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;
-    padding:10px 14px;cursor:pointer;min-height:52px;background:var(--card);
-  }
+  .toggle{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:52px;background:var(--card)}
   .toggle input{width:24px;height:24px;accent-color:var(--green);flex:0 0 auto;margin:0}
   .toggle b{font-size:15px}
   .toggle small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
   .tabs{display:flex;gap:8px;margin-bottom:6px}
-  .tab{
-    flex:1;min-height:46px;border-radius:10px;border:1.5px solid var(--line);
-    background:var(--card);color:var(--ink);font-weight:800;font-size:15px;
-  }
+  .tab{flex:1;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;padding:6px}
   .tab[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+  .tab small{display:block;font-size:11.5px;font-weight:600;opacity:.85}
   .nudge{display:flex;gap:8px;flex-wrap:wrap}
-  .nudge button{
-    flex:1;min-width:64px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);
-    background:var(--card);color:var(--ink);font-weight:800;font-size:14px;
-  }
-
-  /* ---------- Sheet preview + downloads ---------- */
+  .nudge button{flex:1;min-width:64px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px}
   .sheet-flex{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
-  canvas#sheetPreview{
-    width:min(360px,88vw);height:auto;background:#fff;border:1px solid var(--line);
-    border-radius:4px;box-shadow:0 8px 22px rgba(0,0,0,.18);
-  }
+  canvas#sheetPreview{width:min(360px,88vw);height:auto;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
   .sheet-info{flex:1;min-width:220px}
   .sheet-info p{margin:0 0 8px;line-height:1.55;font-size:15px}
   .sheet-info .big{font-size:19px;font-weight:800}
   .dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
   @media (max-width:640px){ .dl{grid-template-columns:1fr} }
-  .btn{
-    border:0;border-radius:14px;min-height:60px;padding:12px 16px;text-align:center;
-    font-size:17px;font-weight:800;line-height:1.3;color:#fff;background:var(--green);
-    box-shadow:0 8px 20px rgba(5,90,50,.3);
-  }
+  .btn{border:0;border-radius:14px;min-height:60px;padding:12px 16px;text-align:center;font-size:17px;font-weight:800;line-height:1.3;color:#fff;background:var(--green);box-shadow:0 8px 20px rgba(5,90,50,.3)}
   .btn small{display:block;font-size:13px;font-weight:600;opacity:.92}
   .btn.primary{background:linear-gradient(135deg,var(--green),var(--green-deep));font-size:19px;min-height:68px}
-  .btn.blue{background:var(--blue)}
   .btn.red{background:#b42318}
   .btn.purple{background:#5b3ea8}
   .btn.amber{background:#c97e06}
   .btn.wide{grid-column:1/-1}
   .btn:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
   .btn:active:not(:disabled){transform:scale(.985)}
-
-  footer.sig{
-    text-align:center;padding:20px 10px 6px;color:var(--muted);line-height:1.5;
-  }
+  footer.sig{text-align:center;padding:20px 10px 6px;color:var(--muted);line-height:1.5}
   footer.sig .fname{font-size:21px;font-weight:800;color:var(--ink)}
   footer.sig .fphone{font-size:17px;font-weight:800;color:var(--green);letter-spacing:.05em}
   @media (prefers-color-scheme: dark){ footer.sig .fphone{color:#7fd6a4} }
-  .toast{
-    position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    transform:translateX(-50%) translateY(20px);background:#10241a;color:#fff;
-    padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;
-    pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;
-    box-shadow:0 10px 26px rgba(0,0,0,.35);
-  }
+  .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);background:#10241a;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.35)}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
@@ -194,7 +130,7 @@
   <div class="brand-inner">
     <div>
       <h1>গ্রামাউস · জোড়া পাসপোর্ট ছবি</h1>
-      <p class="sub">GRAMAUS Professional Jora Photo Tool — ছবি দিলেই অটো-সোজা, crop/resize আর ব্যাকগ্রাউন্ড মুছে দুজন একই স্টুডিও ব্যাকগ্রাউন্ডে ব্লেন্ড, মাঝখানে কোনো বর্ডার ছাড়াই</p>
+      <p class="sub">GRAMAUS Professional Jora Photo Tool — দুটি সিঙ্গেল ছবি দিলেই অটো-সোজা, ব্যাকগ্রাউন্ড পরিষ্কার আর সমান মাথার স্টুডিও কার্ড তৈরি</p>
     </div>
     <div class="signature" aria-label="Made by Rony, phone 01626808702">
       <div class="made">Made by</div>
@@ -206,7 +142,6 @@
 
 <div class="wrap">
 
-  <!-- STEP 1 -->
   <section class="card">
     <h2 class="step"><span class="n">১</span> দুটি সিঙ্গেল ছবি দিন <small>Upload two single photos</small></h2>
     <div class="uploads">
@@ -230,66 +165,58 @@
     </div>
   </section>
 
-  <!-- STEP 2 -->
   <section class="card">
-    <h2 class="step"><span class="n">২</span> অটো ব্লেন্ড জোড়া ছবি <small>Auto studio blend — drag to fine-tune</small></h2>
+    <h2 class="step"><span class="n">২</span> জোড়া ছবি <small>Studio card — drag to fine-tune</small></h2>
     <div class="preview-box">
       <canvas id="preview" width="1052" height="756" aria-label="জোড়া ছবির প্রিভিউ"></canvas>
       <div class="ready" id="readyMsg">✅ জোড়া ছবি তৈরি! নিচ থেকে প্রিন্ট শিট ডাউনলোড করুন।</div>
       <div class="ai-status" id="aiStatus" role="status"><span class="spin"></span><span id="aiStatusText"></span></div>
-      <p class="preview-note">ছবি আপলোড করার সাথে সাথেই প্রতিটি ছবি অটো-সোজা হবে (যেভাবেই তোলা হোক, ১–৩৬০°), crop/resize হয়ে বাম/ডানে বসবে আর ব্যাকগ্রাউন্ড মুছে যাবে। দুটি ছবি হলেই একই স্টুডিও ব্যাকগ্রাউন্ডে ব্লেন্ড হয়ে যাবে — মাঝখানে কোনো বর্ডার বা দাগ থাকবে না, মনে হবে স্টুডিওতে একসাথে তোলা আসল ছবি। দরকার হলে প্রিভিউতে আঙুল/মাউস দিয়ে টেনে (drag) মুখ ঠিক জায়গায় বসান।<br>
+      <p class="preview-note">ছবি দিলেই অটো-সোজা হবে, ব্যাকগ্রাউন্ড মুছে পরিষ্কার রঙ বসবে, দুজনের মাথা সমান সাইজে একই লাইনে বসবে — সাদা ফ্রেমের স্টুডিও কার্ডের মতো। দরকার হলে প্রিভিউতে টেনে (drag) বা জুম দিয়ে ঠিক করুন।<br>
       সব কাজ ফোনের ভিতরেই হয় — ইন্টারনেট লাগে না, ছবি কোথাও আপলোড হয় না।</p>
-      <button type="button" class="ghost" id="beforeBtn">👁 চেপে ধরে আগের (enhance ছাড়া) দেখুন</button>
+      <button type="button" class="ghost" id="beforeBtn">👁 চেপে ধরে আগের ছবি দেখুন</button>
     </div>
   </section>
 
-  <!-- CONTROLS -->
   <section class="card">
-    <h2 class="step"><span class="n">৩</span> সাজানো <small>Background · Enhance · Size</small></h2>
+    <h2 class="step"><span class="n">৩</span> সাজানো <small>Style · Background · Size</small></h2>
     <div class="grid">
-      <div class="ctl swatch-wrap">
-        <label class="lab">ব্যাকগ্রাউন্ড রঙ (Background)</label>
+      <div class="ctl">
+        <label class="lab">ছবির স্টাইল (Style)</label>
+        <div class="tabs">
+          <button type="button" class="tab" id="styleCard" aria-pressed="true">🪪 স্টুডিও কার্ড<small>সাদা ফ্রেম · পাশাপাশি দুজন</small></button>
+          <button type="button" class="tab" id="styleBlend" aria-pressed="false">🎬 ব্লেন্ড<small>একসাথে তোলা ছবির মতো</small></button>
+        </div>
+        <p class="desc">স্টুডিও কার্ড: মোটা সাদা ফ্রেম, মাঝখানে হালকা দাগ, দুজন নিজের অর্ধেকে। ব্লেন্ড: দাগ ছাড়া একই ব্যাকগ্রাউন্ডে কাঁধ মিশিয়ে।</p>
+        <label class="lab" style="margin-top:12px">ব্যাকগ্রাউন্ড রঙ (Background)</label>
         <div class="swatches" id="swatches">
-          <button type="button" class="sw" data-bg="#2f5fd0" aria-pressed="true"><span class="chip" style="background:#2f5fd0"></span><span class="swlab">নীল Blue</span></button>
+          <button type="button" class="sw" data-bg="#ffffff" aria-pressed="true"><span class="chip" style="background:#ffffff"></span><span class="swlab">সাদা White</span></button>
+          <button type="button" class="sw" data-bg="#2f5fd0" aria-pressed="false"><span class="chip" style="background:#2f5fd0"></span><span class="swlab">নীল Blue</span></button>
           <button type="button" class="sw" data-bg="#1d4fa3" aria-pressed="false"><span class="chip" style="background:#1d4fa3"></span><span class="swlab">গাঢ় নীল</span></button>
           <button type="button" class="sw" data-bg="#8fc3ee" aria-pressed="false"><span class="chip" style="background:#8fc3ee"></span><span class="swlab">হালকা নীল</span></button>
-          <button type="button" class="sw" data-bg="#ffffff" aria-pressed="false"><span class="chip" style="background:#ffffff"></span><span class="swlab">সাদা White</span></button>
           <button type="button" class="sw" data-bg="#e8edf2" aria-pressed="false"><span class="chip" style="background:#e8edf2"></span><span class="swlab">হালকা ধূসর</span></button>
         </div>
-        <p class="desc">স্টুডিওর মতো পরিষ্কার একরঙা ব্যাকগ্রাউন্ড বসবে।</p>
       </div>
 
       <div class="ctl">
         <label class="lab">মান বাড়ানো (Enhance)</label>
         <div class="toggles">
           <label class="toggle">
-            <input type="checkbox" id="blendChk" checked>
-            <span><b>🎬 Auto Studio Blend — একসাথে তোলা ছবির মতো</b>
-            <small>দুই ছবির ব্যাকগ্রাউন্ড মুছে একই ব্যাকগ্রাউন্ডে মিশিয়ে দেবে, মাঝখানে কোনো বর্ডার থাকবে না</small></span>
-          </label>
-          <label class="toggle">
             <input type="checkbox" id="enhanceChk" checked>
             <span><b>✨ Clean &amp; Enhance — ফ্রেশ কোয়ালিটি</b>
-            <small>উজ্জ্বলতা, রঙ ও শার্পনেস অটোমেটিক ঠিক হবে</small></span>
+            <small>উজ্জ্বলতা, রঙ ও শার্পনেস অটোমেটিক ঠিক হবে, দুজনের আলো মিলবে</small></span>
           </label>
           <label class="toggle">
             <input type="checkbox" id="bgCleanChk" checked>
             <span><b>ব্যাকগ্রাউন্ড পরিষ্কার করুন</b>
-            <small>পুরনো ব্যাকগ্রাউন্ড সরিয়ে নতুন রঙ বসবে (Studio Blend চালু থাকলে সবসময় হবে)</small></span>
+            <small>পুরনো ব্যাকগ্রাউন্ড সরিয়ে নতুন রঙ বসবে</small></span>
           </label>
         </div>
-      </div>
-
-      <div class="ctl">
-        <label class="lab" for="tolRange">ব্যাকগ্রাউন্ড পরিষ্কারের মাত্রা: <span id="tolVal">মাঝারি</span></label>
+        <label class="lab" for="tolRange" style="margin-top:12px">ব্যাকগ্রাউন্ড পরিষ্কারের মাত্রা: <span id="tolVal">মাঝারি</span></label>
         <input type="range" id="tolRange" min="15" max="100" value="48">
         <p class="desc">চুল/কাপড় কেটে গেলে কমান, পুরনো রঙ থেকে গেলে বাড়ান।</p>
-      </div>
-
-      <div class="ctl">
-        <label class="lab" for="blendRange">ব্লেন্ডিং মাত্রা — দুজনের দূরত্ব: <span id="blendVal">মাঝারি</span></label>
+        <label class="lab" for="blendRange" style="margin-top:8px">ব্লেন্ডে দুজনের দূরত্ব: <span id="blendVal">মাঝারি</span></label>
         <input type="range" id="blendRange" min="0" max="100" value="50">
-        <p class="desc">বাড়ালে দুজন কাছাকাছি এসে কাঁধে কাঁধ মিশে যাবে (স্টুডিও জোড়া ছবির মতো), কমালে ফাঁক বাড়বে। Studio Blend চালু থাকলে কাজ করবে।</p>
+        <p class="desc">শুধু ব্লেন্ড স্টাইলে কাজ করবে।</p>
       </div>
 
       <div class="ctl">
@@ -301,6 +228,15 @@
           <option value="70x50">ছোট জোড়া — 70 × 50 mm</option>
         </select>
         <p class="desc">ঋণ ফাইলের জন্য সাধারণত স্ট্যান্ডার্ড সাইজটাই চলে।</p>
+        <label class="lab" for="sheetSel" style="margin-top:12px">প্রিন্ট শিট (Print sheet)</label>
+        <select id="sheetSel">
+          <option value="a4x4" selected>A4 শিট — ৪ কপি বড় জোড়া ছবি (ডিফল্ট)</option>
+          <option value="a4">A4 শিট — ৮ কপি জোড়া ছবি</option>
+          <option value="4r">4R শিট (4×6 inch) — ল্যাব প্রিন্ট</option>
+        </select>
+        <label class="lab" for="nameInput" style="margin-top:12px">সদস্যের নাম (ফাইলের নামের জন্য, ঐচ্ছিক)</label>
+        <input type="text" id="nameInput" placeholder="যেমন: রহিমা বেগম" autocomplete="off">
+        <p class="desc">নাম ছবিতে ছাপা হবে না, শুধু ডাউনলোড ফাইলের নামে থাকবে।</p>
       </div>
 
       <div class="ctl">
@@ -310,7 +246,7 @@
           <button type="button" class="tab" id="tabRight" aria-pressed="false">ডান ছবি</button>
         </div>
         <label class="lab" for="zoomRange" style="margin-top:8px">জুম (Zoom): <span id="zoomVal">100%</span></label>
-        <input type="range" id="zoomRange" min="70" max="260" value="100">
+        <input type="range" id="zoomRange" min="70" max="220" value="100">
         <div class="nudge">
           <button type="button" data-nudge="0,-1">↑ উপরে</button>
           <button type="button" data-nudge="0,1">↓ নিচে</button>
@@ -323,24 +259,11 @@
         </div>
         <label class="lab" for="rotRange" style="margin-top:8px">সূক্ষ্ম ঘোরানো (Fine rotate): <span id="rotVal">0°</span></label>
         <input type="range" id="rotRange" min="-30" max="30" value="0">
-        <p class="desc">ছবি যেভাবেই তোলা হোক অটো-সোজা হয়ে যাবে। তবু বাঁকা থাকলে এই বাটন/স্লাইডার দিয়ে ঠিক করুন। দুজনের মাথা একই লাইনে রাখতে উপরে–নিচে মিলিয়ে নিন।</p>
-      </div>
-
-      <div class="ctl">
-        <label class="lab" for="sheetSel">প্রিন্ট শিট (Print sheet)</label>
-        <select id="sheetSel">
-          <option value="a4x4" selected>A4 শিট — ৪ কপি বড় জোড়া ছবি (ডিফল্ট)</option>
-          <option value="a4">A4 শিট — ৮ কপি জোড়া ছবি</option>
-          <option value="4r">4R শিট (4×6 inch) — ল্যাব প্রিন্ট</option>
-        </select>
-        <label class="lab" for="nameInput" style="margin-top:12px">সদস্যের নাম (ফাইলের নামের জন্য, ঐচ্ছিক)</label>
-        <input type="text" id="nameInput" placeholder="যেমন: রহিমা বেগম" autocomplete="off">
-        <p class="desc">নাম ছবিতে ছাপা হবে না, শুধু ডাউনলোড ফাইলের নামে থাকবে।</p>
+        <p class="desc">ছবি যেভাবেই তোলা হোক অটো-সোজা হয়ে যাবে। তবু বাঁকা থাকলে এই বাটন/স্লাইডার দিয়ে ঠিক করুন।</p>
       </div>
     </div>
   </section>
 
-  <!-- STEP 4 -->
   <section class="card">
     <h2 class="step"><span class="n">৪</span> প্রিন্ট শিট ও ডাউনলোড <small>JPG · PDF · PSD · 300 DPI</small></h2>
     <div class="sheet-flex">
@@ -373,40 +296,37 @@
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 
-  /* ---------------- State ---------------- */
+  /* ================= State ================= */
   function newSide(){
     return { srcCanvas:null, workCanvas:null, cutout:null, face:null, bbox:null,
              gainB:1, gainS:1, autoRot:0, rot90:0, rotFine:0,
-             zoom:1, ox:0, oy:0, url:null };
+             zoom:1, ox:0, oy:0, faceFound:false };
   }
   var sides = { left:newSide(), right:newSide() };
   var selected = "left";
-  var bgColor = "#2f5fd0";
-  var bypass = false;               // before/after hold
+  var styleMode = "card";            // "card" (sample) | "blend"
+  var bgColor = "#ffffff";           // sample default: white
+  var bypass = false;
   var SIZES = { "89x64":[89,64], "80x50":[80,50], "102x76":[102,76], "70x50":[70,50] };
   var SHEETS = {
-    // Default: A4 landscape, exactly 4 large copies (2x2) filling the sheet.
     a4x4:{ wmm:297, hmm:210, label:"A4", cols:2, rows:2, fit:true },
-    a4:{ wmm:210, hmm:297, label:"A4", desc:"অফিস প্রিন্টার" },
-    "4r":{ wmm:102, hmm:152, label:"4R (4×6 inch)", desc:"ল্যাব প্রিন্ট" }
+    a4:{ wmm:210, hmm:297, label:"A4" },
+    "4r":{ wmm:102, hmm:152, label:"4R (4×6 inch)" }
   };
-
   function sizeMM(){ return SIZES[$("sizeSel").value] || [89,64]; }
   function sheetSpec(){ return SHEETS[$("sheetSel").value] || SHEETS.a4x4; }
   function enhanceOn(){ return $("enhanceChk").checked && !bypass; }
   function bgCleanOn(){ return $("bgCleanChk").checked && !bypass; }
-  // AI Studio Blend: both backgrounds removed, both people on ONE shared
-  // studio backdrop with no centre border/seam. Needs background removal,
-  // so it implies bg-clean while it is on.
-  function blendOn(){ return $("blendChk").checked && !bypass; }
+  function blendOn(){ return styleMode === "blend" && !bypass; }
   function bothLoaded(){ return !!(sides.left.srcCanvas && sides.right.srcCanvas); }
 
   function setStatus(text, done){
-    var box=$("aiStatus");
-    if(!text){ box.className="ai-status"; return; }
-    box.className="ai-status show"+(done?" done":"");
-    $("aiStatusText").textContent=text;
+    var box = $("aiStatus");
+    if(!text){ box.className = "ai-status"; return; }
+    box.className = "ai-status show" + (done ? " done" : "");
+    $("aiStatusText").textContent = text;
   }
   var toastTimer = null;
   function toast(msg){
@@ -415,664 +335,726 @@
     toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
   }
 
-  /* ---------------- On-device engine ----------------
-     Everything runs inside the tool: no internet, no model download.
-     On upload each photo is auto-straightened (any angle), cropped /
-     resized to head-and-shoulders framing, and its background is
-     removed immediately; then both people are blended onto ONE shared
-     studio background with matched light, like a studio click. */
-
-  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
-
+  /* ================= Canvas helpers ================= */
   function canvasOf(w,h){
-    var c=document.createElement("canvas");
-    c.width=Math.max(2,Math.round(w)); c.height=Math.max(2,Math.round(h));
+    var c = document.createElement("canvas");
+    c.width = Math.max(2, Math.round(w)); c.height = Math.max(2, Math.round(h));
     return c;
   }
   function scaledCanvas(src, maxDim){
-    var sw=src.width||src.naturalWidth, sh=src.height||src.naturalHeight;
-    var s=Math.min(1, maxDim/Math.max(sw,sh));
-    var c=canvasOf(sw*s, sh*s), ctx=c.getContext("2d");
-    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
-    ctx.drawImage(src,0,0,c.width,c.height);
+    var sw = src.width || src.naturalWidth, sh = src.height || src.naturalHeight;
+    var s = Math.min(1, maxDim / Math.max(sw, sh));
+    var c = canvasOf(sw*s, sh*s), ctx = c.getContext("2d", { willReadFrequently:true });
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(src, 0, 0, c.width, c.height);
     return c;
   }
   function pixelsOf(canvas){
-    var ctx=canvas.getContext("2d",{willReadFrequently:true});
-    return ctx.getImageData(0,0,canvas.width,canvas.height);
+    return canvas.getContext("2d", { willReadFrequently:true })
+                 .getImageData(0, 0, canvas.width, canvas.height);
   }
-
-  /* ---- skin detection (face finding + upright scoring) ---- */
-  function skinMask(data,w,h){
-    var m=new Uint8Array(w*h), px=data.data;
-    for(var i=0;i<w*h;i++){
-      var r=px[i*4],g=px[i*4+1],b=px[i*4+2];
-      if(r<45) continue;
-      var cb=128-0.168736*r-0.331264*g+0.5*b;
-      var cr=128+0.5*r-0.418688*g-0.081312*b;
-      if(cb>72&&cb<132&&cr>128&&cr<182&&r-b>14&&r-g>4&&cr-cb>18) m[i]=1;
-    }
-    return m;
-  }
-  // Largest connected component of a 0/1 mask; returns label map + stats.
-  function largestComponent(mask,w,h){
-    var lab=new Int32Array(w*h), best=null, cur=0;
-    var stack=new Int32Array(w*h);
-    for(var start=0;start<w*h;start++){
-      if(!mask[start]||lab[start]) continue;
-      cur++;
-      var sp=0; stack[sp++]=start; lab[start]=cur;
-      var area=0,minX=w,minY=h,maxX=0,maxY=0,sumX=0,sumY=0;
-      while(sp>0){
-        var p=stack[--sp], x=p%w, y=(p/w)|0;
-        area++; sumX+=x; sumY+=y;
-        if(x<minX)minX=x; if(x>maxX)maxX=x;
-        if(y<minY)minY=y; if(y>maxY)maxY=y;
-        if(x>0&&mask[p-1]&&!lab[p-1]){lab[p-1]=cur;stack[sp++]=p-1;}
-        if(x<w-1&&mask[p+1]&&!lab[p+1]){lab[p+1]=cur;stack[sp++]=p+1;}
-        if(y>0&&mask[p-w]&&!lab[p-w]){lab[p-w]=cur;stack[sp++]=p-w;}
-        if(y<h-1&&mask[p+w]&&!lab[p+w]){lab[p+w]=cur;stack[sp++]=p+w;}
-      }
-      if(!best||area>best.area)
-        best={label:cur,area:area,minX:minX,minY:minY,maxX:maxX,maxY:maxY,
-              cx:sumX/area,cy:sumY/area};
-    }
-    return {labels:lab,best:best};
-  }
-
-  /* ---- auto-straighten: any angle 1-360 ---- */
   function rotateCanvas(src, deg, fill){
-    var rad=deg*Math.PI/180, cos=Math.abs(Math.cos(rad)), sin=Math.abs(Math.sin(rad));
-    var w=src.width, h=src.height;
-    var nw=Math.round(w*cos+h*sin), nh=Math.round(w*sin+h*cos);
-    var c=canvasOf(nw,nh), ctx=c.getContext("2d");
-    if(fill){ ctx.fillStyle=fill; ctx.fillRect(0,0,nw,nh); }
-    ctx.translate(nw/2,nh/2); ctx.rotate(rad);
-    ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
-    ctx.drawImage(src,-w/2,-h/2);
+    var rad = deg * Math.PI / 180;
+    var cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+    var w = src.width, h = src.height;
+    var nw = Math.round(w*cos + h*sin), nh = Math.round(w*sin + h*cos);
+    var c = canvasOf(nw, nh), ctx = c.getContext("2d", { willReadFrequently:true });
+    if(fill){ ctx.fillStyle = fill; ctx.fillRect(0, 0, nw, nh); }
+    ctx.translate(nw/2, nh/2); ctx.rotate(rad);
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(src, -w/2, -h/2);
     return c;
   }
   function borderMedianColor(canvas){
-    var w=canvas.width,h=canvas.height,data=pixelsOf(canvas).data;
-    var rs=[],gs=[],bs=[],step=Math.max(1,(w/50)|0),x,y,i;
-    for(x=0;x<w;x+=step){ i=x*4; rs.push(data[i]);gs.push(data[i+1]);bs.push(data[i+2]);
-      i=((h-1)*w+x)*4; rs.push(data[i]);gs.push(data[i+1]);bs.push(data[i+2]); }
-    for(y=0;y<h;y+=step){ i=(y*w)*4; rs.push(data[i]);gs.push(data[i+1]);bs.push(data[i+2]);
-      i=(y*w+w-1)*4; rs.push(data[i]);gs.push(data[i+1]);bs.push(data[i+2]); }
-    function med(a){a.sort(function(p,q){return p-q;});return a[(a.length/2)|0];}
-    return "rgb("+med(rs)+","+med(gs)+","+med(bs)+")";
+    var w = canvas.width, h = canvas.height, data = pixelsOf(canvas).data;
+    var rs = [], gs = [], bs = [], step = Math.max(1, (w/50)|0), x, y, i;
+    for(x=0;x<w;x+=step){ i=x*4; rs.push(data[i]); gs.push(data[i+1]); bs.push(data[i+2]);
+      i=((h-1)*w+x)*4; rs.push(data[i]); gs.push(data[i+1]); bs.push(data[i+2]); }
+    for(y=0;y<h;y+=step){ i=(y*w)*4; rs.push(data[i]); gs.push(data[i+1]); bs.push(data[i+2]);
+      i=(y*w+w-1)*4; rs.push(data[i]); gs.push(data[i+1]); bs.push(data[i+2]); }
+    function med(a){ a.sort(function(p,q){return p-q;}); return a[(a.length/2)|0]; }
+    return "rgb(" + med(rs) + "," + med(gs) + "," + med(bs) + ")";
   }
-  // Dominant saturated border colour = studio background reference.
-  function bgCluster(canvas){
-    var w=canvas.width,h=canvas.height,px=pixelsOf(canvas).data;
-    var bins={},order=[],x,y,i;
-    function add(p){
-      var r=px[p*4],g=px[p*4+1],b=px[p*4+2];
-      var key=((r>>5)<<6)|((g>>5)<<3)|(b>>5);
-      if(!bins[key]){bins[key]={n:0,r:0,g:0,b:0};order.push(key);}
-      var bin=bins[key];bin.n++;bin.r+=r;bin.g+=g;bin.b+=b;
+
+  /* ================= Face finding =================
+     Skin-colour component + profile geometry. Works for beard, hijab
+     (face oval), sari, glasses. Coordinates in the analysed canvas. */
+  function skinMask(data, w, h){
+    var m = new Uint8Array(w*h), px = data.data;
+    for(var i=0;i<w*h;i++){
+      var r = px[i*4], g = px[i*4+1], b = px[i*4+2];
+      if(r < 45) continue;
+      var cb = 128 - 0.168736*r - 0.331264*g + 0.5*b;
+      var cr = 128 + 0.5*r - 0.418688*g - 0.081312*b;
+      if(cb>72 && cb<132 && cr>128 && cr<182 && r-b>14 && r-g>4 && cr-cb>18) m[i] = 1;
     }
-    for(x=0;x<w;x++){add(x);add((h-1)*w+x);}
-    for(y=0;y<h;y++){add(y*w);add(y*w+w-1);}
-    var total=2*w+2*h,best=null;
-    order.forEach(function(key){
-      var bin=bins[key],col=[bin.r/bin.n,bin.g/bin.n,bin.b/bin.n];
-      var sat=Math.max(col[0],col[1],col[2])-Math.min(col[0],col[1],col[2]);
-      var s=bin.n*(0.30+sat/110);
-      if(!best||s>best.s)best={s:s,col:col,dom:bin.n/total,sat:sat};
-    });
-    return best;
+    return m;
   }
-  // How "upright portrait"-like is this square canvas? Shoulders wide at
-  // the bottom, background at the top, face skin upper-centre, portrait
-  // aspect. Cues are weighted by how reliable they are for this photo.
-  function uprightScore(sq, aspect, bgFixed){
-    var w=sq.width,h=sq.height,data=pixelsOf(sq),px=data.data;
-    var skin=skinMask(data,w,h);
-    var bg=bgFixed||bgCluster(sq);
-    var fgRel=clamp((bg.dom-0.12)/0.25,0,1)*clamp(bg.sat/70,0.15,1);
-    var bandFg=[0,0,0],bandN=[0,0,0];
-    var fgN=0,fgSumX=0,fgSumY=0,skinN=0,skinSumX=0,skinSumY=0;
-    for(var y=0;y<h;y++)for(var x=0;x<w;x++){
-      var i=y*w+x;
-      var dr=px[i*4]-bg.col[0],dg=px[i*4+1]-bg.col[1],db=px[i*4+2]-bg.col[2];
-      var fg=(dr*dr+dg*dg+db*db>1764)||skin[i];
-      var fy=y/h;
-      var band=fy>=0.06&&fy<0.22?0:(fy>=0.42&&fy<0.58?1:(fy>=0.78&&fy<0.94?2:-1));
-      if(band>=0){bandN[band]++;if(fg)bandFg[band]++;}
-      if(fg){fgN++;fgSumX+=x;fgSumY+=y;}
-      if(skin[i]){skinN++;skinSumX+=x;skinSumY+=y;}
+  // Largest 4-connected component. Returns {labels, best:{label,area,...}}
+  function largestComponent(mask, w, h){
+    var lab = new Int32Array(w*h), best = null, cur = 0;
+    var stack = new Int32Array(w*h);
+    for(var start=0; start<w*h; start++){
+      if(!mask[start] || lab[start]) continue;
+      cur++;
+      var sp = 0; stack[sp++] = start; lab[start] = cur;
+      var area=0, minX=w, minY=h, maxX=0, maxY=0, sumX=0, sumY=0;
+      while(sp > 0){
+        var p = stack[--sp], x = p % w, y = (p / w) | 0;
+        area++; sumX += x; sumY += y;
+        if(x<minX)minX=x; if(x>maxX)maxX=x;
+        if(y<minY)minY=y; if(y>maxY)maxY=y;
+        if(x>0   && mask[p-1] && !lab[p-1]){ lab[p-1]=cur; stack[sp++]=p-1; }
+        if(x<w-1 && mask[p+1] && !lab[p+1]){ lab[p+1]=cur; stack[sp++]=p+1; }
+        if(y>0   && mask[p-w] && !lab[p-w]){ lab[p-w]=cur; stack[sp++]=p-w; }
+        if(y<h-1 && mask[p+w] && !lab[p+w]){ lab[p+w]=cur; stack[sp++]=p+w; }
+      }
+      if(!best || area > best.area)
+        best = { label:cur, area:area, minX:minX, minY:minY, maxX:maxX, maxY:maxY,
+                 cx:sumX/area, cy:sumY/area };
     }
-    if(skinN<w*h*0.004||!fgN) return -10;
-    var top=bandFg[0]/bandN[0],mid=bandFg[1]/bandN[1],bot=bandFg[2]/bandN[2];
-    var skinRel=clamp(1.15-(skinN/(w*h))/0.30,0.15,1);
-    var fx=skinSumX/skinN/w,fyy=skinSumY/skinN/h;
-    var s=fgRel*(2.8*(bot-top)+1.0*(bot-mid)+1.4*(fgSumY/fgN/h-0.5)
-                 -1.6*Math.abs(fgSumX/fgN/w-0.5));
-    s+=skinRel*(-2.6*Math.abs(fx-0.5)-2.4*Math.abs(fyy-0.40));
-    s+=0.65*Math.tanh(Math.log(aspect)*1.6);
+    return { labels:lab, best:best };
+  }
+  function faceGeom(canvas){
+    var w = canvas.width, h = canvas.height;
+    var data = pixelsOf(canvas);
+    var skin = skinMask(data, w, h);
+    var comp = largestComponent(skin, w, h), f = comp.best;
+    if(!f || f.area < w*h*0.004) return null;
+    var rowW = new Int32Array(h);
+    var pts = [];
+    for(var p=0; p<w*h; p++) if(comp.labels[p] === f.label){
+      rowW[(p/w)|0]++; pts.push(p);
+    }
+    var top = f.minY, bottom = f.maxY;
+    var profBottom = Math.min(bottom, Math.round(top + (bottom-top)*0.62));
+    var maxRow = top, maxW = 0, y;
+    for(y=top; y<=profBottom; y++) if(rowW[y] > maxW){ maxW = rowW[y]; maxRow = y; }
+    var chin = profBottom;
+    for(y=maxRow+2; y<=profBottom; y++){
+      if(rowW[y] < maxW*0.52){ chin = y; break; }
+    }
+    var skinH = Math.max(8, chin - top);
+    var sumX = 0, cnt = 0;
+    for(var i=0;i<pts.length;i++){
+      var py = (pts[i]/w)|0;
+      if(py >= top + skinH*0.25 && py <= top + skinH*0.75){ sumX += pts[i] % w; cnt++; }
+    }
+    var cx = cnt ? sumX/cnt : f.cx;
+    // skin luminance / saturation for light matching
+    var px = data.data, lum = 0, sat = 0, lc = 0;
+    for(i=0;i<pts.length;i+=3){
+      var q = pts[i]*4, r=px[q], g=px[q+1], b=px[q+2];
+      lum += 0.299*r + 0.587*g + 0.114*b;
+      sat += Math.max(r,g,b) - Math.min(r,g,b); lc++;
+    }
+    return {
+      cx:cx, skinTop:top, chin:chin, skinH:skinH,
+      faceW:Math.max(maxW, 0.78*skinH),
+      headTopEst:top - skinH*0.42,
+      skinPts:pts, labels:comp.labels, label:f.label,
+      skinLum:lc ? lum/lc : 150, skinSat:lc ? sat/lc : 55
+    };
+  }
+
+  /* ================= Auto-straighten (any angle) =================
+     Score = face mirror-symmetry + forehead-to-jaw taper + body mass
+     below the chin + centred face. Full-circle coarse scan, then
+     refine. Conservative: an upright photo is never rotated on weak
+     evidence. Returns clockwise correction degrees. */
+  function uprightScore(canvas){
+    var w = canvas.width, h = canvas.height;
+    var f = faceGeom(canvas);
+    if(!f) return -10;
+    var frac = f.skinPts.length / (w*h);
+    if(frac < 0.008 || frac > 0.35) return -10;
+    // mirror symmetry of the face skin (rows skinTop..chin)
+    var key = {}, pts = [], i, p, py;
+    for(i=0;i<f.skinPts.length;i++){
+      p = f.skinPts[i]; py = (p/w)|0;
+      if(py >= f.skinTop && py <= f.chin){ pts.push(p); key[p] = 1; }
+    }
+    if(pts.length < 50) return -10;
+    var cx = f.cx, inter = 0;
+    for(i=0;i<pts.length;i++){
+      p = pts[i]; py = (p/w)|0;
+      var mx = Math.round(2*cx - (p % w));
+      if(mx >= 0 && mx < w && key[py*w + mx]) inter++;
+    }
+    var sym = inter / pts.length;
+    // taper: upper face wider than jaw
+    var rowW = new Int32Array(h);
+    for(i=0;i<f.skinPts.length;i++) rowW[(f.skinPts[i]/w)|0]++;
+    var fh = Math.max(8, f.chin - f.skinTop), up = 0, lo = 0, n1 = 0, n2 = 0, y;
+    for(y=f.skinTop; y<f.skinTop+Math.floor(fh/3); y++){ up += rowW[y]; n1++; }
+    for(y=f.chin-Math.floor(fh/3); y<f.chin; y++){ if(y>=0){ lo += rowW[y]; n2++; } }
+    var taper = ((n1?up/n1:0) - (n2?lo/n2:0)) / Math.max(1, f.faceW);
+    // body mass below chin vs above head (distance from border colour)
+    var data = pixelsOf(canvas).data;
+    var br=0, bg2=0, bb=0, bn=0, x;
+    for(x=0;x<w;x+=3){ var i1=x*4, i2=((h-1)*w+x)*4;
+      br+=data[i1]+data[i2]; bg2+=data[i1+1]+data[i2+1]; bb+=data[i1+2]+data[i2+2]; bn+=2; }
+    br/=bn; bg2/=bn; bb/=bn;
+    var below=0, belowN=0, above=0, aboveN=0;
+    var aboveLim = Math.max(1, Math.round(f.skinTop - fh*0.5));
+    for(y=0;y<h;y+=2) for(x=0;x<w;x+=2){
+      var q=(y*w+x)*4;
+      var dr=data[q]-br, dg=data[q+1]-bg2, db=data[q+2]-bb;
+      var isFg = (dr*dr+dg*dg+db*db) > 2025;
+      if(y >= f.chin){ belowN++; if(isFg) below++; }
+      else if(y < aboveLim){ aboveN++; if(isFg) above++; }
+    }
+    var mass = (belowN?below/belowN:0) - (aboveN?above/aboveN:0);
+    var s = 3.2*sym + 1.8*taper + 1.1*mass;
+    s -= 1.6*Math.abs(f.cx/w - 0.5);
+    s -= 1.1*Math.abs(f.skinTop/h - 0.22);
+    s -= 0.9*Math.abs(f.chin/h - 0.48);
+    s += 0.3*Math.tanh(Math.log(h/w)*1.5);
     return s;
   }
   function detectStraightAngle(srcCanvas){
-    var small=scaledCanvas(srcCanvas,190);
-    var bg=bgCluster(small);
-    var fill="rgb("+Math.round(bg.col[0])+","+Math.round(bg.col[1])+","+Math.round(bg.col[2])+")";
-    var side=Math.max(small.width,small.height);
-    var sq=canvasOf(side,side),sctx=sq.getContext("2d");
-    sctx.fillStyle=fill;sctx.fillRect(0,0,side,side);
-    sctx.drawImage(small,(side-small.width)/2,(side-small.height)/2);
-    var W=small.width,H=small.height;
-    function aspectAt(deg){
-      var th=deg*Math.PI/180;
-      var nw=Math.abs(W*Math.cos(th))+Math.abs(H*Math.sin(th));
-      var nh=Math.abs(W*Math.sin(th))+Math.abs(H*Math.cos(th));
-      return nh/nw;
+    var small = scaledCanvas(srcCanvas, 170);
+    var fill = borderMedianColor(small);
+    function sc(deg){
+      return uprightScore(deg ? rotateCanvas(small, deg, fill) : small);
     }
-    function rotSq(deg){
-      var c=canvasOf(side,side),ctx=c.getContext("2d");
-      ctx.fillStyle=fill;ctx.fillRect(0,0,side,side);
-      ctx.translate(side/2,side/2);ctx.rotate(deg*Math.PI/180);
-      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-      ctx.drawImage(sq,-side/2,-side/2);
-      return c;
+    var base = sc(0), bestDeg = 0, bestScore = base, deg;
+    for(deg=15; deg<360; deg+=15){
+      var s = sc(deg);
+      if(s > bestScore){ bestScore = s; bestDeg = deg; }
     }
-    var base=uprightScore(sq,aspectAt(0),bg);
-    var bestDeg=0,bestScore=base,deg;
-    for(deg=5;deg<360;deg+=5){
-      var s=uprightScore(rotSq(deg),aspectAt(deg),bg);
-      if(s>bestScore){bestScore=s;bestDeg=deg;}
+    var steps = [[3,-12,12],[1,-2,2]];
+    for(var k=0;k<steps.length;k++){
+      var centre = bestDeg;
+      for(var d=steps[k][1]; d<=steps[k][2]; d+=steps[k][0]){
+        if(!d) continue;
+        deg = ((centre + d) % 360 + 360) % 360;
+        var s2 = sc(deg);
+        if(s2 > bestScore){ bestScore = s2; bestDeg = deg; }
+      }
     }
-    var centre=bestDeg;
-    for(deg=centre-4;deg<=centre+4;deg++){
-      if(deg===centre)continue;
-      var s2=uprightScore(rotSq(deg),aspectAt(deg),bg);
-      if(s2>bestScore){bestScore=s2;bestDeg=deg;}
-    }
-    bestDeg=((bestDeg%360)+360)%360;
-    var gain=bestScore-base;
-    var dist0=Math.min(bestDeg,360-bestDeg);
-    if(dist0<=6) return gain>0.9?bestDeg:0;      // straight / tiny tilt
-    var quarter=Math.round(bestDeg/90)*90%360;
-    var offQuarter=Math.abs(((bestDeg-quarter+540)%360)-180);
-    if(offQuarter<=12) return gain>0.5?bestDeg:0;
-    return gain>0.35?bestDeg:0;
+        var gain = bestScore - base;
+    var dist0 = Math.min(bestDeg, 360 - bestDeg);
+    if(gain < 0.30) return 0;
+    if(dist0 <= 4 && gain < 0.85) return 0;
+    if(dist0 <= 7 && gain < 0.45) return 0;
+    // shrink fine tilt a little: score peak overshoots slightly
+    var quarter = Math.round(bestDeg/90)*90 % 360;
+    var off = ((bestDeg - quarter + 540) % 360) - 180;
+    if(Math.abs(off) <= 45) bestDeg = ((quarter + Math.round(off*0.85)) % 360 + 360) % 360;
+    return bestDeg;
   }
 
-  /* ---- background removal: colour models + guided matting ---- */
-  function kmeans(samples,k,iters){
-    var n=samples.length/3; if(!n) return [];
-    k=Math.min(k,n);
-    var centers=[],i,j;
-    for(i=0;i<k;i++){ var idx=((i+0.5)*n/k)|0;
-      centers.push([samples[idx*3],samples[idx*3+1],samples[idx*3+2]]); }
-    var assign=new Int32Array(n);
-    for(var it=0;it<iters;it++){
+  /* ================= Colour models (GMM-lite) ================= */
+  function kmeans(samples, k, iters){
+    var n = samples.length/3; if(!n) return [];
+    k = Math.min(k, n);
+    var centers = [], i, j;
+    for(i=0;i<k;i++){ var idx = ((i+0.5)*n/k)|0;
+      centers.push([samples[idx*3], samples[idx*3+1], samples[idx*3+2]]); }
+    var assign = new Int32Array(n);
+    for(var it=0; it<iters; it++){
       for(i=0;i<n;i++){
-        var bd=1e18,bc=0;
+        var bd = 1e18, bc = 0;
         for(j=0;j<k;j++){
-          var dr=samples[i*3]-centers[j][0],dg=samples[i*3+1]-centers[j][1],db=samples[i*3+2]-centers[j][2];
-          var d=dr*dr+dg*dg+db*db; if(d<bd){bd=d;bc=j;}
+          var dr=samples[i*3]-centers[j][0], dg=samples[i*3+1]-centers[j][1], db=samples[i*3+2]-centers[j][2];
+          var d = dr*dr+dg*dg+db*db; if(d<bd){ bd=d; bc=j; }
         }
-        assign[i]=bc;
+        assign[i] = bc;
       }
-      var sums=[],counts=[];
-      for(j=0;j<k;j++){sums.push([0,0,0]);counts.push(0);}
-      for(i=0;i<n;i++){var c=assign[i];counts[c]++;
-        sums[c][0]+=samples[i*3];sums[c][1]+=samples[i*3+1];sums[c][2]+=samples[i*3+2];}
+      var sums=[], counts=[];
+      for(j=0;j<k;j++){ sums.push([0,0,0]); counts.push(0); }
+      for(i=0;i<n;i++){ var c=assign[i]; counts[c]++;
+        sums[c][0]+=samples[i*3]; sums[c][1]+=samples[i*3+1]; sums[c][2]+=samples[i*3+2]; }
       for(j=0;j<k;j++) if(counts[j])
-        centers[j]=[sums[j][0]/counts[j],sums[j][1]/counts[j],sums[j][2]/counts[j]];
+        centers[j] = [sums[j][0]/counts[j], sums[j][1]/counts[j], sums[j][2]/counts[j]];
     }
-    // diagonal variance per cluster
-    var vars=[],counts2=[];
-    for(j=0;j<k;j++){vars.push([0,0,0]);counts2.push(0);}
-    for(i=0;i<n;i++){var c2=assign[i];counts2[c2]++;
-      for(var ch=0;ch<3;ch++){var dd=samples[i*3+ch]-centers[c2][ch];vars[c2][ch]+=dd*dd;}}
-    var model=[];
+    var vars=[], counts2=[];
+    for(j=0;j<k;j++){ vars.push([0,0,0]); counts2.push(0); }
+    for(i=0;i<n;i++){ var c2=assign[i]; counts2[c2]++;
+      for(var ch=0;ch<3;ch++){ var dd=samples[i*3+ch]-centers[c2][ch]; vars[c2][ch]+=dd*dd; } }
+    var model = [];
     for(j=0;j<k;j++){
       if(!counts2[j]) continue;
-      model.push({m:centers[j],
-        v:[Math.max(350,vars[j][0]/counts2[j]),Math.max(350,vars[j][1]/counts2[j]),
-           Math.max(350,vars[j][2]/counts2[j])],
-        w:counts2[j]/n});
+      model.push({ m:centers[j],
+        v:[Math.max(300,vars[j][0]/counts2[j]), Math.max(300,vars[j][1]/counts2[j]),
+           Math.max(300,vars[j][2]/counts2[j])],
+        w:counts2[j]/n });
     }
     return model;
   }
-  function logProb(model,r,g,b){
-    var best=-1e18;
+  function logProb(model, r, g, b){
+    var best = -1e18;
     for(var j=0;j<model.length;j++){
-      var c=model[j],s=Math.log(c.w+1e-9);
-      var dr=r-c.m[0],dg=g-c.m[1],db=b-c.m[2];
-      s-=0.5*(dr*dr/c.v[0]+dg*dg/c.v[1]+db*db/c.v[2]
-              +Math.log(c.v[0]*c.v[1]*c.v[2]));
-      if(s>best)best=s;
+      var c = model[j], s = Math.log(c.w + 1e-9);
+      var dr=r-c.m[0], dg=g-c.m[1], db=b-c.m[2];
+      s -= 0.5*(dr*dr/c.v[0] + dg*dg/c.v[1] + db*db/c.v[2]
+                + Math.log(c.v[0]*c.v[1]*c.v[2]));
+      if(s > best) best = s;
     }
     return best;
   }
-  function boxBlur(src,w,h,r){
-    var tmp=new Float32Array(w*h),out=new Float32Array(w*h),x,y,i;
+  function modelFromMask(px, w, h, mask){
+    var samples = [];
+    for(var y=0;y<h;y+=2) for(var x=0;x<w;x+=2){
+      var i = y*w+x;
+      if(mask[i]) samples.push(px[i*4], px[i*4+1], px[i*4+2]);
+    }
+    if(samples.length < 90){
+      for(var p=0;p<w*h;p++) if(mask[p]) samples.push(px[p*4], px[p*4+1], px[p*4+2]);
+    }
+    return kmeans(new Float32Array(samples), 5, 8);
+  }
+
+  /* ================= Geodesic flood (watershed-like) =================
+     Edge cost grows cubically with colour jump, so flooding from a
+     seed stays inside flat regions and is blocked by real edges.
+     Dijkstra with a binary heap. */
+  function geodesicDist(px, w, h, seeds){
+    var n = w*h;
+    var dist = new Float64Array(n);
+    for(var i=0;i<n;i++) dist[i] = 1e18;
+    var heapD = [], heapP = [];
+    function push(d, p){
+      heapD.push(d); heapP.push(p);
+      var c = heapD.length - 1;
+      while(c > 0){
+        var par = (c-1) >> 1;
+        if(heapD[par] <= heapD[c]) break;
+        var td=heapD[par]; heapD[par]=heapD[c]; heapD[c]=td;
+        var tp=heapP[par]; heapP[par]=heapP[c]; heapP[c]=tp;
+        c = par;
+      }
+    }
+    function pop(){
+      var topD = heapD[0], topP = heapP[0];
+      var lastD = heapD.pop(), lastP = heapP.pop();
+      if(heapD.length){
+        heapD[0] = lastD; heapP[0] = lastP;
+        var c = 0;
+        for(;;){
+          var l = c*2+1, r = l+1, m = c;
+          if(l < heapD.length && heapD[l] < heapD[m]) m = l;
+          if(r < heapD.length && heapD[r] < heapD[m]) m = r;
+          if(m === c) break;
+          var td=heapD[m]; heapD[m]=heapD[c]; heapD[c]=td;
+          var tp=heapP[m]; heapP[m]=heapP[c]; heapP[c]=tp;
+          c = m;
+        }
+      }
+      return [topD, topP];
+    }
+    for(i=0;i<n;i++) if(seeds[i]){ dist[i] = 0; push(0, i); }
+    var DIRS = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],
+                [1,1,1.4142],[1,-1,1.4142],[-1,1,1.4142],[-1,-1,1.4142]];
+    while(heapD.length){
+      var cur = pop(), d = cur[0], p = cur[1];
+      if(d > dist[p] + 1e-9) continue;
+      var x = p % w, y = (p/w)|0, q = p*4;
+      var r0=px[q], g0=px[q+1], b0=px[q+2];
+      for(var k=0;k<8;k++){
+        var nx = x + DIRS[k][0], ny = y + DIRS[k][1];
+        if(nx<0 || nx>=w || ny<0 || ny>=h) continue;
+        var np = ny*w + nx, nq = np*4;
+        var dr=px[nq]-r0, dg=px[nq+1]-g0, db=px[nq+2]-b0;
+        var dc = Math.sqrt(dr*dr + dg*dg + db*db);
+        var t = dc/12;
+        var nd = d + DIRS[k][2] * (0.002 + t*t*t);
+        if(nd < dist[np] - 1e-9){ dist[np] = nd; push(nd, np); }
+      }
+    }
+    return dist;
+  }
+
+  function boxBlur(src, w, h, r){
+    var tmp = new Float32Array(w*h), out = new Float32Array(w*h), x, y;
     for(y=0;y<h;y++){
-      var row=y*w,acc=0;
-      for(x=-r;x<=r;x++) acc+=src[row+clamp(x,0,w-1)];
+      var row=y*w, acc=0;
+      for(x=-r;x<=r;x++) acc += src[row + clamp(x,0,w-1)];
       for(x=0;x<w;x++){
-        tmp[row+x]=acc/(2*r+1);
-        acc-=src[row+clamp(x-r,0,w-1)];
-        acc+=src[row+clamp(x+r+1,0,w-1)];
+        tmp[row+x] = acc/(2*r+1);
+        acc -= src[row + clamp(x-r,0,w-1)];
+        acc += src[row + clamp(x+r+1,0,w-1)];
       }
     }
     for(x=0;x<w;x++){
       var acc2=0;
-      for(y=-r;y<=r;y++) acc2+=tmp[clamp(y,0,h-1)*w+x];
+      for(y=-r;y<=r;y++) acc2 += tmp[clamp(y,0,h-1)*w + x];
       for(y=0;y<h;y++){
-        out[y*w+x]=acc2/(2*r+1);
-        acc2-=tmp[clamp(y-r,0,h-1)*w+x];
-        acc2+=tmp[clamp(y+r+1,0,h-1)*w+x];
+        out[y*w+x] = acc2/(2*r+1);
+        acc2 -= tmp[clamp(y-r,0,h-1)*w + x];
+        acc2 += tmp[clamp(y+r+1,0,h-1)*w + x];
       }
     }
     return out;
   }
-  function guidedFilter(guide,input,w,h,r,eps){
-    var meanI=boxBlur(guide,w,h,r),meanP=boxBlur(input,w,h,r);
-    var ip=new Float32Array(w*h),ii=new Float32Array(w*h),i;
-    for(i=0;i<w*h;i++){ip[i]=guide[i]*input[i];ii[i]=guide[i]*guide[i];}
-    var meanIP=boxBlur(ip,w,h,r),meanII=boxBlur(ii,w,h,r);
-    var a=new Float32Array(w*h),b=new Float32Array(w*h);
-    for(i=0;i<w*h;i++){
-      var cov=meanIP[i]-meanI[i]*meanP[i];
-      var vari=meanII[i]-meanI[i]*meanI[i];
-      a[i]=cov/(vari+eps);
-      b[i]=meanP[i]-a[i]*meanI[i];
-    }
-    var meanA=boxBlur(a,w,h,r),meanB=boxBlur(b,w,h,r);
-    var out=new Float32Array(w*h);
-    for(i=0;i<w*h;i++) out[i]=meanA[i]*guide[i]+meanB[i];
-    return out;
-  }
-  function refitModel(px,w,h,alpha,fg){
-    // weighted re-estimation: keep 5 clusters, assign by nearest centre
-    var samples=[],weights=[],step=2;
-    for(var y=0;y<h;y+=step)for(var x=0;x<w;x+=step){
-      var i=y*w+x,wt=fg?alpha[i]:1-alpha[i];
-      if(wt>0.65){samples.push(px[i*4],px[i*4+1],px[i*4+2]);weights.push(wt);}
-    }
-    if(samples.length<90) return null;
-    return kmeans(new Float32Array(samples),5,5);
-  }
-  function segmentAlpha(small,tol){
-    var w=small.width,h=small.height,data=pixelsOf(small),px=data.data;
-    var n=w*h,i,x,y;
-    // background samples: border band (bottom centre excluded: body exits there)
-    var bgS=[],band=Math.max(2,Math.round(Math.min(w,h)*0.045));
-    for(y=0;y<h;y++)for(x=0;x<w;x++){
-      var border=(y<band||((x<band||x>=w-band)&&y<h*0.55)
-                  ||(y>=h-band&&(x<w*0.10||x>w*0.90)));
-      if(border&&(x+y)%2===0){i=(y*w+x)*4;bgS.push(px[i],px[i+1],px[i+2]);}
-    }
-    // A white print border is not the studio background: if a saturated
-    // background colour exists, drop near-white samples so a white shirt
-    // is not eaten as background.
-    var satCount=0;
-    for(i=0;i<bgS.length;i+=3){
-      var mx=Math.max(bgS[i],bgS[i+1],bgS[i+2]),mn=Math.min(bgS[i],bgS[i+1],bgS[i+2]);
-      if(mx-mn>45)satCount++;
-    }
-    if(satCount>bgS.length/12){
-      var kept=[];
-      for(i=0;i<bgS.length;i+=3){
-        var mx2=Math.max(bgS[i],bgS[i+1],bgS[i+2]),mn2=Math.min(bgS[i],bgS[i+1],bgS[i+2]);
-        var lum=0.299*bgS[i]+0.587*bgS[i+1]+0.114*bgS[i+2];
-        if(!(mx2-mn2<28&&lum>185))kept.push(bgS[i],bgS[i+1],bgS[i+2]);
+  function erodeMask(mask, w, h, iters){
+    var cur = mask;
+    for(var it=0; it<iters; it++){
+      var out = new Uint8Array(w*h);
+      for(var y=0;y<h;y++) for(var x=0;x<w;x++){
+        var i=y*w+x;
+        out[i] = (cur[i] && cur[y*w+clamp(x-1,0,w-1)] && cur[y*w+clamp(x+1,0,w-1)]
+                  && cur[clamp(y-1,0,h-1)*w+x] && cur[clamp(y+1,0,h-1)*w+x]) ? 1 : 0;
       }
-      if(kept.length>90)bgS=kept;
+      cur = out;
     }
-    var bgModel=kmeans(new Float32Array(bgS),5,8);
-    // foreground seeds: central ellipse + skin, far from background colours
-    var skin=skinMask(data,w,h);
-    var fgS=[];
-    for(y=0;y<h;y++)for(x=0;x<w;x++){
-      var ex=(x/w-0.5)/0.25,ey=(y/h-0.44)/0.38;
-      i=y*w+x;
-      if((ex*ex+ey*ey<1||skin[i])&&(x+y)%2===0){
-        var lp=logProb(bgModel,px[i*4],px[i*4+1],px[i*4+2]);
-        if(skin[i]||lp<-9.5) fgS.push(px[i*4],px[i*4+1],px[i*4+2]);
-      }
-    }
-    if(fgS.length<90){ // fall back: whole centre ellipse
-      for(y=0;y<h;y++)for(x=0;x<w;x++){
-        var ex2=(x/w-0.5)/0.24,ey2=(y/h-0.44)/0.34;
-        if(ex2*ex2+ey2*ey2<1&&(x+y)%2===0){i=(y*w+x)*4;fgS.push(px[i],px[i+1],px[i+2]);}
-      }
-    }
-    var fgModel=kmeans(new Float32Array(fgS),5,8);
-    var guide=new Float32Array(n);
-    for(i=0;i<n;i++) guide[i]=(0.299*px[i*4]+0.587*px[i*4+1]+0.114*px[i*4+2])/255;
-    var tolShift=(tol-48)/52*1.5;   // slider: higher removes more background
-    var alpha=new Float32Array(n);
-    for(var iter=0;iter<3;iter++){
-      var logit=new Float32Array(n);
-      for(y=0;y<h;y++)for(x=0;x<w;x++){
-        i=y*w+x;
-        var ll=logProb(fgModel,px[i*4],px[i*4+1],px[i*4+2])
-              -logProb(bgModel,px[i*4],px[i*4+1],px[i*4+2])-tolShift;
-        var ex3=(x/w-0.5)/0.30,ey3=(y/h-0.46)/0.5,r2=ex3*ex3+ey3*ey3;
-        ll+=2.0*(1-Math.min(r2,2.6));                    // centre prior
-        if(skin[i]) ll+=2.4;                             // face is foreground
-        if(y<band||((x<band||x>=w-band)&&y<h*0.55)) ll-=7; // sure background
-        if(y>=h-band&&x>w*0.2&&x<w*0.8) ll+=1.2;         // body exits bottom
-        logit[i]=1/(1+Math.exp(-clamp(ll,-14,14)*0.85));
-      }
-      alpha=guidedFilter(guide,logit,w,h,Math.max(3,Math.round(w*0.016)),0.004);
-      if(iter<2){
-        var nf=refitModel(px,w,h,alpha,true),nb=refitModel(px,w,h,alpha,false);
-        if(nf)fgModel=nf; if(nb)bgModel=nb;
-      }
-    }
-    // keep largest person component, fill enclosed holes.
-    // A small opening first breaks thin bridges to background clutter.
-    var hard=new Uint8Array(n);
-    for(i=0;i<n;i++) hard[i]=alpha[i]>0.5?1:0;
-    var opened=new Uint8Array(n);
-    for(y=0;y<h;y++)for(x=0;x<w;x++){
-      i=y*w+x;
-      opened[i]=(hard[i]&&hard[y*w+clamp(x-2,0,w-1)]&&hard[y*w+clamp(x+2,0,w-1)]
-        &&hard[clamp(y-2,0,h-1)*w+x]&&hard[clamp(y+2,0,h-1)*w+x])?1:0;
-    }
-    var comp=largestComponent(opened,w,h);
-    if(comp.best&&comp.best.area>n*0.03){
-      var keep=new Uint8Array(n);
-      for(y=0;y<h;y++)for(x=0;x<w;x++){
-        i=y*w+x;
-        if(comp.labels[i]===comp.best.label){
-          for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)
-            keep[clamp(y+dy,0,h-1)*w+clamp(x+dx,0,w-1)]=1;
-        }
-      }
-      for(i=0;i<n;i++) if(!keep[i]) alpha[i]=0;
-    }
-    var reached=new Uint8Array(n),stack=new Int32Array(n),sp=0;
-    function seedBg(p){ if(!reached[p]&&alpha[p]<=0.5){reached[p]=1;stack[sp++]=p;} }
-    for(x=0;x<w;x++){seedBg(x);seedBg((h-1)*w+x);}
-    for(y=0;y<h;y++){seedBg(y*w);seedBg(y*w+w-1);}
-    while(sp>0){
-      var p=stack[--sp],pxx=p%w,pyy=(p/w)|0;
-      if(pxx>0)seedBg(p-1); if(pxx<w-1)seedBg(p+1);
-      if(pyy>0)seedBg(p-w); if(pyy<h-1)seedBg(p+w);
-    }
-    for(i=0;i<n;i++) if(alpha[i]<=0.5&&!reached[i]) alpha[i]=1; // hole inside person
-    // slight erode + feather to kill colour fringe
-    var eroded=new Float32Array(n);
-    for(y=0;y<h;y++)for(x=0;x<w;x++){
-      i=y*w+x;
-      eroded[i]=Math.min(alpha[i],
-        alpha[y*w+clamp(x-1,0,w-1)],alpha[y*w+clamp(x+1,0,w-1)],
-        alpha[clamp(y-1,0,h-1)*w+x],alpha[clamp(y+1,0,h-1)*w+x]);
-    }
-    alpha=boxBlur(eroded,w,h,1);
-    for(i=0;i<n;i++) alpha[i]=clamp((alpha[i]-0.32)/0.36,0,1);
-    return {alpha:alpha,w:w,h:h,bgModel:bgModel};
+    return cur;
   }
 
-  function sharpen(ctx,w,h){
-    var src=ctx.getImageData(0,0,w,h),out=ctx.createImageData(w,h);
-    var s=src.data,o=out.data,k=0.32,center=1+4*k;
-    for(var y=0;y<h;y++)for(var x=0;x<w;x++){
-      var idx=(y*w+x)*4;
-      if(x===0||y===0||x===w-1||y===h-1||s[idx+3]<250){
-        o[idx]=s[idx];o[idx+1]=s[idx+1];o[idx+2]=s[idx+2];o[idx+3]=s[idx+3];continue;
+  /* ================= Background removal =================
+     Trimap from face geometry (skin + head ellipse + body core =
+     sure person; border = sure background), then geodesic flood +
+     colour-model likelihood + silhouette prior, iterated once with
+     a refined trimap. Seed pixels whose colour matches the
+     background model are dropped (stops white-shirt leaks). */
+  function segmentAlpha(small, tol){
+    var w = small.width, h = small.height, n = w*h;
+    var data = pixelsOf(small), px = data.data;
+    var f = faceGeom(small);
+    var band = Math.max(2, Math.round(Math.min(w,h)*0.03));
+    var bg = new Uint8Array(n), fg = new Uint8Array(n);
+    var x, y, i;
+    for(y=0;y<h;y++) for(x=0;x<w;x++){
+      i = y*w+x;
+      if(y<band || x<band || x>=w-band ||
+         (y>=h-band && (x < w*0.15 || x > w*0.85))) bg[i] = 1;
+    }
+    var prior = new Float32Array(n);
+    if(f){
+      for(i=0;i<f.skinPts.length;i++) fg[f.skinPts[i]] = 1;
+      var cy = (f.headTopEst + f.chin)/2;
+      var ry = Math.max(6, (f.chin - f.headTopEst)/2);
+      var rx = f.faceW * 0.47;
+      for(y=0;y<h;y++) for(x=0;x<w;x++){
+        i = y*w+x;
+        var ex=(x-f.cx)/rx, ey=(y-cy)/ry;
+        if(ex*ex + ey*ey < 0.82) fg[i] = 1;
+        if(y >= f.chin){
+          var t = clamp((y - f.chin)/Math.max(1, h - f.chin), 0, 1);
+          if(Math.abs(x - f.cx) < (0.26 + 0.55*t)*f.faceW) fg[i] = 1;
+        }
+        var hw;
+        if(y < f.headTopEst) hw = 0.55*f.faceW;
+        else if(y < f.chin) hw = 0.68*f.faceW;
+        else hw = (0.62 + 0.85*clamp((y-f.chin)/Math.max(1,h-f.chin),0,1))*f.faceW;
+        var excess = Math.abs(x - f.cx) - hw;
+        if(excess > 0) prior[i] = -7.0 * excess / f.faceW;
+      }
+    } else {
+      for(y=0;y<h;y++) for(x=0;x<w;x++){
+        var ex2=(x/w-0.5)/0.22, ey2=(y/h-0.45)/0.36;
+        if(ex2*ex2 + ey2*ey2 < 1) fg[y*w+x] = 1;
+      }
+    }
+    for(i=0;i<n;i++) if(bg[i]) fg[i] = 0;
+
+    function llrMap(fgMask, bgMask){
+      var fgModel = modelFromMask(px, w, h, fgMask);
+      var bgModel = modelFromMask(px, w, h, bgMask);
+      var llr = new Float32Array(n);
+      for(var p=0;p<n;p++){
+        llr[p] = logProb(fgModel, px[p*4], px[p*4+1], px[p*4+2])
+               - logProb(bgModel, px[p*4], px[p*4+1], px[p*4+2]);
+      }
+      return llr;
+    }
+    // drop background-coloured seeds (keep skin seeds always)
+    var llr = llrMap(fg, bg);
+    if(f){
+      var skinSet = new Uint8Array(n);
+      for(i=0;i<f.skinPts.length;i++) skinSet[f.skinPts[i]] = 1;
+      for(i=0;i<n;i++) if(fg[i] && llr[i] < -1.2 && !skinSet[i]) fg[i] = 0;
+    }
+    var tolShift = (tol - 48)/52 * 1.1;   // higher slider removes more
+    var alpha = new Float32Array(n);
+    var fgCur = fg, bgCur = bg;
+    for(var iter=0; iter<2; iter++){
+      var dfg = geodesicDist(px, w, h, fgCur);
+      var dbg = geodesicDist(px, w, h, bgCur);
+      for(i=0;i<n;i++){
+        var logit = 2.4*Math.log((dbg[i]+0.5)/(dfg[i]+0.5))
+                  + 1.1*clamp(llr[i], -14, 14) + prior[i] - tolShift;
+        alpha[i] = 1/(1 + Math.exp(-clamp(logit, -20, 20)));
+      }
+      for(i=0;i<n;i++){ if(fg[i]) alpha[i]=1; if(bg[i]) alpha[i]=0; }
+      if(iter === 0){
+        var hardFg = new Uint8Array(n), hardBg = new Uint8Array(n);
+        for(i=0;i<n;i++){
+          if(alpha[i] > 0.92) hardFg[i] = 1;
+          if(alpha[i] < 0.08) hardBg[i] = 1;
+        }
+        fgCur = erodeMask(hardFg, w, h, 2);
+        bgCur = erodeMask(hardBg, w, h, 2);
+        for(i=0;i<n;i++){
+          if(fg[i]) fgCur[i] = 1;
+          if(bg[i]) bgCur[i] = 1;
+          if(bgCur[i]) fgCur[i] = 0;
+        }
+        llr = llrMap(fgCur, bgCur);
+      }
+    }
+    // keep largest person component; fill enclosed holes
+    var hard = new Uint8Array(n);
+    for(i=0;i<n;i++) hard[i] = alpha[i] > 0.5 ? 1 : 0;
+    var comp = largestComponent(hard, w, h);
+    if(comp.best && comp.best.area > n*0.03){
+      for(i=0;i<n;i++) if(comp.labels[i] !== comp.best.label) alpha[i] = 0;
+    }
+    var reached = new Uint8Array(n), stack = new Int32Array(n), sp = 0;
+    function seedBg(p){ if(!reached[p] && alpha[p] <= 0.5){ reached[p]=1; stack[sp++]=p; } }
+    for(x=0;x<w;x++){ seedBg(x); seedBg((h-1)*w+x); }
+    for(y=0;y<h;y++){ seedBg(y*w); seedBg(y*w+w-1); }
+    while(sp > 0){
+      var p2 = stack[--sp], px2 = p2 % w, py2 = (p2/w)|0;
+      if(px2>0) seedBg(p2-1); if(px2<w-1) seedBg(p2+1);
+      if(py2>0) seedBg(p2-w); if(py2<h-1) seedBg(p2+w);
+    }
+    for(i=0;i<n;i++) if(alpha[i] <= 0.5 && !reached[i]) alpha[i] = 1;
+    // snap edges to image gradients, then a gentle remap kills fringe
+    // 1px min-filter erode kills leftover background wedges/fringe
+    var eroded = new Float32Array(n);
+    for(var ey=0;ey<h;ey++) for(var ex3=0;ex3<w;ex3++){
+      var ei = ey*w+ex3;
+      eroded[ei] = Math.min(alpha[ei],
+        alpha[ey*w+clamp(ex3-1,0,w-1)], alpha[ey*w+clamp(ex3+1,0,w-1)],
+        alpha[clamp(ey-1,0,h-1)*w+ex3], alpha[clamp(ey+1,0,h-1)*w+ex3]);
+    }
+    alpha = boxBlur(eroded, w, h, 1);
+    for(i=0;i<n;i++) alpha[i] = clamp((alpha[i] - 0.42)/0.26, 0, 1);
+    return { alpha:alpha, w:w, h:h, face:f };
+  }
+
+  function sharpen(ctx, w, h){
+    var src = ctx.getImageData(0,0,w,h), out = ctx.createImageData(w,h);
+    var s = src.data, o = out.data, k = 0.18, center = 1 + 4*k;
+    for(var y=0;y<h;y++) for(var x=0;x<w;x++){
+      var idx = (y*w+x)*4;
+      if(x===0 || y===0 || x===w-1 || y===h-1 || s[idx+3] < 250){
+        o[idx]=s[idx]; o[idx+1]=s[idx+1]; o[idx+2]=s[idx+2]; o[idx+3]=s[idx+3];
+        continue;
       }
       for(var ch=0;ch<3;ch++){
-        var v=s[idx+ch]*center-k*(s[idx-4+ch]+s[idx+4+ch]+s[idx-w*4+ch]+s[idx+w*4+ch]);
-        o[idx+ch]=v<0?0:(v>255?255:v);
+        var v = s[idx+ch]*center - k*(s[idx-4+ch]+s[idx+4+ch]+s[idx-w*4+ch]+s[idx+w*4+ch]);
+        o[idx+ch] = v<0 ? 0 : (v>255 ? 255 : v);
       }
-      o[idx+3]=s[idx+3];
+      o[idx+3] = s[idx+3];
     }
-    ctx.putImageData(out,0,0);
+    ctx.putImageData(out, 0, 0);
+  }
+  function alphaBBox(canvas){
+    var small = scaledCanvas(canvas, 320), w = small.width, h = small.height;
+    var px = pixelsOf(small).data;
+    var minX=w, minY=h, maxX=-1, maxY=-1;
+    for(var y=0;y<h;y++) for(var x=0;x<w;x++)
+      if(px[(y*w+x)*4+3] > 24){
+        if(x<minX)minX=x; if(x>maxX)maxX=x;
+        if(y<minY)minY=y; if(y>maxY)maxY=y;
+      }
+    var sx = canvas.width/w, sy = canvas.height/h;
+    if(maxX < 0) return { x:0, y:0, w:canvas.width, h:canvas.height };
+    return { x:minX*sx, y:minY*sy, w:(maxX-minX+1)*sx, h:(maxY-minY+1)*sy };
   }
 
-  // Face geometry in cutout coordinates + light stats for harmonising.
-  function analyseFace(cutout){
-    var small=scaledCanvas(cutout,360),w=small.width,h=small.height;
-    var data=pixelsOf(small),px=data.data;
-    var skin=skinMask(data,w,h);
-    for(var i=0;i<w*h;i++) if(px[i*4+3]<128) skin[i]=0;
-    var comp=largestComponent(skin,w,h),f=comp.best;
-    var sx=cutout.width/w,sy=cutout.height/h;
-    if(!f||f.area<w*h*0.004) return null;
-    // chin: first row under the widest face row where width collapses (neck)
-    var rowW=new Int32Array(h),rowMin=new Int32Array(h),rowMax=new Int32Array(h);
-    for(var y=0;y<h;y++){rowMin[y]=w;rowMax[y]=-1;}
-    for(var p=0;p<w*h;p++) if(comp.labels[p]===f.label){
-      var yy=(p/w)|0,xx=p%w;rowW[yy]++;
-      if(xx<rowMin[yy])rowMin[yy]=xx; if(xx>rowMax[yy])rowMax[yy]=xx;
-    }
-    // face lives in the upper part of the skin blob (sari/shirt skin-tones
-    // below must not inflate it)
-    var profBottom=Math.min(f.maxY,Math.round(f.minY+(f.maxY-f.minY)*0.62));
-    var maxRow=f.minY,maxW=0;
-    for(y=f.minY;y<=profBottom;y++) if(rowW[y]>maxW){maxW=rowW[y];maxRow=y;}
-    var chin=profBottom;
-    for(y=maxRow+2;y<=profBottom;y++){
-      if(rowW[y]<maxW*0.52){chin=y;break;}
-    }
-    var faceH=Math.max(8,chin-f.minY);
-    // mean skin luminance / saturation for light matching
-    var lum=0,sat=0,cnt=0;
-    for(p=0;p<w*h;p+=3) if(comp.labels[p]===f.label){
-      var r=px[p*4],g=px[p*4+1],b=px[p*4+2];
-      lum+=0.299*r+0.587*g+0.114*b;
-      sat+=Math.max(r,g,b)-Math.min(r,g,b);cnt++;
-    }
-    return {
-      cx:f.cx*sx,
-      eyeY:(f.minY+faceH*0.40)*sy,
-      headH:Math.min(faceH*1.34,maxW*1.55)*sy, // hair/scarf top to chin
-      skinLum:cnt?lum/cnt:150,
-      skinSat:cnt?sat/cnt:55
-    };
-  }
-  function alphaBBoxOf(canvas){
-    var small=scaledCanvas(canvas,360),w=small.width,h=small.height;
-    var px=pixelsOf(small).data;
-    var minX=w,minY=h,maxX=-1,maxY=-1;
-    for(var y=0;y<h;y++)for(var x=0;x<w;x++)
-      if(px[(y*w+x)*4+3]>24){
-        if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
-      }
-    var sx=canvas.width/w,sy=canvas.height/h;
-    if(maxX<0) return {x:0,y:0,w:canvas.width,h:canvas.height};
-    return {x:minX*sx,y:minY*sy,w:(maxX-minX+1)*sx,h:(maxY-minY+1)*sy};
-  }
-
-  /* Per-photo instant pipeline: straighten -> segment -> face/light.
-     Runs the moment a photo is uploaded; no extra click needed. */
+  /* Per-photo pipeline, runs immediately on upload:
+     manual rotation -> background removal -> head geometry. */
   function processSide(side){
-    side.cutout=null; side.face=null; side.bbox=null;
+    side.cutout = null; side.face = null; side.bbox = null; side.faceFound = false;
     if(!side.srcCanvas) return;
-    var src=side.srcCanvas;
-    var manualRot=(side.rot90||0)+(side.rotFine||0);
-    if(manualRot){
-      src=rotateCanvas(src,manualRot,borderMedianColor(src));
-    }
-    var work=scaledCanvas(src,1400);
-    side.workCanvas=work;
-    if(!$("blendChk").checked&&!$("bgCleanChk").checked){
-      side.cutout=work;
-    } else {
-      var small=scaledCanvas(work,420);
-      var seg=segmentAlpha(small,parseInt($("tolRange").value,10));
-      var maskC=canvasOf(seg.w,seg.h),mctx=maskC.getContext("2d");
-      var mdata=mctx.createImageData(seg.w,seg.h);
+    var src = side.srcCanvas;
+    var manualRot = (side.rot90||0) + (side.rotFine||0);
+    if(manualRot) src = rotateCanvas(src, manualRot, borderMedianColor(src));
+    var work = scaledCanvas(src, 1200);
+    side.workCanvas = work;
+    var segFace = null, segScale = 1;
+    if($("bgCleanChk").checked){
+      var small = scaledCanvas(work, 340);
+      segScale = work.width / small.width;
+      var seg = segmentAlpha(small, parseInt($("tolRange").value, 10));
+      segFace = seg.face;
+      var maskC = canvasOf(seg.w, seg.h), mctx = maskC.getContext("2d");
+      var mdata = mctx.createImageData(seg.w, seg.h);
       for(var i=0;i<seg.w*seg.h;i++){
-        mdata.data[i*4]=255;mdata.data[i*4+1]=255;mdata.data[i*4+2]=255;
-        mdata.data[i*4+3]=Math.round(seg.alpha[i]*255);
+        mdata.data[i*4]=255; mdata.data[i*4+1]=255; mdata.data[i*4+2]=255;
+        mdata.data[i*4+3] = Math.round(seg.alpha[i]*255);
       }
-      mctx.putImageData(mdata,0,0);
-      var cut=canvasOf(work.width,work.height),ctx=cut.getContext("2d",{willReadFrequently:true});
-      ctx.drawImage(work,0,0);
-      ctx.globalCompositeOperation="destination-in";
-      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-      ctx.drawImage(maskC,0,0,cut.width,cut.height);
-      ctx.globalCompositeOperation="source-over";
-      // despill: edge pixels lose old-background colour fringe
-      try{
-        var d=ctx.getImageData(0,0,cut.width,cut.height),px=d.data;
-        for(i=0;i<cut.width*cut.height;i++){
-          var a=px[i*4+3];
-          if(a>8&&a<242){
-            var r=px[i*4],g=px[i*4+1],b=px[i*4+2];
-            var lum=0.299*r+0.587*g+0.114*b,t=(242-a)/234*0.55;
-            px[i*4]=r+(lum-r)*t;px[i*4+1]=g+(lum-g)*t;px[i*4+2]=b+(lum-b)*t;
-          }
-        }
-        ctx.putImageData(d,0,0);
-      }catch(e){}
-      side.cutout=cut;
+      mctx.putImageData(mdata, 0, 0);
+      var cut = canvasOf(work.width, work.height);
+      var ctx = cut.getContext("2d", { willReadFrequently:true });
+      ctx.drawImage(work, 0, 0);
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(maskC, 0, 0, cut.width, cut.height);
+      ctx.globalCompositeOperation = "source-over";
+      side.cutout = cut;
+    } else {
+      side.cutout = work;
+      var fgSmall = scaledCanvas(work, 340);
+      segScale = work.width / fgSmall.width;
+      segFace = faceGeom(fgSmall);
     }
     if($("enhanceChk").checked){
-      try{sharpen(side.cutout.getContext("2d",{willReadFrequently:true}),
-                  side.cutout.width,side.cutout.height);}catch(e){}
+      try{ sharpen(side.cutout.getContext("2d", { willReadFrequently:true }),
+                   side.cutout.width, side.cutout.height); }catch(e){}
     }
-    side.bbox=alphaBBoxOf(side.cutout);
-    side.face=analyseFace(side.cutout);
-    if(!side.face){
-      var bb=side.bbox;
-      side.face={cx:bb.x+bb.w/2,eyeY:bb.y+bb.h*0.20,headH:bb.h*0.44,
-                 skinLum:150,skinSat:55,estimated:true};
+    side.bbox = alphaBBox(side.cutout);
+    if(segFace){
+      side.faceFound = true;
+      var cx = segFace.cx * segScale;
+      var faceW = segFace.faceW * segScale;
+      // head top from the cutout silhouette near the face centre
+      var headTop = segFace.headTopEst * segScale;
+      if($("bgCleanChk").checked){
+        var probe = scaledCanvas(side.cutout, 340);
+        var ppx = pixelsOf(probe).data, pw = probe.width, ph = probe.height;
+        var bandHalf = Math.max(3, Math.round(segFace.faceW*0.30));
+        var cxS = Math.round(segFace.cx), found = -1;
+        for(var y=0;y<ph && found<0;y++)
+          for(var x=Math.max(0,cxS-bandHalf); x<=Math.min(pw-1,cxS+bandHalf); x++)
+            if(ppx[(y*pw+x)*4+3] > 128){ found = y; break; }
+        if(found >= 0) headTop = found * (work.height/ph);
+      }
+      var chin = segFace.chin * segScale;
+      var headH = 0.5*((chin - headTop)/0.78) + 0.5*(1.50*faceW);
+      headH = clamp(headH, 1.25*faceW, 1.85*faceW);
+      side.face = {
+        cx:cx, headTop:headTop, headH:headH,
+        eyeY:headTop + 0.56*headH,
+        skinLum:segFace.skinLum, skinSat:segFace.skinSat
+      };
+    } else {
+      var bb = side.bbox;
+      side.face = { cx:bb.x + bb.w/2, headTop:bb.y, headH:bb.h*0.42,
+                    eyeY:bb.y + bb.h*0.24, skinLum:150, skinSat:55 };
     }
-    // light matching gains toward a common studio exposure
-    side.gainB=clamp(152/Math.max(60,side.face.skinLum),0.90,1.14);
-    side.gainS=clamp(58/Math.max(18,side.face.skinSat),0.86,1.16);
+    side.gainB = clamp(152/Math.max(60, side.face.skinLum), 0.94, 1.09);
+    side.gainS = clamp(58/Math.max(18, side.face.skinSat), 0.90, 1.12);
   }
 
-  function shade(hex,amt){
-    var n=parseInt(hex.slice(1),16);
-    function ch(v){v=Math.round(v+amt);return v<0?0:(v>255?255:v);}
-    return "rgb("+ch((n>>16)&255)+","+ch((n>>8)&255)+","+ch(n&255)+")";
+  /* ================= Drawing ================= */
+  function shade(hex, amt){
+    var n = parseInt(hex.slice(1), 16);
+    function ch(v){ v = Math.round(v+amt); return v<0?0:(v>255?255:v); }
+    return "rgb(" + ch((n>>16)&255) + "," + ch((n>>8)&255) + "," + ch(n&255) + ")";
   }
-  // ONE continuous studio backdrop for both people: soft light behind the
-  // heads, gentle fall-off to the edges, floor shadow — no seam anywhere.
-  function paintStudioBg(ctx,x,y,w,h){
-    var g=ctx.createRadialGradient(x+w*0.5,y+h*0.30,h*0.08,
-                                   x+w*0.5,y+h*0.58,w*0.80);
-    g.addColorStop(0,shade(bgColor,38));
-    g.addColorStop(0.55,bgColor);
-    g.addColorStop(1,shade(bgColor,-34));
-    ctx.fillStyle=g;ctx.fillRect(x,y,w,h);
-    var sh=ctx.createRadialGradient(x+w*0.5,y+h*1.02,h*0.05,
-                                    x+w*0.5,y+h*1.02,w*0.62);
-    sh.addColorStop(0,"rgba(0,0,0,.30)");
-    sh.addColorStop(1,"rgba(0,0,0,0)");
-    ctx.fillStyle=sh;ctx.fillRect(x,y,w,h);
+  function isWhiteBg(){ return bgColor === "#ffffff" || bgColor === "#e8edf2"; }
+  // Studio backdrop: flat for white (sample), soft radial for colour.
+  function paintBg(ctx, x, y, w, h){
+    if(isWhiteBg()){
+      ctx.fillStyle = bgColor; ctx.fillRect(x, y, w, h);
+      return;
+    }
+    var g = ctx.createRadialGradient(x+w*0.5, y+h*0.30, h*0.08,
+                                     x+w*0.5, y+h*0.58, w*0.80);
+    g.addColorStop(0, shade(bgColor, 30));
+    g.addColorStop(0.55, bgColor);
+    g.addColorStop(1, shade(bgColor, -28));
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
   }
-
-  /* ---------------- Drawing the joint photo ---------------- */
-  function drawPerson(ctx, side, rx, ry, rw, rh, label){
+  function placeholder(ctx, cx, iy, iw, ih, label){
+    ctx.fillStyle = isWhiteBg() ? "rgba(20,40,30,.14)" : "rgba(255,255,255,.16)";
+    var headR = iw*0.115, headY = iy + ih*0.40;
+    ctx.beginPath(); ctx.arc(cx, headY, headR, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(cx, iy+ih*1.02, iw*0.20, ih*0.42, 0, Math.PI, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = isWhiteBg() ? "rgba(20,40,30,.75)" : "rgba(255,255,255,.92)";
+    ctx.font = "700 " + Math.round(iw*0.042) + "px 'Hind Siliguri','Noto Sans Bengali',sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(label, cx, iy + ih*0.90);
+  }
+  // One person, scaled so the head is targetHeadH tall, eyes on eyeLineY,
+  // face centre at centreX. Clipped to (clipX,iy,clipW,ih).
+  function drawPersonCutout(ctx, side, centreX, eyeLineY, targetHeadH,
+                            clipX, iy, clipW, ih, label){
     ctx.save();
-    ctx.beginPath(); ctx.rect(rx,ry,rw,rh); ctx.clip();
+    ctx.beginPath(); ctx.rect(clipX, iy, clipW, ih); ctx.clip();
     if(!side.srcCanvas){
-      // Placeholder silhouette
-      ctx.fillStyle = "rgba(255,255,255,.16)";
-      var cx=rx+rw/2, headR=rw*0.21, headY=ry+rh*0.40;
-      ctx.beginPath(); ctx.arc(cx,headY,headR,0,Math.PI*2); ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(cx, ry+rh*1.02, rw*0.36, rh*0.42, 0, Math.PI, Math.PI*2);
-      ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,.92)";
-      ctx.font = "700 " + Math.round(rw*0.085) + "px 'Hind Siliguri','Noto Sans Bengali',sans-serif";
-      ctx.textAlign="center";
-      ctx.fillText(label, cx, ry+rh*0.90);
+      placeholder(ctx, centreX, iy, clipW*2, ih, label);
       ctx.restore();
       return;
+    }
+    var src = bgCleanOn() ? (side.cutout || side.workCanvas) : side.workCanvas;
+    var face = side.face || { cx:src.width/2, eyeY:src.height*0.3, headH:src.height*0.4 };
+    var scale = (targetHeadH * side.zoom) / Math.max(10, face.headH);
+    var bb = side.bbox || { x:0, y:0, w:src.width, h:src.height };
+    var maxBodyW = clipW * (blendOn() ? 1.55 : 1.04);
+    if(bb.w * scale > maxBodyW) scale = maxBodyW / bb.w;
+    var dw = src.width*scale, dh = src.height*scale;
+    var dx = centreX + side.ox*clipW*2 - face.cx*scale;
+    var dy = eyeLineY + side.oy*ih - face.eyeY*scale;
+    if(enhanceOn()){
+      ctx.filter = "brightness(" + (1.03*(side.gainB||1)).toFixed(3) +
+                   ") contrast(1.06) saturate(" + (1.08*(side.gainS||1)).toFixed(3) + ")";
+    }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(src, dx, dy, dw, dh);
+    ctx.filter = "none";
+    ctx.restore();
+  }
+  // Before/after: original photo cover-cropped into its half.
+  function drawOriginal(ctx, side, rx, ry, rw, rh, label){
+    ctx.save();
+    ctx.beginPath(); ctx.rect(rx, ry, rw, rh); ctx.clip();
+    if(!side.srcCanvas){
+      ctx.fillStyle = "#dfe7e1"; ctx.fillRect(rx, ry, rw, rh);
+      placeholder(ctx, rx+rw/2, ry, rw*2, rh, label);
+      ctx.restore(); return;
     }
     var src = side.workCanvas || side.srcCanvas;
-    var iw = src.width, ih = src.height;
-    var cover = Math.max(rw/iw, rh/ih) * side.zoom;
-    var dw = iw*cover, dh = ih*cover;
-    var dx = rx + (rw-dw)/2 + side.ox*rw;
-    var dy = ry + (rh-dh)*0.16 + side.oy*rh;   // head near top, studio style
-    if(enhanceOn()){
-      ctx.filter = "brightness(1.06) contrast(1.09) saturate(1.14)";
-    }
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(src, dx, dy, dw, dh);
-    ctx.filter = "none";
+    var cover = Math.max(rw/src.width, rh/src.height);
+    var dw = src.width*cover, dh = src.height*cover;
+    ctx.drawImage(src, rx+(rw-dw)/2, ry+(rh-dh)*0.12, dw, dh);
     ctx.restore();
   }
 
-  // Draw one background-removed person onto the shared studio backdrop.
-  // Auto crop/resize: scaled so both heads are the SAME size, eyes on one
-  // line, shoulders overlapping at the centre — an original studio click.
-  function drawBlendPerson(ctx, side, ix, iy, iw, ih, which, label){
-    var blend = parseInt($("blendRange").value,10);      // 0..100
-    var dist = 0.235 - blend * 0.0009;                   // centre offset
-    var centerFrac = which === "left" ? 0.5 - dist : 0.5 + dist;
-    ctx.save();
-    ctx.beginPath(); ctx.rect(ix,iy,iw,ih); ctx.clip();
-    if(!side.srcCanvas){
-      ctx.fillStyle = "rgba(255,255,255,.16)";
-      var cx0 = ix + iw*centerFrac, headR = iw*0.115, headY = iy + ih*0.40;
-      ctx.beginPath(); ctx.arc(cx0,headY,headR,0,Math.PI*2); ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(cx0, iy+ih*1.02, iw*0.20, ih*0.42, 0, Math.PI, Math.PI*2);
-      ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,.92)";
-      ctx.font = "700 " + Math.round(iw*0.042) + "px 'Hind Siliguri','Noto Sans Bengali',sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(label, cx0, iy+ih*0.90);
-      ctx.restore();
-      return;
-    }
-    var src = side.cutout || side.workCanvas || side.srcCanvas;
-    var face = side.face || { cx:src.width/2, eyeY:src.height*0.3, headH:src.height*0.4 };
-    // head-and-shoulders framing: head height = 50% of frame height
-    var targetHead = ih * 0.43 * side.zoom;
-    var bb = side.bbox || { x:0,y:0,w:src.width,h:src.height };
-    var faceScale = targetHead / Math.max(10, face.headH);
-    var bodyScale = (iw * 0.60) / Math.max(10, bb.w);
-    var scale = Math.sqrt(faceScale * bodyScale * side.zoom);
-    if(bb.w * scale > iw * 0.92) scale = iw * 0.92 / bb.w;
-    var dw = src.width * scale, dh = src.height * scale;
-    var cx = ix + iw*centerFrac + side.ox*iw;
-    var dx = cx - face.cx*scale;
-    var dy = (iy + ih*0.405 + side.oy*ih) - face.eyeY*scale;  // eye line
-    if(enhanceOn()){
-      ctx.filter = "brightness(" + (1.04*(side.gainB||1)).toFixed(3) +
-                   ") contrast(1.08) saturate(" + (1.10*(side.gainS||1)).toFixed(3) + ")";
-    }
-    ctx.shadowColor = "rgba(0,0,0,.30)";       // soft studio depth
-    ctx.shadowBlur = ih * 0.020;
-    ctx.shadowOffsetY = ih * 0.010;
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(src, dx, dy, dw, dh);
-    ctx.filter = "none";
-    ctx.restore();
-  }
-
-  // Draw one joint photo into ctx at (x,y,w,h). Outer white border included;
-  // in AI Studio Blend mode there is NO border or seam in the middle.
+  /* Joint photo. Card style (default, matches the sample): thick white
+     frame, white/light background, thin centre divider, each person
+     centred in their half, same head size, eyes on one line.
+     Blend style: one shared backdrop, no divider, shoulders overlap. */
   function drawJora(ctx, x, y, w, h){
     ctx.save();
-    ctx.fillStyle = "#ffffff";                 // thin white border
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(x, y, w, h);
-    var b = Math.max(4, Math.round(w*0.022));
-    var ix=x+b, iy=y+b, iw=w-2*b, ih=h-2*b;
-    if(blendOn()){
-      paintStudioBg(ctx, ix, iy, iw, ih);      // ONE background for both
-      drawBlendPerson(ctx, sides.left,  ix, iy, iw, ih, "left",  "বাম ছবি দিন");
-      drawBlendPerson(ctx, sides.right, ix, iy, iw, ih, "right", "ডান ছবি দিন");
-    } else {
-      ctx.fillStyle = bgColor;
-      ctx.fillRect(ix, iy, iw, ih);
-      drawPerson(ctx, sides.left,  ix,        iy, iw/2, ih, "বাম ছবি দিন");
-      drawPerson(ctx, sides.right, ix+iw/2,   iy, iw/2, ih, "ডান ছবি দিন");
+    if(bypass){
+      var b0 = Math.max(6, Math.round(w*0.045));
+      drawOriginal(ctx, sides.left,  x+b0, y+b0, (w-2*b0)/2, h-2*b0, "বাম ছবি দিন");
+      drawOriginal(ctx, sides.right, x+w/2, y+b0, (w-2*b0)/2, h-2*b0, "ডান ছবি দিন");
+      ctx.restore(); return;
     }
-    ctx.strokeStyle = "rgba(0,0,0,.18)";
+    if(blendOn()){
+      var bb2 = Math.max(4, Math.round(w*0.022));
+      var ix=x+bb2, iy=y+bb2, iw=w-2*bb2, ih=h-2*bb2;
+      paintBg(ctx, ix, iy, iw, ih);
+      var blend = parseInt($("blendRange").value, 10);
+      var dist = 0.235 - blend*0.0009;
+      var eyeY = iy + ih*0.375;
+      var headH = ih*0.54;
+      drawPersonCutout(ctx, sides.left,  ix+iw*(0.5-dist), eyeY, headH, ix, iy, iw, ih, "বাম ছবি দিন");
+      drawPersonCutout(ctx, sides.right, ix+iw*(0.5+dist), eyeY, headH, ix, iy, iw, ih, "ডান ছবি দিন");
+    } else {
+      var b = Math.max(6, Math.round(w*0.045));       // thick white frame
+      var ix2=x+b, iy2=y+b, iw2=w-2*b, ih2=h-2*b;
+      paintBg(ctx, ix2, iy2, iw2, ih2);
+      var half = iw2/2;
+      var eyeY2 = iy2 + ih2*0.41;
+      var headH2 = ih2*0.48;
+      drawPersonCutout(ctx, sides.left,  ix2+half/2,     eyeY2, headH2, ix2, iy2, half, ih2, "বাম ছবি দিন");
+      drawPersonCutout(ctx, sides.right, ix2+half+half/2, eyeY2, headH2, ix2+half, iy2, half, ih2, "ডান ছবি দিন");
+      // thin centre divider + inner edge, like the sample card
+      ctx.strokeStyle = "rgba(0,0,0,.14)";
+      ctx.lineWidth = Math.max(1, w*0.0016);
+      ctx.beginPath();
+      ctx.moveTo(x+w/2, iy2); ctx.lineTo(x+w/2, iy2+ih2);
+      ctx.stroke();
+      ctx.strokeRect(ix2+0.5, iy2+0.5, iw2-1, ih2-1);
+    }
+    ctx.strokeStyle = "rgba(0,0,0,.16)";
     ctx.lineWidth = Math.max(1, w*0.0015);
     ctx.strokeRect(x+0.5, y+0.5, w-1, h-1);
     ctx.restore();
   }
-
   function makeJoraCanvas(pxPerMM){
     var mm = sizeMM();
     var c = document.createElement("canvas");
@@ -1082,87 +1064,76 @@
     return c;
   }
 
-  /* ---------------- Sheet layout ---------------- */
+  /* ================= Sheet layout ================= */
   function sheetLayout(sheetW, sheetH){
     var spec = sheetSpec(), mm = sizeMM();
     var pxPerMM = sheetW / spec.wmm;
     var margin = 9*pxPerMM, gap = 5*pxPerMM;
     var cols, rows, copyW, copyH;
     if(spec.fit){
-      // Fixed grid (A4 4-copy): scale each copy up to fill its cell,
-      // keeping the joint-photo aspect ratio, evenly spaced.
       cols = spec.cols; rows = spec.rows;
-      var cellW = (sheetW - 2*margin - (cols-1)*gap) / cols;
-      var cellH = (sheetH - 2*margin - (rows-1)*gap) / rows;
+      var cellW = (sheetW - 2*margin - (cols-1)*gap)/cols;
+      var cellH = (sheetH - 2*margin - (rows-1)*gap)/rows;
       copyW = Math.min(cellW, cellH * mm[0]/mm[1]);
       copyH = copyW * mm[1]/mm[0];
     } else {
       copyW = mm[0]*pxPerMM; copyH = mm[1]*pxPerMM;
-      cols = Math.max(1, Math.floor((sheetW - 2*margin + gap) / (copyW + gap)));
-      rows = Math.max(1, Math.floor((sheetH - 2*margin + gap) / (copyH + gap)));
+      cols = Math.max(1, Math.floor((sheetW - 2*margin + gap)/(copyW + gap)));
+      rows = Math.max(1, Math.floor((sheetH - 2*margin + gap)/(copyH + gap)));
     }
     var gridW = cols*copyW + (cols-1)*gap;
     var gridH = rows*copyH + (rows-1)*gap;
-    return {
-      cols:cols, rows:rows, copies:cols*rows,
-      copyW:copyW, copyH:copyH, gap:gap,
-      copyWmm:copyW/pxPerMM, copyHmm:copyH/pxPerMM,
-      stepX:copyW+gap, stepY:copyH+gap,
-      startX:(sheetW-gridW)/2, startY:(sheetH-gridH)/2
-    };
+    return { cols:cols, rows:rows, copies:cols*rows, copyW:copyW, copyH:copyH,
+             gap:gap, copyWmm:copyW/pxPerMM, copyHmm:copyH/pxPerMM,
+             startX:(sheetW-gridW)/2, startY:(sheetH-gridH)/2 };
   }
-
   function drawSheet(ctx, sheetW, sheetH){
     ctx.save();
     ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0,0,sheetW,sheetH);
+    ctx.fillRect(0, 0, sheetW, sheetH);
     var L = sheetLayout(sheetW, sheetH);
-    // Render once at the exact copy pixel size (large 4-copy A4 copies
-    // stay sharp at 300 DPI), then tile it.
     var jora = makeJoraCanvas(L.copyW / sizeMM()[0]);
-    for(var r=0;r<L.rows;r++){
-      for(var col=0;col<L.cols;col++){
-        var x = L.startX + col*(L.copyW+L.gap);
-        var y = L.startY + r*(L.copyH+L.gap);
-        ctx.drawImage(jora, x, y, L.copyW, L.copyH);
-        // cut guide
-        ctx.strokeStyle = "rgba(90,90,90,.55)";
-        ctx.lineWidth = Math.max(1, sheetW*0.0009);
-        ctx.setLineDash([sheetW*0.006, sheetW*0.004]);
-        var g = L.gap*0.32;
-        ctx.strokeRect(x-g, y-g, L.copyW+2*g, L.copyH+2*g);
-        ctx.setLineDash([]);
-      }
+    for(var r=0;r<L.rows;r++) for(var col=0;col<L.cols;col++){
+      var x = L.startX + col*(L.copyW+L.gap);
+      var y = L.startY + r*(L.copyH+L.gap);
+      ctx.drawImage(jora, x, y, L.copyW, L.copyH);
+      ctx.strokeStyle = "rgba(90,90,90,.55)";
+      ctx.lineWidth = Math.max(1, sheetW*0.0009);
+      ctx.setLineDash([sheetW*0.006, sheetW*0.004]);
+      var g = L.gap*0.32;
+      ctx.strokeRect(x-g, y-g, L.copyW+2*g, L.copyH+2*g);
+      ctx.setLineDash([]);
     }
     ctx.restore();
     return L;
   }
 
-  /* ---------------- Preview refresh ---------------- */
+  /* ================= Preview ================= */
   var preview = $("preview"), pctx = preview.getContext("2d");
   var sheetPrev = $("sheetPreview"), sctx = sheetPrev.getContext("2d");
-  var bnNum = function(n){ return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d];}); };
+  var bnNum = function(n){ return String(n).replace(/\d/g, function(d){ return "০১২৩৪৫৬৭৮৯"[d]; }); };
 
   function refresh(){
     var mm = sizeMM();
     preview.width = 1052;
     preview.height = Math.round(1052 * mm[1]/mm[0]);
     drawJora(pctx, 0, 0, preview.width, preview.height);
-    // eye-level guide (preview only, never exported)
-    if(bothLoaded()){
+    if(bothLoaded() && !bypass){
+      // eye-level guide (preview only, never exported)
+      var b = blendOn() ? preview.width*0.022 : preview.width*0.045;
+      var ih = preview.height - 2*b*(preview.height/preview.width)*2;
+      var gy = blendOn() ? preview.height*0.39 : preview.height*0.425;
       pctx.save();
-      pctx.strokeStyle = "rgba(255,190,40,.75)";
+      pctx.strokeStyle = "rgba(242,168,29,.8)";
       pctx.lineWidth = 2;
       pctx.setLineDash([10,8]);
-      var gy = preview.height*0.40;
-      pctx.beginPath(); pctx.moveTo(14,gy); pctx.lineTo(preview.width-14,gy); pctx.stroke();
+      pctx.beginPath(); pctx.moveTo(14, gy); pctx.lineTo(preview.width-14, gy); pctx.stroke();
       pctx.restore();
     }
     var spec = sheetSpec();
     sheetPrev.width = 620;
     sheetPrev.height = Math.round(620 * spec.hmm/spec.wmm);
     var L = drawSheet(sctx, sheetPrev.width, sheetPrev.height);
-
     var inchW = (L.copyWmm/25.4).toFixed(1).replace(/\.0$/,"");
     var inchH = (L.copyHmm/25.4).toFixed(1).replace(/\.0$/,"");
     $("sheetTitle").textContent = spec.label + " শিটে " + bnNum(L.copies) + " কপি জোড়া ছবি";
@@ -1173,7 +1144,6 @@
       " mm), চারপাশে কাটার দাগসহ। প্রিন্ট করে দাগ বরাবর কেটে নিলেই ফাইলে লাগানোর জন্য তৈরি।";
     $("dlSheetSub").textContent = spec.label + " · " + bnNum(L.copies) + " কপি · JPG (300 DPI)";
     $("dlPdfSub").textContent = spec.label + " · " + bnNum(L.copies) + " কপি · আসল সাইজ (300 DPI)";
-
     var ready = bothLoaded();
     $("readyMsg").classList.toggle("show", ready);
     ["dlSheetBtn","dlPdfBtn","dlPsdBtn","dlSingleBtn","dlPngBtn"].forEach(function(id){
@@ -1181,25 +1151,24 @@
     });
     syncZoomUI();
   }
-
   function reprocessAll(){
     processSide(sides.left);
     processSide(sides.right);
     refresh();
   }
 
-  /* ---------------- Upload ---------------- */
+  /* ================= Upload ================= */
   function loadFile(which, file){
     if(!file) return;
     if(file.type && file.type.indexOf("image/") !== 0){
       toast("ছবির ফাইল দিন (JPG/PNG)"); return;
     }
     var side = sides[which];
-    var label = which==="left" ? "বাম" : "ডান";
-    setStatus("⏳ " + label + " ছবি: অটো-সোজা + crop/resize + ব্যাকগ্রাউন্ড মোছা হচ্ছে…");
+    var label = which === "left" ? "বাম" : "ডান";
+    setStatus("⏳ " + label + " ছবি: অটো-সোজা + ব্যাকগ্রাউন্ড পরিষ্কার হচ্ছে…");
     function finish(bitmap){
-      // EXIF orientation already applied by createImageBitmap; now
-      // auto-straighten any remaining angle (1-360 degrees).
+      // EXIF orientation applied by createImageBitmap; then
+      // auto-straighten any remaining angle.
       var raw = scaledCanvas(bitmap, 1800);
       setTimeout(function(){
         var deg = 0;
@@ -1208,17 +1177,19 @@
         side.srcCanvas = deg ? rotateCanvas(raw, deg, borderMedianColor(raw)) : raw;
         side.rot90 = 0; side.rotFine = 0;
         side.zoom = 1; side.ox = 0; side.oy = 0;
-        var thumb = $(which==="left" ? "thumbLeft" : "thumbRight");
+        var thumb = $(which === "left" ? "thumbLeft" : "thumbRight");
         thumb.src = scaledCanvas(side.srcCanvas, 420).toDataURL("image/jpeg", 0.82);
-        $(which==="left" ? "upLeft" : "upRight").classList.add("has");
+        $(which === "left" ? "upLeft" : "upRight").classList.add("has");
         processSide(side);
         refresh();
         var rotMsg = deg ? " (" + Math.round(deg) + "° ঘুরিয়ে সোজা করা হয়েছে)" : "";
+        var warn = side.faceFound ? "" :
+          " ⚠️ মুখ ঠিকমতো পাওয়া যায়নি — drag/zoom দিয়ে ঠিক করুন";
         if(bothLoaded()){
-          setStatus("🎬 দুই ছবি ব্লেন্ড হয়ে গেছে — একই স্টুডিও ব্যাকগ্রাউন্ড, মাঝখানে কোনো বর্ডার নেই" + rotMsg, true);
+          setStatus("✅ জোড়া ছবি তৈরি — দুজনের মাথা সমান, একই লাইনে" + rotMsg + warn, true);
           toast("✅ জোড়া ছবি তৈরি! এখন প্রিন্ট শিট ডাউনলোড করুন");
         } else {
-          setStatus("✅ " + label + " ছবি বসে গেছে — ব্যাকগ্রাউন্ড মোছা শেষ" + rotMsg +
+          setStatus("✅ " + label + " ছবি বসে গেছে" + rotMsg + warn +
                     "। এখন অন্য ছবিটি দিন", true);
           toast(label + " ছবি হয়েছে — এখন অন্য ছবি দিন");
         }
@@ -1241,7 +1212,6 @@
   $("upRight").addEventListener("click", function(){ $("fileRight").click(); });
   $("fileLeft").addEventListener("change", function(e){ loadFile("left", e.target.files[0]); e.target.value=""; });
   $("fileRight").addEventListener("change", function(e){ loadFile("right", e.target.files[0]); e.target.value=""; });
-
   $("swapBtn").addEventListener("click", function(){
     var t = sides.left; sides.left = sides.right; sides.right = t;
     [["left","thumbLeft","upLeft"],["right","thumbRight","upRight"]].forEach(function(m){
@@ -1253,31 +1223,37 @@
     toast("বাম–ডান বদল হয়েছে");
   });
 
-  /* ---------------- Controls ---------------- */
+  /* ================= Controls ================= */
+  function setStyle(mode){
+    styleMode = mode;
+    $("styleCard").setAttribute("aria-pressed", mode === "card" ? "true" : "false");
+    $("styleBlend").setAttribute("aria-pressed", mode === "blend" ? "true" : "false");
+    refresh();
+  }
+  $("styleCard").addEventListener("click", function(){
+    setStyle("card"); toast("🪪 স্টুডিও কার্ড স্টাইল");
+  });
+  $("styleBlend").addEventListener("click", function(){
+    setStyle("blend"); toast("🎬 ব্লেন্ড স্টাইল — একসাথে তোলা ছবির মতো");
+  });
   $("swatches").addEventListener("click", function(e){
     var btn = e.target.closest(".sw"); if(!btn) return;
     bgColor = btn.getAttribute("data-bg");
     Array.prototype.forEach.call(document.querySelectorAll(".sw"), function(s){
-      s.setAttribute("aria-pressed", s===btn ? "true" : "false");
+      s.setAttribute("aria-pressed", s === btn ? "true" : "false");
     });
     refresh();
   });
   $("enhanceChk").addEventListener("change", reprocessAll);
   $("bgCleanChk").addEventListener("change", reprocessAll);
-  $("blendChk").addEventListener("change", function(){
-    reprocessAll();
-    toast(this.checked
-      ? "🎬 Studio Blend চালু — একই ব্যাকগ্রাউন্ড, মাঝখানে বর্ডার নেই"
-      : "Studio Blend বন্ধ — পাশাপাশি দুই ছবি");
-  });
   $("blendRange").addEventListener("input", function(){
-    var v = parseInt(this.value,10);
+    var v = parseInt(this.value, 10);
     $("blendVal").textContent = v<33 ? "ফাঁক বেশি" : (v<67 ? "মাঝারি" : "কাছাকাছি");
     refresh();
   });
-  var tolTimer=null;
+  var tolTimer = null;
   $("tolRange").addEventListener("input", function(){
-    var v = parseInt(this.value,10);
+    var v = parseInt(this.value, 10);
     $("tolVal").textContent = v<32 ? "কম" : (v<62 ? "মাঝারি" : "বেশি");
     clearTimeout(tolTimer);
     tolTimer = setTimeout(reprocessAll, 220);
@@ -1287,8 +1263,8 @@
 
   function selectSide(which){
     selected = which;
-    $("tabLeft").setAttribute("aria-pressed", which==="left" ? "true":"false");
-    $("tabRight").setAttribute("aria-pressed", which==="right" ? "true":"false");
+    $("tabLeft").setAttribute("aria-pressed", which === "left" ? "true" : "false");
+    $("tabRight").setAttribute("aria-pressed", which === "right" ? "true" : "false");
     syncZoomUI();
   }
   function syncZoomUI(){
@@ -1299,7 +1275,7 @@
   $("tabLeft").addEventListener("click", function(){ selectSide("left"); });
   $("tabRight").addEventListener("click", function(){ selectSide("right"); });
   $("zoomRange").addEventListener("input", function(){
-    sides[selected].zoom = parseInt(this.value,10)/100;
+    sides[selected].zoom = parseInt(this.value, 10)/100;
     $("zoomVal").textContent = bnNum(this.value) + "%";
     refresh();
   });
@@ -1307,70 +1283,73 @@
     btn.addEventListener("click", function(){
       var parts = btn.getAttribute("data-nudge").split(",");
       var s = sides[selected];
-      s.ox += parseInt(parts[0],10)*0.02;
-      s.oy += parseInt(parts[1],10)*0.02;
+      s.ox += parseInt(parts[0], 10)*0.01;
+      s.oy += parseInt(parts[1], 10)*0.02;
       refresh();
     });
   });
   $("resetPosBtn").addEventListener("click", function(){
-    var s = sides[selected]; s.zoom=1; s.ox=0; s.oy=0; s.rot90=0; s.rotFine=0; $("rotRange").value=0; $("rotVal").textContent="0°"; processSide(s); refresh();
+    var s = sides[selected];
+    s.zoom=1; s.ox=0; s.oy=0; s.rot90=0; s.rotFine=0;
+    $("rotRange").value=0; $("rotVal").textContent="0°";
+    processSide(s); refresh();
   });
   $("rotateBtn").addEventListener("click", function(){
     var s = sides[selected];
     if(!s.srcCanvas){ toast("আগে ছবি দিন"); return; }
     s.rot90 = ((s.rot90||0) + 90) % 360;
     setStatus("⏳ ছবি ঘুরিয়ে আবার সাজানো হচ্ছে…");
-    setTimeout(function(){ processSide(s); refresh();
-      setStatus("✅ ছবি ঘোরানো হয়েছে", true); }, 30);
+    setTimeout(function(){
+      processSide(s); refresh();
+      setStatus("✅ ছবি ঘোরানো হয়েছে", true);
+    }, 30);
   });
-  var rotTimer=null;
+  var rotTimer = null;
   $("rotRange").addEventListener("input", function(){
     $("rotVal").textContent = this.value + "°";
-    var s = sides[selected]; s.rotFine = parseInt(this.value,10);
+    var s = sides[selected]; s.rotFine = parseInt(this.value, 10);
     clearTimeout(rotTimer);
     rotTimer = setTimeout(function(){ if(s.srcCanvas){ processSide(s); refresh(); } }, 260);
   });
-
-  // Before / after hold
   var beforeBtn = $("beforeBtn");
-  function setBypass(v){ if(bypass!==v){ bypass=v; refresh(); } }
+  function setBypass(v){ if(bypass !== v){ bypass = v; refresh(); } }
   beforeBtn.addEventListener("pointerdown", function(e){ e.preventDefault(); setBypass(true); });
   ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
     beforeBtn.addEventListener(ev, function(){ setBypass(false); });
   });
 
-  /* ---------------- Drag on preview ---------------- */
+  /* Drag on preview: move the person under the finger 1:1 */
   var drag = null;
   preview.addEventListener("pointerdown", function(e){
     var rect = preview.getBoundingClientRect();
-    var fx = (e.clientX-rect.left)/rect.width;
-    var which = fx < 0.5 ? "left" : "right";
+    var which = (e.clientX - rect.left)/rect.width < 0.5 ? "left" : "right";
     selectSide(which);
     drag = { which:which, x:e.clientX, y:e.clientY,
-             ox:sides[which].ox, oy:sides[which].oy, w:rect.width, h:rect.height };
+             ox:sides[which].ox, oy:sides[which].oy,
+             w:rect.width, h:rect.height };
     preview.setPointerCapture(e.pointerId);
   });
   preview.addEventListener("pointermove", function(e){
     if(!drag) return;
     var s = sides[drag.which];
-    s.ox = drag.ox + (e.clientX-drag.x)/drag.w*2;
-    s.oy = drag.oy + (e.clientY-drag.y)/drag.h;
+    s.ox = drag.ox + (e.clientX - drag.x)/drag.w;
+    s.oy = drag.oy + (e.clientY - drag.y)/drag.h;
     refresh();
   });
   ["pointerup","pointercancel"].forEach(function(ev){
-    preview.addEventListener(ev, function(){ drag=null; });
+    preview.addEventListener(ev, function(){ drag = null; });
   });
   preview.addEventListener("wheel", function(e){
     e.preventDefault();
     var rect = preview.getBoundingClientRect();
-    var which = (e.clientX-rect.left)/rect.width < 0.5 ? "left" : "right";
+    var which = (e.clientX - rect.left)/rect.width < 0.5 ? "left" : "right";
     selectSide(which);
     var s = sides[which];
-    s.zoom = Math.min(2.6, Math.max(0.7, s.zoom * (e.deltaY<0 ? 1.06 : 0.94)));
+    s.zoom = Math.min(2.2, Math.max(0.7, s.zoom * (e.deltaY < 0 ? 1.06 : 0.94)));
     refresh();
   }, { passive:false });
 
-  /* ---------------- Export ---------------- */
+  /* ================= Export ================= */
   function fileBase(){
     var name = $("nameInput").value.trim().replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g,"-");
     return "gramaus-jora" + (name ? "-" + name : "");
@@ -1402,15 +1381,9 @@
     });
   }
   function downloadCanvas(canvas, filename, type){
-    if(canvas.toBlob){
-      canvasBlob(canvas, type, 0.95).then(function(blob){
-        downloadBlob(blob, filename);
-      }).catch(function(){ toast("ডাউনলোড হয়নি, আবার চেষ্টা করুন"); });
-    } else {
-      var a = document.createElement("a");
-      a.href = canvas.toDataURL(type, 0.95); a.download = filename;
-      document.body.appendChild(a); a.click(); a.remove();
-    }
+    canvasBlob(canvas, type, 0.95).then(function(blob){
+      downloadBlob(blob, filename);
+    }).catch(function(){ toast("ডাউনলোড হয়নি, আবার চেষ্টা করুন"); });
   }
 
   /* ---- PDF / PSD export builders (pure) ---- */
@@ -1627,66 +1600,53 @@
     });
     return writer.blob("image/vnd.adobe.photoshop");
   }
-  /* ---- End PDF / PSD builders ---- */
+
 
   function canvasLayer(name, canvas, left, top){
     var ctx = canvas.getContext("2d", { willReadFrequently:true });
-    return {
-      name:name, left:left, top:top,
-      width:canvas.width, height:canvas.height,
-      data:ctx.getImageData(0, 0, canvas.width, canvas.height).data
-    };
+    return { name:name, left:left, top:top, width:canvas.width, height:canvas.height,
+             data:ctx.getImageData(0, 0, canvas.width, canvas.height).data };
   }
   function makeLayeredPsdBlob(){
-    var pxPerMM = 300 / 25.4, mm = sizeMM();
-    var width = Math.round(mm[0] * pxPerMM);
-    var height = Math.round(mm[1] * pxPerMM);
+    var pxPerMM = 300/25.4, mm = sizeMM();
+    var width = Math.round(mm[0]*pxPerMM), height = Math.round(mm[1]*pxPerMM);
     var composite = makeJoraCanvas(pxPerMM);
-    var border = Math.max(4, Math.round(width * 0.022));
-    var innerWidth = width - 2 * border;
-    var innerHeight = height - 2 * border;
     var background = document.createElement("canvas");
     background.width = width; background.height = height;
     var bgCtx = background.getContext("2d");
-    bgCtx.fillStyle = "#ffffff";
-    bgCtx.fillRect(0, 0, width, height);
-    if(blendOn()){
-      paintStudioBg(bgCtx, border, border, innerWidth, innerHeight);
-    } else {
-      bgCtx.fillStyle = bgColor;
-      bgCtx.fillRect(border, border, innerWidth, innerHeight);
-    }
-
-    // Full-frame person layers (transparent elsewhere) so the blend can
-    // be repositioned in Photoshop with no centre border baked in.
+    bgCtx.fillStyle = "#ffffff"; bgCtx.fillRect(0, 0, width, height);
+    var b = blendOn() ? Math.max(4, Math.round(width*0.022))
+                      : Math.max(6, Math.round(width*0.045));
+    var iw = width - 2*b, ih = height - 2*b;
+    paintBg(bgCtx, b, b, iw, ih);
     function personLayer(side, which){
       var c = document.createElement("canvas");
-      c.width = innerWidth; c.height = innerHeight;
+      c.width = width; c.height = height;
       var cctx = c.getContext("2d");
-      cctx.translate(-border, -border);
       if(blendOn()){
-        drawBlendPerson(cctx, side, border, border, innerWidth, innerHeight, which, "");
-      } else if(which === "left"){
-        drawPerson(cctx, side, border, border, innerWidth/2, innerHeight, "");
+        var blend = parseInt($("blendRange").value, 10);
+        var dist = 0.235 - blend*0.0009;
+        drawPersonCutout(cctx, side, b + iw*(which==="left" ? 0.5-dist : 0.5+dist),
+                         b + ih*0.375, ih*0.54, b, b, iw, ih, "");
       } else {
-        drawPerson(cctx, side, border+innerWidth/2, border, innerWidth/2, innerHeight, "");
+        var half = iw/2;
+        drawPersonCutout(cctx, side,
+          which==="left" ? b+half/2 : b+half+half/2, b + ih*0.41, ih*0.48,
+          which==="left" ? b : b+half, b, half, ih, "");
       }
       return c;
     }
-    var leftCanvas = personLayer(sides.left, "left");
-    var rightCanvas = personLayer(sides.right, "right");
-
     var compositeCtx = composite.getContext("2d", { willReadFrequently:true });
     var compositeData = compositeCtx.getImageData(0, 0, width, height).data;
     return makePsdBlob(width, height, compositeData, [
       canvasLayer("Background", background, 0, 0),
-      canvasLayer("Left Photo", leftCanvas, border, border),
-      canvasLayer("Right Photo", rightCanvas, border, border)
+      canvasLayer("Left Photo", personLayer(sides.left, "left"), 0, 0),
+      canvasLayer("Right Photo", personLayer(sides.right, "right"), 0, 0)
     ]);
   }
   function sheetCanvas(){
     var spec = sheetSpec();
-    var pxPerMM = 300/25.4;                    // true 300 DPI
+    var pxPerMM = 300/25.4;
     var c = document.createElement("canvas");
     c.width = Math.round(spec.wmm*pxPerMM);
     c.height = Math.round(spec.hmm*pxPerMM);
@@ -1712,18 +1672,14 @@
   $("dlPsdBtn").addEventListener("click", function(){
     toast("PSD তৈরি হচ্ছে…");
     setTimeout(function(){
-      try{
-        downloadBlob(makeLayeredPsdBlob(), fileBase() + "-layered.psd");
-      }catch(e){
-        toast("PSD তৈরি হয়নি, আবার চেষ্টা করুন");
-      }
+      try{ downloadBlob(makeLayeredPsdBlob(), fileBase() + "-layered.psd"); }
+      catch(e){ toast("PSD তৈরি হয়নি, আবার চেষ্টা করুন"); }
     }, 30);
   });
   $("dlPngBtn").addEventListener("click", function(){
     downloadCanvas(sheetCanvas(), fileBase() + "-" + $("sheetSel").value + "-sheet.png", "image/png");
   });
   $("dlSingleBtn").addEventListener("click", function(){
-    // 600 DPI-equivalent single joint photo for crisp lab printing
     downloadCanvas(makeJoraCanvas(600/25.4), fileBase() + "-photo.jpg", "image/jpeg");
   });
   refresh();
